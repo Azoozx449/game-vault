@@ -63,6 +63,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
     <button class="ib" id="setBtn" aria-label="الإعدادات"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="ib acc" id="addBtn" aria-label="إضافة لعبة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
+  <button class="acct" id="acct" hidden>سجّل دخولك عشان تبحث عن الألعاب وتزامن مكتبتك بين أجهزتك</button>
   <div class="sbar">
     <input id="q" type="search" placeholder="ابحث في مكتبتك…" autocomplete="off">
     <select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="name">الاسم</option><option value="year">سنة الإصدار</option></select>
@@ -82,6 +83,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px calc(env(safe-area-inset-bot
 .card{background:var(--panel);border-radius:14px;overflow:hidden;text-align:start;display:flex;flex-direction:column;border:1px solid var(--line)}
 .card .im{aspect-ratio:3/2;background:var(--panel2) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:28px;font-weight:700}
 .card .bd{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px}
+.card .ar{font-size:13px;color:var(--acc2)}
 .card b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .tg{display:flex;gap:4px;flex-wrap:wrap}
 .card .tg span{font-size:11px;background:var(--panel2);border-radius:6px;padding:1px 6px;color:var(--mute)}
@@ -89,6 +91,10 @@ main{max-width:1240px;margin:auto;padding:14px 16px calc(env(safe-area-inset-bot
 .empty .btn{margin-top:14px}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:20px}
 footer a{color:var(--acc2)}
+.rk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.rchip{border-color:var(--acc2);color:var(--acc2)}
+.acct{max-width:1240px;margin:8px auto 0;display:flex;width:100%;justify-content:center;background:color-mix(in srgb,var(--acc2) 15%,transparent);border:1px solid var(--acc2);color:var(--ink);border-radius:12px;padding:10px;font-size:14px;min-height:44px}
+.acct[hidden]{display:none}
 </style>
 <main>
   <div class="grid" id="grid"></div>
@@ -125,25 +131,30 @@ a{color:var(--acc2)}
 <div class="ov" id="ov2" hidden><div class="sheet dlg" id="dlg" role="alertdialog"></div></div>
 <div class="toast" id="toast" hidden></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 {
+const SB_URL = 'https://phflzkxzjqooowkybvlc.supabase.co';
+const SB_KEY = 'sb_publishable_uzodC8RTVsT37Gg5Ju_LfA_Q-zAWvMn'; // public key, protected by row level security
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const now = () => Date.now();
-const LS = 'gv-data', LSC = 'gv-cfg', FN = 'gamevault.json';
+const LS = 'gv-data';
 const MODES = ['فردي', 'تعاوني محلي', 'تعاوني أونلاين', 'تنافسي محلي', 'تنافسي أونلاين'];
 const PCOUNTS = [2, 3, 4, 8];
+const KINDS = { genres: 'التصنيف', tags: 'الهاشتاقات', developers: 'المطوّر', publishers: 'الناشر' };
+const ORDERS = { '-added': 'الأكثر إضافة', '-rating': 'الأعلى تقييماً', '-released': 'الأحدث', '-metacritic': 'Metacritic' };
 
 /* ---------- storage ---------- */
-const blank = () => ({ v: 1, games: {}, cols: {}, tags: {} });
-let db, cfg;
+const blank = () => ({ v: 2, games: {}, cols: {}, tags: {} });
+let db, user = null;
 try { db = JSON.parse(localStorage.getItem(LS)) || blank(); } catch { db = blank(); }
-try { cfg = JSON.parse(localStorage.getItem(LSC)) || {}; } catch { cfg = {}; }
 for (const k of ['games', 'cols', 'tags']) db[k] ||= {};
-const saveCfg = () => { try { localStorage.setItem(LSC, JSON.stringify(cfg)); } catch {} };
 function save(sync = true) {
-  try { localStorage.setItem(LS, JSON.stringify(db)); } catch (e) { toast('تعذّر الحفظ في الجهاز'); }
+  try { localStorage.setItem(LS, JSON.stringify(db)); } catch { toast('تعذّر الحفظ في الجهاز'); }
   if (sync) schedulePush();
 }
 const live = o => Object.values(o).filter(x => !x.d);
@@ -151,7 +162,7 @@ const touch = x => (x.u = now(), x);
 
 /* ---------- helpers ---------- */
 let toastT;
-function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); }
 function ask(msg, okText = 'تأكيد') {
   return new Promise(res => {
     $('#dlg').innerHTML = `<p>${esc(msg)}</p><div class="row"><button class="btn" data-a="y">${esc(okText)}</button><button class="btn sec" data-a="n">إلغاء</button></div>`;
@@ -159,18 +170,14 @@ function ask(msg, okText = 'تأكيد') {
     $('#dlg').onclick = e => { const a = e.target.closest('[data-a]'); if (!a) return; $('#ov2').hidden = true; res(a.dataset.a === 'y'); };
   });
 }
-const crop = u => u ? u.replace('/media/games/', '/media/crop/600/400/games/').replace('/media/screenshots/', '/media/crop/600/400/screenshots/') : '';
+const crop = u => !u ? '' : u.includes('/storage/') ? u : u.replace('/media/games/', '/media/crop/600/400/games/').replace('/media/screenshots/', '/media/crop/600/400/screenshots/');
 const initials = n => esc((n || '?').trim().slice(0, 2));
 const colName = id => db.cols[id] && !db.cols[id].d ? db.cols[id].name : null;
 function tagLabel(id) { const t = db.tags[id]; if (!t || t.d) return null; const p = t.parent && db.tags[t.parent] && !db.tags[t.parent].d ? db.tags[t.parent].name + ' › ' : ''; return p + t.name; }
-function descendants(id, seen = new Set()) {
-  seen.add(id);
-  for (const t of live(db.tags)) if (t.parent === id && !seen.has(t.id)) descendants(t.id, seen);
-  return seen;
-}
-const sortAr = (a, b) => a.name.localeCompare(b.name, 'ar');
+function descendants(id, seen = new Set()) { seen.add(id); for (const t of live(db.tags)) if (t.parent === id && !seen.has(t.id)) descendants(t.id, seen); return seen; }
+const sortAr = (a, b) => (a.name || '').localeCompare(b.name || '', 'ar');
+const icon = d => `<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 
-/* find or create collection / tag by name ("رعب/نجاة" = main/sub) */
 function ensureCol(name) {
   name = name.trim(); if (!name) return null;
   let c = live(db.cols).find(x => x.name === name);
@@ -188,14 +195,29 @@ function ensureTag(path) {
   return id;
 }
 
+/* ---------- server calls ---------- */
+async function fn(body) {
+  if (!user) throw new Error('login');
+  const { data, error } = await sb.functions.invoke('rawg', { body });
+  if (error) {
+    let msg = error.message;
+    try { const j = await error.context.json(); msg = j.error || msg; } catch {}
+    throw new Error(msg);
+  }
+  return data;
+}
+const errText = e => e.message === 'login' ? 'سجّل دخولك من الإعدادات أول.'
+  : /RAWG_KEY/.test(e.message) ? 'مفتاح RAWG ما انحط في السيرفر للحين.'
+  : /RAWG 4\d\d/.test(e.message) ? 'RAWG رفض الطلب، تأكد من المفتاح.'
+  : 'تعذّر الاتصال، تأكد من النت.';
+
 /* ---------- filters ---------- */
 const F = { q: '', cols: new Set(), tags: new Set(), modes: new Set(), minP: 0, sort: 'new', tab: 'cols' };
-
 function filtered() {
   const q = F.q.trim().toLowerCase();
   const tagSets = [...F.tags].map(t => descendants(t));
   let list = live(db.games).filter(g => {
-    if (q && !(g.name || '').toLowerCase().includes(q) && !(g.note || '').toLowerCase().includes(q)) return false;
+    if (q && ![g.name, g.name_ar, g.note].some(v => (v || '').toLowerCase().includes(q))) return false;
     if (F.cols.size && !(g.cols || []).some(c => F.cols.has(c))) return false;
     for (const s of tagSets) if (!(g.tags || []).some(t => s.has(t))) return false;
     if (F.modes.size && !(g.modes || []).some(m => F.modes.has(m))) return false;
@@ -207,14 +229,12 @@ function filtered() {
   else list.sort((a, b) => (b.added || 0) - (a.added || 0));
   return list;
 }
-
 function countBy(fn) { let n = 0; for (const g of live(db.games)) if (fn(g)) n++; return n; }
 
 function renderChips() {
   let h = '';
   if (F.tab === 'cols') {
-    const cs = live(db.cols).sort(sortAr);
-    h = cs.map(c => `<button class="chip ${F.cols.has(c.id) ? 'on' : ''}" data-col="${esc(c.id)}">${esc(c.name)} <span class="n">${countBy(g => (g.cols || []).includes(c.id))}</span></button>`).join('')
+    h = live(db.cols).sort(sortAr).map(c => `<button class="chip ${F.cols.has(c.id) ? 'on' : ''}" data-col="${esc(c.id)}">${esc(c.name)} <span class="n">${countBy(g => (g.cols || []).includes(c.id))}</span></button>`).join('')
       || '<span class="mute">ما عندك كولكشنات للحين. افتح أي لعبة وأضف لها كولكشن.</span>';
   } else if (F.tab === 'tags') {
     const all = live(db.tags);
@@ -232,30 +252,65 @@ function renderChips() {
 }
 
 function renderGrid() {
-  const list = filtered();
-  const total = live(db.games).length;
+  const list = filtered(), total = live(db.games).length;
   $('#count').textContent = list.length === total ? `${total} لعبة` : `${list.length} من ${total} لعبة`;
   $('#grid').innerHTML = list.map(g => {
     const tg = (g.tags || []).map(tagLabel).filter(Boolean).slice(0, 3);
     const img = crop(g.img);
     return `<button class="card" data-game="${esc(g.id)}">
       <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(g.name)}</div>
-      <div class="bd"><b>${esc(g.name)}</b>${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
+      <div class="bd"><b>${esc(g.name)}</b>${g.name_ar ? `<span class="ar">${esc(g.name_ar)}</span>` : ''}${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
       ${tg.length ? `<div class="tg">${tg.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}</div></button>`;
   }).join('');
   const e = $('#empty');
   if (!total) { e.hidden = false; e.innerHTML = `<p>مكتبتك فاضية. ابدأ بإضافة أول لعبة.</p><button class="btn" id="emptyAdd">إضافة لعبة</button>`; }
   else if (!list.length) { e.hidden = false; e.innerHTML = '<p>ما فيه ألعاب تطابق الفلتر.</p>'; }
   else e.hidden = true;
+  $('#acct').hidden = !!user;
 }
 function render() { renderChips(); renderGrid(); }
 
-/* ---------- sheets ---------- */
-let sheetFn = null;
-function openSheet(fn) { sheetFn = fn; fn(); $('#ov').hidden = false; }
-function closeSheet() { $('#ov').hidden = true; sheetFn = null; $('#sheet').innerHTML = ''; render(); }
-const refresh = () => sheetFn && sheetFn();
-const head = t => `<div class="sh"><h2>${t}</h2><button class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
+/* ---------- sheets (with back stack) ---------- */
+const stack = [];
+function openSheet(fnc, push = false) { if (!push) stack.length = 0; stack.push(fnc); fnc(); $('#ov').hidden = false; $('#sheet').scrollTop = 0; }
+function back() { stack.pop(); const f = stack[stack.length - 1]; if (f) { f(); $('#sheet').scrollTop = 0; } else closeSheet(); }
+function closeSheet() { $('#ov').hidden = true; stack.length = 0; $('#sheet').innerHTML = ''; render(); }
+const refresh = () => { const f = stack[stack.length - 1]; if (f) { const y = $('#sheet').scrollTop; f(); $('#sheet').scrollTop = y; } };
+const head = t => `<div class="sh">${stack.length > 1 ? `<button class="ib" data-back aria-label="رجوع">${icon('M9 6l6 6-6 6')}</button>` : ''}<h2>${t}</h2><button class="ib" data-close aria-label="إغلاق">${icon('M18 6 6 18M6 6l12 12')}</button></div>`;
+
+/* add a catalog row to my library */
+function inLib(row) { const g = db.games['r' + row.id]; return g && !g.d; }
+async function addGame(row, details = true) {
+  const id = 'r' + row.id;
+  if (inLib(row)) return id;
+  const old = db.games[id];
+  const g = touch({
+    ...(old || {}), id, rawg: row.id, slug: row.slug, name: row.name, name_ar: row.name_ar || null,
+    img: row.thumb || row.img || '', year: row.year, plats: row.plats || [], genres: row.genres || [],
+    meta: row.meta || {}, desc: row.descr || old?.desc || '', d: 0,
+    cols: old?.cols || [], tags: old?.tags || [], modes: old?.modes || [], maxP: old?.maxP || 0, note: old?.note || '', added: now()
+  });
+  db.games[id] = g; save();
+  if (details) enrich(g);
+  return id;
+}
+const busy = new Set();
+async function enrich(g) {
+  if (!user || !g.rawg || busy.has(g.id)) return;
+  busy.add(g.id);
+  try {
+    if (!g.desc || !g.meta?.developers) {
+      const d = await fn({ action: 'details', id: g.rawg });
+      Object.assign(g, { desc: d.descr || g.desc, meta: d.meta || g.meta, name_ar: g.name_ar || d.name_ar, slug: d.slug || g.slug });
+      touch(g); save(); refresh();
+    }
+    if (!g.img?.includes('/storage/')) {
+      const t = await fn({ action: 'thumb', id: g.rawg });
+      if (t.thumb) { g.img = t.thumb; touch(g); save(); }
+    }
+  } catch {}
+  busy.delete(g.id);
+}
 
 /* game sheet */
 function gameSheet(id) {
@@ -265,19 +320,24 @@ function gameSheet(id) {
     const all = live(db.tags);
     const mains = all.filter(t => !t.parent || !db.tags[t.parent] || db.tags[t.parent].d).sort(sortAr);
     const has = (arr, v) => (arr || []).includes(v);
-    const img = g.img ? crop(g.img) : '';
+    const img = crop(g.img);
+    const meta = g.meta || {};
+    const rawgChips = Object.keys(KINDS).filter(k => meta[k]?.length).map(k =>
+      `<div class="rk"><span class="mute">${KINDS[k]}:</span>${meta[k].map(x => `<button class="chip rchip" data-kind="${k}" data-slug="${esc(x.s)}" data-label="${esc(x.n)}">${k === 'tags' ? '#' : ''}${esc(x.n)}</button>`).join('')}</div>`).join('');
     $('#sheet').innerHTML = head(esc(g.name)) + `
       ${img ? `<div class="hero" style="background-image:url('${esc(img)}')"></div>` : ''}
       <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
-      ${g.genres?.length ? `<div class="mute">التصنيف في RAWG: ${esc(g.genres.join('، '))}</div>` : ''}
+      ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
       ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
+
+      ${g.rawg ? `<div class="blk"><h3>من RAWG — اضغط أي واحد يطلع لك نفس ألعاب موقعهم</h3>${rawgChips || (user ? '<span class="mute">جاري التحميل…</span>' : '<span class="mute">سجّل دخولك عشان تطلع.</span>')}</div>` : ''}
 
       <div class="blk"><h3>الكولكشنات</h3>
         <div class="row">${cs.map(c => `<button class="chip ${has(g.cols, c.id) ? 'on' : ''}" data-gcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما فيه كولكشنات بعد.</span>'}</div>
         <form class="li" id="newCol"><input name="n" placeholder="كولكشن جديد، مثلاً: ألعاب إكس بوكس"><button class="btn sm">إضافة</button></form>
       </div>
 
-      <div class="blk"><h3>الهاشتاقات</h3>
+      <div class="blk"><h3>هاشتاقاتي</h3>
         <div class="row">${mains.map(m => `<button class="chip ${has(g.tags, m.id) ? 'on' : ''}" data-gtag="${esc(m.id)}">#${esc(m.name)}</button>` + all.filter(t => t.parent === m.id).sort(sortAr).map(s => `<button class="chip sub ${has(g.tags, s.id) ? 'on' : ''}" data-gtag="${esc(s.id)}">› ${esc(s.name)}</button>`).join('')).join('') || '<span class="mute">ما فيه هاشتاقات بعد.</span>'}</div>
         <form class="li" id="newTag"><input name="n" placeholder="هاشتاق جديد، أو رئيسي/فرعي مثل: رعب/نجاة"><button class="btn sm">إضافة</button></form>
         ${g.genres?.length ? `<div class="row" style="margin-top:8px"><span class="mute">اقتراحات:</span>${g.genres.map(x => `<button class="chip sub" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>` : ''}
@@ -289,62 +349,84 @@ function gameSheet(id) {
       </div>
 
       <div class="blk"><h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="مثلاً: تنفع لأخوي، خلصتها 2024…">${esc(g.note || '')}</textarea></div>
-      <div class="blk row"><button class="btn sec danger" id="delGame">حذف من المكتبة</button></div>`;
+      <div class="blk row">${g.slug ? `<a class="btn sec sm" href="https://rawg.io/games/${esc(g.slug)}" target="_blank" rel="noopener">صفحتها في RAWG</a>` : ''}<button class="btn sec sm danger" id="delGame">حذف من المكتبة</button></div>`;
 
     const s = $('#sheet');
     s.querySelector('#more')?.addEventListener('click', e => { $('#desc').classList.toggle('open'); e.target.textContent = $('#desc').classList.contains('open') ? 'عرض أقل' : 'عرض المزيد'; });
+    s.querySelector('#saveAr')?.addEventListener('click', async () => {
+      const v = $('#arName').value.trim(); g.name_ar = v || null; touch(g); save();
+      if (user) { const { error } = await sb.rpc('set_game_ar', { gid: g.rawg, ar: v }); toast(error ? 'انحفظ عندك بس، تعذّر مشاركته' : 'انحفظ الاسم العربي للكل'); }
+      else toast('انحفظ عندك');
+    });
     const toggle = (key, v) => { g[key] = has(g[key], v) ? g[key].filter(x => x !== v) : [...(g[key] || []), v]; touch(g); save(); refresh(); };
     s.querySelectorAll('[data-gcol]').forEach(b => b.onclick = () => toggle('cols', b.dataset.gcol));
     s.querySelectorAll('[data-gtag]').forEach(b => b.onclick = () => toggle('tags', b.dataset.gtag));
     s.querySelectorAll('[data-gmode]').forEach(b => b.onclick = () => toggle('modes', b.dataset.gmode));
     s.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { const t = ensureTag(b.dataset.sug); if (!has(g.tags, t)) g.tags = [...(g.tags || []), t]; touch(g); save(); refresh(); });
+    s.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => openSheet(browseSheet(b.dataset.kind, b.dataset.slug, b.dataset.label), true));
     s.querySelector('#newCol').onsubmit = e => { e.preventDefault(); const c = ensureCol(e.target.n.value); if (c && !has(g.cols, c)) g.cols = [...(g.cols || []), c]; touch(g); save(); refresh(); };
     s.querySelector('#newTag').onsubmit = e => { e.preventDefault(); const t = ensureTag(e.target.n.value); if (t && !has(g.tags, t)) g.tags = [...(g.tags || []), t]; touch(g); save(); refresh(); };
     s.querySelector('#maxP').onchange = e => { g.maxP = parseInt(e.target.value) || 0; touch(g); save(); };
     s.querySelector('#note').onchange = e => { g.note = e.target.value; touch(g); save(); };
     s.querySelector('#delGame').onclick = async () => { if (await ask(`تحذف "${g.name}" من مكتبتك؟`, 'حذف')) { g.d = 1; touch(g); save(); closeSheet(); toast('انحذفت'); } };
+    if (g.rawg && user && (!meta.developers || !g.desc)) enrich(g);
   };
 }
 
-/* ---------- RAWG ---------- */
-async function rawg(path, params = {}) {
-  if (!cfg.rawg) throw new Error('nokey');
-  const u = new URL('https://api.rawg.io/api/' + path);
-  u.searchParams.set('key', cfg.rawg);
-  for (const k in params) u.searchParams.set(k, params[k]);
-  const r = await fetch(u);
-  if (r.status === 401 || r.status === 403) throw new Error('badkey');
-  if (!r.ok) throw new Error('RAWG ' + r.status);
-  return r.json();
+/* result rows (search & browse) */
+function resultRow(r) {
+  const img = crop(r.thumb || r.img);
+  const sub = [r.name_ar, r.year, (r.plats || []).slice(0, 3).join('، ')].filter(Boolean).join(' · ');
+  return `<div class="res"><div class="th" ${img ? `style="background-image:url('${esc(img)}')"` : ''}></div>
+    <div class="tx"><b>${esc(r.name)}</b><span class="mute">${esc(sub)}</span></div>
+    ${inLib(r) ? `<button class="btn sec sm" data-open="r${esc(r.id)}">فتح</button>` : `<button class="btn sm" data-add="${esc(r.id)}">إضافة</button>`}</div>`;
 }
-function fromRawg(x) {
-  return {
-    id: 'r' + x.id, rawg: x.id, name: x.name, img: x.background_image || '',
-    year: x.released ? +x.released.slice(0, 4) : null,
-    plats: (x.platforms || []).map(p => p.platform?.name).filter(Boolean),
-    genres: (x.genres || []).map(g => g.name),
-    cols: [], tags: [], modes: [], maxP: 0, note: '', added: now()
+let rowCache = new Map();
+function bindRows(root, stay) {
+  root.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = '…';
+    const id = await addGame(rowCache.get(+b.dataset.add));
+    toast('انضافت للمكتبة');
+    if (stay) { b.outerHTML = `<button class="btn sec sm" data-open="${esc(id)}">فتح</button>`; bindRows(root, stay); }
+    else openSheet(gameSheet(id), true);
+  });
+  root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openSheet(gameSheet(b.dataset.open), true));
+}
+const remember = rows => { for (const r of rows) rowCache.set(r.id, r); return rows; };
+
+/* browse like rawg.io tag / genre pages */
+function browseSheet(kind, slug, label) {
+  const st = { rows: [], page: 0, next: true, count: 0, order: '-added', busy: false, err: '' };
+  const load = async () => {
+    if (st.busy || !st.next) return;
+    st.busy = true; draw();
+    try { const d = await fn({ action: 'browse', kind, slug, page: st.page + 1, ordering: st.order }); st.page++; st.next = d.next; st.count = d.count; st.rows.push(...remember(d.results || [])); st.err = ''; }
+    catch (e) { st.err = errText(e); }
+    st.busy = false; draw();
   };
-}
-async function addFromRawg(x, withDetails = true) {
-  const id = 'r' + x.id;
-  if (db.games[id] && !db.games[id].d) return id;
-  const g = fromRawg(x);
-  if (withDetails) {
-    try { const d = await rawg('games/' + x.id); g.desc = (d.description_raw || '').slice(0, 700); if (!g.img) g.img = d.background_image || ''; } catch {}
+  function draw() {
+    if (stack[stack.length - 1] !== view) return;
+    $('#sheet').innerHTML = head(`${kind === 'tags' ? '#' : ''}${esc(label)}`) + `
+      <div class="li"><span class="mute" style="flex:1">${KINDS[kind] || ''}${st.count ? ` · ${st.count.toLocaleString('en')} لعبة في RAWG` : ''}</span>
+        <select id="ord" aria-label="الترتيب">${Object.entries(ORDERS).map(([k, v]) => `<option value="${k}" ${k === st.order ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div id="rows">${st.rows.map(resultRow).join('')}</div>
+      ${st.err ? `<p class="danger">${esc(st.err)}</p>` : ''}
+      ${st.busy ? '<p class="mute">جاري التحميل…</p>' : st.next ? '<div class="blk"><button class="btn sec" id="moreRows" style="width:100%">المزيد</button></div>' : ''}`;
+    bindRows($('#rows'), true);
+    $('#ord').onchange = e => { st.order = e.target.value; st.rows = []; st.page = 0; st.next = true; load(); };
+    $('#moreRows')?.addEventListener('click', load);
   }
-  db.games[id] = touch(g);
-  save();
-  return id;
+  const view = () => { draw(); if (!st.page && !st.busy && !st.err) load(); };
+  return view;
 }
-const rawgErr = e => e.message === 'nokey' ? 'حط مفتاح RAWG من الإعدادات أول.' : e.message === 'badkey' ? 'مفتاح RAWG غير صحيح.' : 'تعذّر الاتصال بـRAWG، تأكد من النت.';
 
-let lastResults = [], lastQ = '';
+/* add sheet: shared catalog first, RAWG when needed */
+let last = { q: '', rows: [], src: '' };
 function addSheet() {
   $('#sheet').innerHTML = head('إضافة لعبة') + `
-    ${cfg.rawg ? '' : `<p class="mute">عشان البحث يشتغل حط مفتاح RAWG المجاني من <button class="chip" id="toSet">الإعدادات</button></p>`}
-    <form class="li" id="sf"><input name="q" type="search" placeholder="اسم اللعبة…" value="${esc(lastQ)}" autocomplete="off"><button class="btn">بحث</button></form>
-    <div id="results">${resultsHtml()}</div>
+    ${user ? '' : `<p class="mute">سجّل دخولك عشان البحث يشتغل. <button class="chip" id="toSet">الإعدادات</button></p>`}
+    <form class="li" id="sf"><input name="q" type="search" placeholder="اسم اللعبة (عربي أو إنجليزي) أو رابط من rawg.io" value="${esc(last.q)}" autocomplete="off"><button class="btn">بحث</button></form>
+    <div id="results">${searchHtml()}</div>
     <div class="blk"><h3>إضافة دفعة وحدة</h3>
       <textarea id="bulk" rows="4" placeholder="اكتب اسم كل لعبة في سطر، والتطبيق يضيف أقرب نتيجة لكل اسم"></textarea>
       <div class="row" style="margin-top:8px"><button class="btn sec" id="bulkGo">إضافة الكل</button><span class="mute" id="bulkSt"></span></div>
@@ -353,84 +435,112 @@ function addSheet() {
       <form class="li" id="mf"><input name="n" placeholder="اسم اللعبة"><button class="btn sec sm">إضافة</button></form>
     </div>`;
   const s = $('#sheet');
-  s.querySelector('#toSet')?.addEventListener('click', () => openSheet(settingsSheet));
-  s.querySelector('#sf').onsubmit = async e => {
-    e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return;
-    lastQ = q; $('#results').innerHTML = '<p class="mute">جاري البحث…</p>';
-    try { lastResults = (await rawg('games', { search: q, page_size: 12 })).results || []; $('#results').innerHTML = resultsHtml(); bindResults(); }
-    catch (err) { $('#results').innerHTML = `<p class="danger">${esc(rawgErr(err))}</p>`; }
-  };
+  s.querySelector('#toSet')?.addEventListener('click', () => openSheet(settingsSheet, true));
+  s.querySelector('#sf').onsubmit = e => { e.preventDefault(); search(e.target.q.value.trim()); };
   s.querySelector('#mf').onsubmit = e => {
     e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return;
     const g = touch({ id: uid(), name: n, img: '', cols: [], tags: [], modes: [], maxP: 0, note: '', added: now() });
-    db.games[g.id] = g; save(); openSheet(gameSheet(g.id));
+    db.games[g.id] = g; save(); openSheet(gameSheet(g.id), true);
   };
-  s.querySelector('#bulkGo').onclick = async () => {
-    const names = $('#bulk').value.split('\n').map(x => x.trim()).filter(Boolean);
-    if (!names.length) return;
-    if (!cfg.rawg) return toast('حط مفتاح RAWG من الإعدادات أول.');
-    const st = $('#bulkSt'), miss = []; let ok = 0;
-    $('#bulkGo').disabled = true;
-    for (let i = 0; i < names.length; i++) {
-      st.textContent = `${i + 1} من ${names.length}…`;
-      try { const r = (await rawg('games', { search: names[i], page_size: 1 })).results?.[0]; if (r) { await addFromRawg(r, false); ok++; } else miss.push(names[i]); }
-      catch (err) { if (err.message !== 'RAWG 404') { miss.push(...names.slice(i)); toast(rawgErr(err)); break; } }
+  s.querySelector('#bulkGo').onclick = bulkAdd;
+  bindSearch();
+}
+function searchHtml() {
+  if (!last.q) return '';
+  if (last.src === 'busy') return '<p class="mute">جاري البحث…</p>';
+  if (last.src === 'err') return `<p class="danger">${esc(last.err)}</p>`;
+  return (last.src === 'local' ? '<p class="mute">من قاعدة ألعابكم</p>' : '<p class="mute">من RAWG</p>')
+    + (last.rows.map(resultRow).join('') || '<p class="mute">ما لقيت شيء.</p>')
+    + (last.src === 'local' ? '<div class="blk"><button class="btn sec" id="wider" style="width:100%">ما لقيتها؟ دوّر في RAWG</button></div>' : '');
+}
+function bindSearch() {
+  const r = $('#results'); if (!r) return;
+  bindRows(r, false);
+  r.querySelector('#wider')?.addEventListener('click', () => search(last.q, true));
+}
+async function search(q, wide = false) {
+  if (!q) return;
+  last = { q, rows: [], src: 'busy' }; $('#results').innerHTML = searchHtml();
+  try {
+    const m = q.match(/rawg\.io\/games\/([^/?#\s]+)/i);
+    if (m) {
+      const row = await fn({ action: 'details', slug: decodeURIComponent(m[1]) });
+      remember([row]); const id = await addGame(row, false); enrich(db.games[id]);
+      toast('انضافت للمكتبة'); openSheet(gameSheet(id), true); return;
     }
-    $('#bulkGo').disabled = false;
-    st.textContent = `انضافت ${ok}` + (miss.length ? ` · ما لقيت: ${miss.join('، ')}` : '');
-    if (!miss.length) $('#bulk').value = '';
-    render();
-  };
-  bindResults();
+    if (!user) throw new Error('login');
+    if (!wide) {
+      const { data, error } = await sb.rpc('search_games', { q, lim: 12 });
+      if (!error && data?.length) { last = { q, rows: remember(data), src: 'local' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
+    }
+    const d = await fn({ action: 'search', q });
+    last = { q, rows: remember(d.results || []), src: 'rawg' };
+  } catch (e) { last = { q, rows: [], src: 'err', err: errText(e) }; }
+  if ($('#results')) { $('#results').innerHTML = searchHtml(); bindSearch(); }
 }
-function resultsHtml() {
-  return lastResults.map((x, i) => {
-    const inLib = db.games['r' + x.id] && !db.games['r' + x.id].d;
-    const img = crop(x.background_image);
-    return `<div class="res"><div class="th" ${img ? `style="background-image:url('${esc(img)}')"` : ''}></div>
-      <div class="tx"><b>${esc(x.name)}</b><span class="mute">${esc([x.released?.slice(0, 4), (x.platforms || []).slice(0, 3).map(p => p.platform?.name).join('، ')].filter(Boolean).join(' · '))}</span></div>
-      ${inLib ? `<button class="btn sec sm" data-open="r${esc(x.id)}">فتح</button>` : `<button class="btn sm" data-add="${i}">إضافة</button>`}</div>`;
-  }).join('');
-}
-function bindResults() {
-  document.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => {
-    b.disabled = true; b.textContent = '…';
-    const id = await addFromRawg(lastResults[+b.dataset.add]);
-    toast('انضافت للمكتبة'); openSheet(gameSheet(id));
-  });
-  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openSheet(gameSheet(b.dataset.open)));
+async function bulkAdd() {
+  const names = $('#bulk').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (!names.length) return;
+  if (!user) return toast('سجّل دخولك من الإعدادات أول.');
+  const st = $('#bulkSt'), miss = []; let ok = 0;
+  $('#bulkGo').disabled = true;
+  for (let i = 0; i < names.length; i++) {
+    st.textContent = `${i + 1} من ${names.length}…`;
+    try {
+      let row = (await sb.rpc('search_games', { q: names[i], lim: 1 })).data?.[0];
+      if (!row) row = (await fn({ action: 'search', q: names[i], size: 1 })).results?.[0];
+      if (row) { await addGame(row, false); ok++; } else miss.push(names[i]);
+    } catch (e) { miss.push(...names.slice(i)); toast(errText(e)); break; }
+  }
+  $('#bulkGo').disabled = false;
+  st.textContent = `انضافت ${ok}` + (miss.length ? ` · ما لقيت: ${miss.join('، ')}` : '');
+  if (!miss.length) $('#bulk').value = '';
+  render();
+  for (const g of live(db.games)) if (g.rawg && !g.img?.includes('/storage/')) await enrich(g);
 }
 
-/* ---------- settings ---------- */
+/* ---------- settings & account ---------- */
 function settingsSheet() {
   const cs = live(db.cols).sort(sortAr), ts = live(db.tags).sort(sortAr);
-  const last = cfg.last ? new Date(cfg.last).toLocaleString('ar-SA-u-nu-latn') : 'ما صارت';
+  const trash = icon('M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14');
   $('#sheet').innerHTML = head('الإعدادات') + `
-    <div class="blk"><h3>مفتاح RAWG (للبحث عن الألعاب)</h3>
-      <form class="li" id="rk"><input name="k" type="password" autocomplete="off" placeholder="الصق المفتاح هنا" value="${esc(cfg.rawg || '')}"><button class="btn sm">حفظ</button></form>
-      <p class="mute">مجاني: سجّل في <a href="https://rawg.io/apidocs" target="_blank" rel="noopener">rawg.io/apidocs</a> واضغط Get API Key.</p>
-    </div>
-    <div class="blk"><h3>المزامنة بين أجهزتك (GitHub)</h3>
-      <form class="li" id="gk"><input name="k" type="password" autocomplete="off" placeholder="مفتاح GitHub (Token)" value="${esc(cfg.gh || '')}"><button class="btn sm">حفظ</button></form>
-      <p class="mute">سوّ مفتاح من <a href="https://github.com/settings/tokens/new?scopes=gist&description=GameVault" target="_blank" rel="noopener">هنا</a>، خلّ صلاحية gist بس مفعّلة، واختر مدة No expiration. حط نفس المفتاح في كل أجهزتك.</p>
-      <div class="row"><button class="btn sec sm" id="syncNow" ${cfg.gh ? '' : 'disabled'}>زامن الحين</button><span class="mute" id="syncSt">آخر مزامنة: ${esc(last)}</span></div>
+    <div class="blk"><h3>حسابي</h3>
+      ${user ? `<div class="li"><span style="flex:1" dir="ltr">${esc(user.email)}</span><button class="btn sec sm" id="out">تسجيل خروج</button></div>
+        <div class="row" style="margin-top:8px"><button class="btn sec sm" id="syncNow">زامن الحين</button><span class="mute" id="syncSt">${esc(syncMsg)}</span></div>`
+      : `<p class="mute" style="margin:0">سجّل بنفس الإيميل في كل أجهزتك، ومكتبتك تتزامن بينها.</p>
+        <form id="auth"><div class="li"><input name="e" type="email" autocomplete="email" placeholder="الإيميل" dir="ltr" required></div>
+        <div class="li"><input name="p" type="password" autocomplete="current-password" placeholder="كلمة المرور (6 أحرف أو أكثر)" dir="ltr" required minlength="6"></div>
+        <div class="row" style="margin-top:8px"><button class="btn" name="in">تسجيل دخول</button><button class="btn sec" name="up" type="button" id="signup">حساب جديد</button></div>
+        <p class="danger" id="authErr"></p></form>`}
     </div>
     <div class="blk"><h3>نسخة احتياطية</h3>
       <div class="row"><button class="btn sec sm" id="exp">تصدير ملف</button><label class="btn sec sm">استيراد ملف<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     </div>
     <div class="blk"><h3>الكولكشنات</h3>
-      ${cs.map(c => `<div class="li"><input data-rcol="${esc(c.id)}" value="${esc(c.name)}" aria-label="اسم الكولكشن"><button class="ib danger" data-dcol="${esc(c.id)}" aria-label="حذف"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
+      ${cs.map(c => `<div class="li"><input data-rcol="${esc(c.id)}" value="${esc(c.name)}" aria-label="اسم الكولكشن"><button class="ib danger" data-dcol="${esc(c.id)}" aria-label="حذف">${trash}</button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
     </div>
     <div class="blk"><h3>الهاشتاقات</h3>
       <p class="mute" style="margin:0">اختر "رئيسي" للهاشتاق الأساسي، أو اختر الهاشتاق اللي يكون تحته.</p>
       ${ts.map(t => `<div class="li"><input data-rtag="${esc(t.id)}" value="${esc(t.name)}" aria-label="اسم الهاشتاق">
         <select data-ptag="${esc(t.id)}" aria-label="تحت"><option value="">رئيسي</option>${ts.filter(o => o.id !== t.id && !descendants(t.id).has(o.id)).map(o => `<option value="${esc(o.id)}" ${t.parent === o.id ? 'selected' : ''}>تحت: ${esc(o.name)}</option>`).join('')}</select>
-        <button class="ib danger" data-dtag="${esc(t.id)}" aria-label="حذف"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
+        <button class="ib danger" data-dtag="${esc(t.id)}" aria-label="حذف">${trash}</button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
     </div>`;
   const s = $('#sheet');
-  s.querySelector('#rk').onsubmit = e => { e.preventDefault(); cfg.rawg = e.target.k.value.trim(); saveCfg(); toast('انحفظ مفتاح RAWG'); };
-  s.querySelector('#gk').onsubmit = e => { e.preventDefault(); const k = e.target.k.value.trim(); if (k !== cfg.gh) { cfg.gh = k; cfg.gist = null; } saveCfg(); toast('انحفظ'); refresh(); if (k) sync(); };
-  s.querySelector('#syncNow').onclick = () => sync(true);
+  const form = s.querySelector('#auth');
+  if (form) {
+    const go = async up => {
+      const e = form.e.value.trim(), p = form.p.value, err = $('#authErr');
+      if (!e || p.length < 6) { err.textContent = 'اكتب الإيميل وكلمة مرور 6 أحرف أو أكثر.'; return; }
+      err.textContent = '…';
+      const { error } = up ? await sb.auth.signUp({ email: e, password: p }) : await sb.auth.signInWithPassword({ email: e, password: p });
+      if (error) err.textContent = /Invalid login/i.test(error.message) ? 'الإيميل أو كلمة المرور غلط.' : /registered/i.test(error.message) ? 'هذا الإيميل مسجل، اضغط تسجيل دخول.' : error.message;
+      else { form.reset(); toast(up ? 'انسوّى حسابك' : 'أهلاً فيك'); }
+    };
+    form.onsubmit = e => { e.preventDefault(); go(false); };
+    s.querySelector('#signup').onclick = () => go(true);
+  }
+  s.querySelector('#out')?.addEventListener('click', async () => { if (await ask('تسجل خروج؟ مكتبتك تبقى محفوظة في هذا الجهاز وفي حسابك.', 'خروج')) await sb.auth.signOut(); });
+  s.querySelector('#syncNow')?.addEventListener('click', () => sync(true));
   s.querySelector('#exp').onclick = () => {
     const b = new Blob([JSON.stringify(db)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(b);
@@ -438,8 +548,7 @@ function settingsSheet() {
   };
   s.querySelector('#imp').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (!d.games) throw 0; merge(d); save(); toast('تم الاستيراد والدمج'); refresh(); }
-    catch { toast('الملف غير صالح'); }
+    try { const d = JSON.parse(await f.text()); if (!d.games) throw 0; merge(d); save(); toast('تم الاستيراد والدمج'); refresh(); } catch { toast('الملف غير صالح'); }
   };
   s.querySelectorAll('[data-rcol]').forEach(i => i.onchange = () => { const c = db.cols[i.dataset.rcol]; if (i.value.trim()) { c.name = i.value.trim(); touch(c); save(); } });
   s.querySelectorAll('[data-rtag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.rtag]; if (i.value.trim()) { t.name = i.value.trim(); touch(t); save(); } });
@@ -455,57 +564,32 @@ function settingsSheet() {
   });
 }
 
-/* ---------- sync (private GitHub gist) ---------- */
+/* ---------- sync with my account ---------- */
 function mergeMap(a = {}, b = {}) { const o = { ...a }; for (const k in b) if (!o[k] || (b[k].u || 0) > (o[k].u || 0)) o[k] = b[k]; return o; }
 function merge(r) { for (const k of ['games', 'cols', 'tags']) db[k] = mergeMap(db[k], r[k]); }
-async function gh(path, opt = {}) {
-  const r = await fetch('https://api.github.com' + path, { ...opt, cache: 'no-store', headers: { Authorization: 'Bearer ' + cfg.gh, Accept: 'application/vnd.github+json', ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
-  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
-  return r.json();
-}
-async function findGist() {
-  if (cfg.gist) return cfg.gist;
-  for (let p = 1; p <= 10; p++) {
-    const l = await gh(`/gists?per_page=100&page=${p}`);
-    const g = l.find(x => x.files && x.files[FN]);
-    if (g) { cfg.gist = g.id; saveCfg(); return g.id; }
-    if (l.length < 100) break;
-  }
-  return null;
-}
-let syncing = false, again = false, pushT;
-function setDot(t) { $('#syncDot').textContent = t; const s = $('#syncSt'); if (s) s.textContent = t; }
-function schedulePush() { if (!cfg.gh) return; clearTimeout(pushT); setDot('●'); pushT = setTimeout(() => sync(), 2500); }
+let syncing = false, again = false, pushT, syncMsg = '';
+function setSync(t, dot) { syncMsg = t; $('#syncDot').textContent = dot ?? ''; const s = $('#syncSt'); if (s) s.textContent = t; }
+function schedulePush() { if (!user) return; clearTimeout(pushT); setSync('بانتظار المزامنة', '●'); pushT = setTimeout(() => sync(), 2000); }
 async function sync(manual) {
-  if (!cfg.gh) return;
+  if (!user) return;
   if (syncing) { again = true; return; }
-  syncing = true; setDot('جاري المزامنة…');
+  syncing = true; setSync('جاري المزامنة…', '…');
   try {
-    let id = await findGist(), txt = null;
-    if (id) {
-      let g;
-      try { g = await gh('/gists/' + id); }
-      catch (e) { if (e.status === 404) { cfg.gist = null; saveCfg(); id = await findGist(); g = id && await gh('/gists/' + id); } else throw e; }
-      const f = g?.files?.[FN];
-      if (f) { txt = f.truncated ? await (await fetch(f.raw_url, { cache: 'no-store' })).text() : f.content; merge(JSON.parse(txt)); }
-    }
+    const { data, error } = await sb.from('libraries').select('data').eq('user_id', user.id).maybeSingle();
+    if (error) throw error;
+    const remote = data?.data && data.data.games ? data.data : null;
+    const before = remote ? JSON.stringify(remote) : '';
+    if (remote) merge(remote);
     save(false);
-    const body = JSON.stringify(db);
-    if (!id) {
-      const g = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: 'مكتبة ألعابي – GameVault', public: false, files: { [FN]: { content: body } } }) });
-      cfg.gist = g.id;
-    } else if (body !== txt) {
-      await gh('/gists/' + id, { method: 'PATCH', body: JSON.stringify({ files: { [FN]: { content: body } } }) });
+    const clean = { v: 2, games: db.games, cols: db.cols, tags: db.tags };
+    if (JSON.stringify(clean) !== before) {
+      const { error: e2 } = await sb.from('libraries').upsert({ user_id: user.id, data: clean, updated_at: new Date().toISOString() });
+      if (e2) throw e2;
     }
-    cfg.last = now(); saveCfg();
-    setDot(''); if (manual) toast('تمت المزامنة');
-    if ($('#ov').hidden) render(); else if (manual) refresh(); else renderGrid();
-  } catch (e) {
-    setDot('⚠');
-    const m = e.status === 401 ? 'مفتاح GitHub غير صحيح أو منتهي' : e.status === 403 || e.status === 404 ? 'المفتاح ما فيه صلاحية gist' : 'تعذّرت المزامنة، تأكد من النت';
-    const s = $('#syncSt'); if (s) s.textContent = m;
-    if (manual) toast(m);
-  }
+    setSync('تمت المزامنة ' + new Date().toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }));
+    if (manual) toast('تمت المزامنة');
+    if ($('#ov').hidden) render(); else renderGrid();
+  } catch (e) { setSync('تعذّرت المزامنة، تأكد من النت', '⚠'); if (manual) toast('تعذّرت المزامنة'); }
   syncing = false;
   if (again) { again = false; sync(); }
 }
@@ -513,7 +597,8 @@ async function sync(manual) {
 /* ---------- events ---------- */
 $('#addBtn').onclick = () => openSheet(addSheet);
 $('#setBtn').onclick = () => openSheet(settingsSheet);
-$('#ov').onclick = e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) closeSheet(); };
+$('#acct').onclick = () => openSheet(settingsSheet);
+$('#ov').onclick = e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) closeSheet(); else if (e.target.closest('[data-back]')) back(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ov2').hidden) $('#ov2').hidden = true; else if (!$('#ov').hidden) closeSheet(); } });
 $('#q').oninput = e => { F.q = e.target.value; renderGrid(); };
 $('#sort').onchange = e => { F.sort = e.target.value; renderGrid(); };
@@ -532,8 +617,13 @@ $('#grid').onclick = e => { const c = e.target.closest('[data-game]'); if (c) op
 $('#empty').onclick = e => { if (e.target.id === 'emptyAdd') openSheet(addSheet); };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
 
+sb.auth.onAuthStateChange((ev, session) => {
+  const was = user?.id; user = session?.user || null;
+  if (user && user.id !== was) sync();
+  if (!user) setSync('');
+  if (!$('#ov').hidden && stack.length) refresh(); else render();
+});
 render();
-sync();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
