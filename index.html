@@ -148,6 +148,119 @@ const PCOUNTS = [2, 3, 4, 8];
 const KINDS = { genres: 'التصنيف', tags: 'الهاشتاقات', developers: 'المطوّر', publishers: 'الناشر' };
 const ORDERS = { '-added': 'الأكثر إضافة', '-rating': 'الأعلى تقييماً', '-released': 'الأحدث', '-metacritic': 'Metacritic' };
 
+/* English game title -> Arabic phonetic spelling */
+const AR_DICT = {
+  the:'ذا', of:'أوف', and:'آند', a:'أ', to:'تو', for:'فور', in:'إن', on:'أون', it:'إت', us:'أص', my:'ماي', no:'نو', at:'آت', is:'إز',
+  god:'قود', war:'وار', wars:'وورز', call:'كول', duty:'ديوتي', knight:'نايت', hollow:'هولو', dark:'دارك', souls:'سولز', soul:'سول',
+  dead:'ديد', red:'ريد', redemption:'ريدمبشن', grand:'قراند', theft:'ثفت', auto:'أوتو', legend:'ليجند', legends:'ليجندز',
+  zelda:'زيلدا', mario:'ماريو', super:'سوبر', resident:'ريزدنت', evil:'إيفل', final:'فاينل', fantasy:'فانتسي',
+  "assassin's":'أساسنز', assassins:'أساسنز', assassin:'أساسن', creed:'كريد', last:'لاست', horizon:'هورايزن', zero:'زيرو',
+  forbidden:'فوربدن', west:'ويست', spider:'سبايدر', man:'مان', batman:'باتمان', arkham:'أركام', city:'سيتي', asylum:'أسايلم',
+  elden:'إلدن', ring:'رينق', witcher:'ويتشر', wild:'وايلد', hunt:'هنت', cyberpunk:'سايبربنك', minecraft:'ماين كرافت',
+  fortnite:'فورتنايت', overwatch:'أوفرواتش', valorant:'فالورانت', league:'ليق', counter:'كاونتر', strike:'سترايك',
+  half:'هاف', life:'لايف', portal:'بورتال', mass:'ماس', effect:'إفكت', star:'ستار', battlefield:'باتلفيلد', apex:'أيبكس',
+  takes:'تيكس', two:'تو', way:'واي', out:'أوت', little:'ليتل', nightmares:'نايتميرز', inside:'إنسايد', limbo:'ليمبو',
+  silksong:'سيلك سونق', celeste:'سيليست', hades:'هيدس', stardew:'ستاردو', valley:'فالي', terraria:'تيراريا', among:'أمونق',
+  metal:'ميتال', gear:'قير', gears:'قيرز', solid:'سوليد', death:'ديث', stranding:'ستراندنق', ghost:'قوست', tsushima:'تسوشيما',
+  sekiro:'سيكيرو', shadows:'شادوز', shadow:'شادو', die:'داي', twice:'تواس', bloodborne:'بلودبورن', devil:'ديفل', may:'مي',
+  cry:'كراي', street:'ستريت', fighter:'فايتر', mortal:'مورتال', kombat:'كومبات', tekken:'تيكن', crash:'كراش',
+  bandicoot:'بانديكوت', sonic:'سونيك', hedgehog:'هيدجهوق', pokemon:'بوكيمون', 'pokémon':'بوكيمون', kingdom:'كينقدوم',
+  hearts:'هارتس', persona:'بيرسونا', yakuza:'ياكوزا', like:'لايك', dragon:'دراقون', age:'إيج', origins:'أوريجنز',
+  skyrim:'سكايرم', elder:'إلدر', scrolls:'سكرولز', fallout:'فول أوت', new:'نيو', vegas:'فيقاس', bioshock:'بايوشوك',
+  infinite:'إنفينت', halo:'هيلو', forza:'فورزا', rocket:'روكت', mouse:'ماوس', how:'هاو', fish:'فيش', alice:'أليس',
+  madness:'مادنس', returns:'ريتيرنز', mewgenics:'ميوجينكس', plague:'بليق', tale:'تيل', innocence:'إنوسنس', requiem:'ريكوييم',
+  uncharted:'أنتشارتد', days:'ديز', gone:'قون', until:'أنتل', dawn:'دون', detroit:'ديترويت', become:'بيكم', human:'هيومن',
+  heavy:'هيفي', rain:'رين', beyond:'بيوند', ori:'أوري', blind:'بلايند', forest:'فورست', will:'ويل', wisps:'ويسبس',
+  rayman:'رايمان', cuphead:'كب هيد', undertale:'أندرتيل', diablo:'ديابلو', world:'وورلد', warcraft:'واركرافت',
+  starcraft:'ستاركرافت', overcooked:'أوفركوكد', sea:'سي', thieves:'ثيفز', ark:'آرك', survival:'سرفايفل', evolved:'إيفولفد',
+  rust:'رست', pubg:'ببجي', battlegrounds:'باتلقراوندز', destiny:'دستني', borderlands:'بوردرلاندز', far:'فار',
+  watch:'واتش', dogs:'دوقز', prince:'برنس', persia:'بيرشا', tomb:'تومب', raider:'رايدر', hitman:'هتمان', need:'نيد',
+  speed:'سبيد', most:'موست', wanted:'وانتد', burnout:'بيرن أوت', paradise:'بارادايس', black:'بلاك', ops:'أوبس',
+  modern:'مودرن', warfare:'وورفير', remake:'ريميك', remastered:'ريماسترد', edition:'إديشن', definitive:'ديفنتف',
+  game:'قيم', games:'قيمز', year:'يير', complete:'كومبليت', deluxe:'ديلوكس', chronicles:'كرونيكلز', story:'ستوري',
+  chapter:'تشابتر', part:'بارت', episode:'إبيسود', saga:'ساقا', collection:'كولكشن', trilogy:'ترولوجي', rise:'رايز',
+  fall:'فول', return:'ريترن', revenge:'ريفنج', king:'كينق', kings:'كينقز', queen:'كوين', lord:'لورد', lords:'لوردز',
+  fallen:'فولن', ragnarok:'راقناروك', 'ragnarök':'راقناروك', odyssey:'أوديسي', valhalla:'فالهالا', mirage:'ميراج',
+  unity:'يونتي', syndicate:'سنديكيت', flag:'فلاق', brotherhood:'براذرهود', revelations:'ريفليشنز', night:'نايت',
+  light:'لايت', blood:'بلود', fire:'فاير', ice:'آيس', iron:'آيرن', steel:'ستيل', sword:'سورد', swords:'سوردز',
+  hero:'هيرو', heroes:'هيروز', tales:'تيلز', quest:'كويست', adventure:'أدفنتشر', adventures:'أدفنتشرز', island:'آيلند',
+  space:'سبيس', planet:'بلانيت', earth:'إيرث', sky:'سكاي', sun:'صن', moon:'مون', stars:'ستارز', time:'تايم', one:'ون',
+  three:'ثري', four:'فور', five:'فايف', ultimate:'ألتميت', ninja:'نينجا', gaiden:'قايدن', samurai:'ساموراي',
+  monster:'مونستر', monsters:'مونسترز', hunter:'هنتر', hunters:'هنترز', rise_:'رايز', house:'هاوس', home:'هوم',
+  school:'سكول', simulator:'سيميوليتر', farm:'فارم', farming:'فارمنق', racing:'ريسنق', race:'ريس', car:'كار', cars:'كارز',
+  football:'فوتبول', fifa:'فيفا', nba:'إن بي إيه', pes:'بيس', sports:'سبورتس', silent:'سايلنت', hill:'هيل', alan:'آلن',
+  wake:'ويك', control:'كنترول', max:'ماكس', payne:'باين', saints:'سينتس', row:'رو', sleeping:'سليبنق', dogs_:'دوقز',
+  just:'جست', cause:'كوز', mad:'ماد', lost:'لوست', ark_:'آرك', it_:'إت', takes_:'تيكس', split:'سبلت', fiction:'فكشن',
+  journey:'جيرني', flower:'فلاور', stray:'ستراي', tunic:'تونك', dredge:'دريدج', outer:'آوتر', wilds:'وايلدز',
+  baldur:"بالدرز", "baldur's":'بالدرز', gate:'قيت', divinity:'ديفينتي', original:'أوريجنال', sin:'سن', starfield:'ستارفيلد',
+  palworld:'بالوورلد', helldivers:'هيلدايفرز', lethal:'ليثال', company:'كومباني', phasmophobia:'فازموفوبيا',
+  sacrifice:'ساكريفايس', legacy:'ليقاسي', hogwarts:'هوقوورتس', cells:'سيلز', cell:'سيل', bones:'بونز', skull:'سكل', hellblade:'هيلبليد', vampire:'فامباير', survivors:'سرفايفرز', survivor:'سرفايفر', dread:'دريد', metroid:'ميترويد', miles:'مايلز', elysium:'إليزيوم', lamb:'لامب', cult:'كالت', hire:'هاير', outlast:'آوت لاست', subnautica:'سبنوتيكا', frostpunk:'فروست بنك', valheim:'فالهايم', royal:'رويال', inscryption:'إنسكربشن', dave:'ديف', diver:'دايفر', lies:'لايز', p:'بي', wukong:'ووكونق', myth:'مث', silent_:'سايلنت',
+};
+
+function arabizeWord(w) {
+  const low = w.toLowerCase();
+  if (AR_DICT[low]) return AR_DICT[low];
+  if (/^\d+$/.test(w)) return w;
+  const roman = { ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xv: '15', xvi: '16' };
+  if (roman[low] && w === w.toUpperCase()) return roman[low];
+  if (/^[A-Z]{2,4}$/.test(w)) { // acronyms like GTA, DLC
+    const L = { A:'إيه',B:'بي',C:'سي',D:'دي',E:'إي',F:'إف',G:'جي',H:'إتش',I:'آي',J:'جيه',K:'كيه',L:'إل',M:'إم',N:'إن',O:'أو',P:'بي',Q:'كيو',R:'آر',S:'إس',T:'تي',U:'يو',V:'في',W:'دبليو',X:'إكس',Y:'واي',Z:'زد' };
+    return [...w].map(c => L[c] || c).join(' ');
+  }
+  let s = low.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z']/g, '').replace(/'/g, '');
+  if (!s) return w;
+  // plural "s" after a vowel sound sounds like z
+  let suffix = '';
+  if (s.length > 3 && /[aeiou]s$/.test(s.slice(-2)) === false && s.endsWith('s') && !s.endsWith('ss') && !s.endsWith('us')) { suffix = /[aeiouy]$|[bdglmnrvw]$/.test(s.slice(0, -1)) ? 'ز' : 'س'; s = s.slice(0, -1); }
+  if (s.length > 3 && s.endsWith('e') && !/[aeiou]e$/.test(s)) s = s.slice(0, -1); // silent final e
+  const rules = [
+    ['tion', 'شن'], ['sion', 'جن'], ['igh', 'اي'], ['ough', 'و'], ['eau', 'و'],
+    ['sch', 'ش'], ['tch', 'تش'], ['sh', 'ش'], ['ch', 'تش'], ['th', 'ث'], ['ph', 'ف'], ['kh', 'خ'], ['gh', 'ق'],
+    ['ck', 'ك'], ['qu', 'كو'], ['ng', 'نق'], ['oo', 'و'], ['ee', 'ي'], ['ea', 'ي'], ['ai', 'اي'], ['ay', 'اي'],
+    ['ey', 'ي'], ['ei', 'اي'], ['ie', 'ي'], ['ou', 'او'], ['ow', 'او'], ['oa', 'و'], ['au', 'و'], ['aw', 'و'], ['oi', 'وي'], ['oy', 'وي'],
+  ];
+  const single = { b:'ب', c:'ك', d:'د', f:'ف', g:'ق', h:'ه', j:'ج', k:'ك', l:'ل', m:'م', n:'ن', p:'ب', q:'ك', r:'ر', s:'س', t:'ت', v:'ف', w:'و', x:'كس', y:'ي', z:'ز',
+    a:'ا', e:'ي', i:'ي', o:'و', u:'ا' };
+  let out = '', i = 0;
+  while (i < s.length) {
+    let hit = null;
+    for (const [k, v] of rules) if (s.startsWith(k, i)) { hit = [k, v]; break; }
+    const c = s[i], nx = s[i + 1] || '';
+    if (i === 0) {
+      if (hit && /^[aeiou]/.test(hit[0])) { out += 'أ' + (hit[1].startsWith('ا') ? hit[1].slice(1) : hit[1]); i += hit[0].length; continue; }
+      if (c === 'a') { out += 'أ'; i++; continue; }
+      if (c === 'e' || c === 'i') { out += 'إ'; i++; continue; }
+      if (c === 'o') { out += 'أو'; i++; continue; }
+      if (c === 'u') { out += 'أ'; i++; continue; }
+      if (c === 'y' && /[aeiou]/.test(nx)) { out += 'ي'; i++; continue; }
+    }
+    if (hit) { out += hit[1]; i += hit[0].length; continue; }
+    if (c === nx && !/[aeiou]/.test(c)) { i++; continue; } // double consonant
+    if (c === 'c') { out += /[eiy]/.test(nx) ? 'س' : 'ك'; i++; continue; }
+    if (c === 'g') { out += /[eiy]/.test(nx) ? 'ج' : 'ق'; i++; continue; }
+    if (c === 'e' && i > 0 && i < s.length - 1 && !/[aeiou]/.test(s[i - 1]) && !/[aeiou]/.test(nx)) { i++; continue; } // short e
+    if (c === 'u' && i > 0 && !/[aeiou]/.test(nx)) { out += 'ا'; i++; continue; }
+    if (c === 'y' && i === s.length - 1) { out += 'ي'; i++; continue; }
+    if (c === 'a' && i === s.length - 1) { out += 'ا'; i++; continue; }
+    out += single[c] || ''; i++;
+  }
+  out = out.replace(/(.)\1+/g, '$1');
+  return out + suffix;
+}
+
+function arabize(name) {
+  if (!name) return '';
+  return name
+    .replace(/[™®©]/g, '')
+    .split(/(\s+|[:\-–—&/()+,.!?])/)
+    .map(p => /^[A-Za-zÀ-ÿ'’0-9]+$/.test(p) ? arabizeWord(p.replace(/’/g, "'")) : p === '&' ? 'و' : p)
+    .join('')
+    .replace(/\s*:\s*/g, ': ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+const normAr = s => (s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[جغ]/g, 'ق').replace(/[\s:\-]/g, '').toLowerCase();
+
 /* ---------- storage ---------- */
 const blank = () => ({ v: 2, games: {}, cols: {}, tags: {} });
 let db, user = null;
@@ -214,10 +327,10 @@ const errText = e => e.message === 'login' ? 'سجّل دخولك من الإع�
 /* ---------- filters ---------- */
 const F = { q: '', cols: new Set(), tags: new Set(), modes: new Set(), minP: 0, sort: 'new', tab: 'cols' };
 function filtered() {
-  const q = F.q.trim().toLowerCase();
+  const q = F.q.trim().toLowerCase(), nq = normAr(q);
   const tagSets = [...F.tags].map(t => descendants(t));
   let list = live(db.games).filter(g => {
-    if (q && ![g.name, g.name_ar, g.note].some(v => (v || '').toLowerCase().includes(q))) return false;
+    if (q && ![g.name, g.name_ar, g.note].some(v => (v || '').toLowerCase().includes(q)) && !(nq && normAr(g.name_ar).includes(nq))) return false;
     if (F.cols.size && !(g.cols || []).some(c => F.cols.has(c))) return false;
     for (const s of tagSets) if (!(g.tags || []).some(t => s.has(t))) return false;
     if (F.modes.size && !(g.modes || []).some(m => F.modes.has(m))) return false;
@@ -290,6 +403,7 @@ async function addGame(row, details = true) {
     meta: row.meta || {}, desc: row.descr || old?.desc || '', d: 0,
     cols: old?.cols || [], tags: old?.tags || [], modes: old?.modes || [], maxP: old?.maxP || 0, note: old?.note || '', added: now()
   });
+  if (!g.name_ar) { g.name_ar = arabize(g.name); if (user && g.rawg) sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {}); }
   db.games[id] = g; save();
   if (details) enrich(g);
   return id;
@@ -327,7 +441,7 @@ function gameSheet(id) {
     $('#sheet').innerHTML = head(esc(g.name)) + `
       ${img ? `<div class="hero" style="background-image:url('${esc(img)}')"></div>` : ''}
       <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
-      ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
+      ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="sugAr" title="اقتراح نطق عربي">اقتراح</button><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
       ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
 
       ${g.rawg ? `<div class="blk"><h3>من RAWG — اضغط أي واحد يطلع لك نفس ألعاب موقعهم</h3>${rawgChips || (user ? '<span class="mute">جاري التحميل…</span>' : '<span class="mute">سجّل دخولك عشان تطلع.</span>')}</div>` : ''}
@@ -353,6 +467,7 @@ function gameSheet(id) {
 
     const s = $('#sheet');
     s.querySelector('#more')?.addEventListener('click', e => { $('#desc').classList.toggle('open'); e.target.textContent = $('#desc').classList.contains('open') ? 'عرض أقل' : 'عرض المزيد'; });
+    s.querySelector('#sugAr')?.addEventListener('click', () => { $('#arName').value = arabize(g.name); $('#arName').focus(); });
     s.querySelector('#saveAr')?.addEventListener('click', async () => {
       const v = $('#arName').value.trim(); g.name_ar = v || null; touch(g); save();
       if (user) { const { error } = await sb.rpc('set_game_ar', { gid: g.rawg, ar: v }); toast(error ? 'انحفظ عندك بس، تعذّر مشاركته' : 'انحفظ الاسم العربي للكل'); }
@@ -513,6 +628,9 @@ function settingsSheet() {
         <div class="row" style="margin-top:8px"><button class="btn" name="in">تسجيل دخول</button><button class="btn sec" name="up" type="button" id="signup">حساب جديد</button></div>
         <p class="danger" id="authErr"></p></form>`}
     </div>
+    <div class="blk"><h3>الأسماء العربية</h3>
+      <div class="row"><button class="btn sec sm" id="arAll">عرّب أسماء الألعاب الناقصة</button><span class="mute" id="arSt"></span></div>
+    </div>
     <div class="blk"><h3>نسخة احتياطية</h3>
       <div class="row"><button class="btn sec sm" id="exp">تصدير ملف</button><label class="btn sec sm">استيراد ملف<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     </div>
@@ -541,6 +659,11 @@ function settingsSheet() {
   }
   s.querySelector('#out')?.addEventListener('click', async () => { if (await ask('تسجل خروج؟ مكتبتك تبقى محفوظة في هذا الجهاز وفي حسابك.', 'خروج')) await sb.auth.signOut(); });
   s.querySelector('#syncNow')?.addEventListener('click', () => sync(true));
+  s.querySelector('#arAll').onclick = async () => {
+    const list = live(db.games).filter(g => !g.name_ar); let n = 0;
+    for (const g of list) { g.name_ar = arabize(g.name); touch(g); n++; if (user && g.rawg) await sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {}); }
+    save(); $('#arSt').textContent = n ? `انعرّب ${n} اسم` : 'كل الألعاب لها أسماء عربية';
+  };
   s.querySelector('#exp').onclick = () => {
     const b = new Blob([JSON.stringify(db)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(b);
