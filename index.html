@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مكتبة ألعابي</title>
+<meta name="theme-color" content="#11131c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ألعابي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#11131c;--panel:#1b1e2b;--panel2:#252939;--line:#33384d;--ink:#eef0f7;--mute:#9aa0b8;--acc:#ff5d73;--acc2:#4cc9f0;--ok:#5fd38d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc2);outline-offset:1px}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{background:var(--acc);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.sec{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:14px;white-space:nowrap;min-height:36px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.sub{font-size:13px;opacity:.95}
+.chip .n{opacity:.7;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mute{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:calc(env(safe-area-inset-top) + 10px) 16px 8px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;max-width:1240px;margin:auto}
+.top h1{font-size:24px;margin:0;flex:1;line-height:1.1}
+.top h1 small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}
+.ib.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.sbar{max-width:1240px;margin:8px auto 0;display:flex;gap:8px}
+.sbar select{width:auto;flex:none}
+.tabs{max-width:1240px;margin:8px auto 0;display:flex;gap:6px}
+.tabs button{flex:1;padding:8px;border-radius:10px;font-size:14px;color:var(--mute);background:var(--panel);min-height:40px}
+.tabs button.on{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--acc)}
+.chips{max-width:1240px;margin:8px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.active{max-width:1240px;margin:6px auto 0;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.active button{color:var(--acc);font-size:13px;min-height:32px}
+</style>
+<header>
+  <div class="top">
+    <h1>مكتبة ألعابي<small id="count">0 لعبة</small></h1>
+    <span id="syncDot" class="mute" title="المزامنة"></span>
+    <button class="ib" id="setBtn" aria-label="الإعدادات"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="ib acc" id="addBtn" aria-label="إضافة لعبة"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="sbar">
+    <input id="q" type="search" placeholder="ابحث في مكتبتك…" autocomplete="off">
+    <select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="name">الاسم</option><option value="year">سنة الإصدار</option></select>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-tab="cols" class="on">الكولكشنات</button>
+    <button data-tab="tags">الهاشتاقات</button>
+    <button data-tab="players">اللاعبين</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="active" id="active"></div>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:14px 16px calc(env(safe-area-inset-bottom) + 40px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--panel);border-radius:14px;overflow:hidden;text-align:start;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .im{aspect-ratio:3/2;background:var(--panel2) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:28px;font-weight:700}
+.card .bd{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px}
+.card b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .tg{display:flex;gap:4px;flex-wrap:wrap}
+.card .tg span{font-size:11px;background:var(--panel2);border-radius:6px;padding:1px 6px;color:var(--mute)}
+.empty{text-align:center;padding:60px 20px;color:var(--mute)}
+.empty .btn{margin-top:14px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:20px}
+footer a{color:var(--acc2)}
+</style>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden></div>
+</main>
+<footer>بيانات الألعاب والصور من <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:var(--panel);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 20px)}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:20px}}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sh h2{flex:1;margin:0;font-size:20px;line-height:1.25}
+.blk{margin:16px 0 0}
+.blk h3{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:500}
+.hero{aspect-ratio:16/9;border-radius:14px;background:var(--panel2) center/cover;margin-bottom:10px}
+.res{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--panel2);margin-top:8px}
+.res .th{width:72px;height:48px;border-radius:8px;background:var(--bg) center/cover;flex:none}
+.res .tx{flex:1}
+.res .tx b{display:block;font-size:15px;line-height:1.3}
+.desc{font-size:14px;color:var(--mute);max-height:7.5em;overflow:hidden;position:relative}
+.desc.open{max-height:none}
+.li{display:flex;gap:8px;align-items:center;margin-top:8px}
+.li input{flex:1}
+.li select{width:9em;flex:none}
+.danger{color:var(--acc)}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 20px);left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:40;font-size:14px;max-width:90vw}
+.toast[hidden]{display:none}
+.dlg p{margin:0 0 14px}
+a{color:var(--acc2)}
+</style>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="ov2" hidden><div class="sheet dlg" id="dlg" role="alertdialog"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const now = () => Date.now();
+const LS = 'gv-data', LSC = 'gv-cfg', FN = 'gamevault.json';
+const MODES = ['فردي', 'تعاوني محلي', 'تعاوني أونلاين', 'تنافسي محلي', 'تنافسي أونلاين'];
+const PCOUNTS = [2, 3, 4, 8];
+
+/* ---------- storage ---------- */
+const blank = () => ({ v: 1, games: {}, cols: {}, tags: {} });
+let db, cfg;
+try { db = JSON.parse(localStorage.getItem(LS)) || blank(); } catch { db = blank(); }
+try { cfg = JSON.parse(localStorage.getItem(LSC)) || {}; } catch { cfg = {}; }
+for (const k of ['games', 'cols', 'tags']) db[k] ||= {};
+const saveCfg = () => { try { localStorage.setItem(LSC, JSON.stringify(cfg)); } catch {} };
+function save(sync = true) {
+  try { localStorage.setItem(LS, JSON.stringify(db)); } catch (e) { toast('تعذّر الحفظ في الجهاز'); }
+  if (sync) schedulePush();
+}
+const live = o => Object.values(o).filter(x => !x.d);
+const touch = x => (x.u = now(), x);
+
+/* ---------- helpers ---------- */
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function ask(msg, okText = 'تأكيد') {
+  return new Promise(res => {
+    $('#dlg').innerHTML = `<p>${esc(msg)}</p><div class="row"><button class="btn" data-a="y">${esc(okText)}</button><button class="btn sec" data-a="n">إلغاء</button></div>`;
+    $('#ov2').hidden = false;
+    $('#dlg').onclick = e => { const a = e.target.closest('[data-a]'); if (!a) return; $('#ov2').hidden = true; res(a.dataset.a === 'y'); };
+  });
+}
+const crop = u => u ? u.replace('/media/games/', '/media/crop/600/400/games/').replace('/media/screenshots/', '/media/crop/600/400/screenshots/') : '';
+const initials = n => esc((n || '?').trim().slice(0, 2));
+const colName = id => db.cols[id] && !db.cols[id].d ? db.cols[id].name : null;
+function tagLabel(id) { const t = db.tags[id]; if (!t || t.d) return null; const p = t.parent && db.tags[t.parent] && !db.tags[t.parent].d ? db.tags[t.parent].name + ' › ' : ''; return p + t.name; }
+function descendants(id, seen = new Set()) {
+  seen.add(id);
+  for (const t of live(db.tags)) if (t.parent === id && !seen.has(t.id)) descendants(t.id, seen);
+  return seen;
+}
+const sortAr = (a, b) => a.name.localeCompare(b.name, 'ar');
+
+/* find or create collection / tag by name ("رعب/نجاة" = main/sub) */
+function ensureCol(name) {
+  name = name.trim(); if (!name) return null;
+  let c = live(db.cols).find(x => x.name === name);
+  if (!c) { c = touch({ id: uid(), name }); db.cols[c.id] = c; }
+  return c.id;
+}
+function ensureTag(path) {
+  const parts = path.split(/[\/›>]/).map(s => s.replace(/^#/, '').trim()).filter(Boolean);
+  let parent = null, id = null;
+  for (const name of parts) {
+    let t = live(db.tags).find(x => x.name === name && (x.parent || null) === parent);
+    if (!t) { t = touch({ id: uid(), name, parent }); db.tags[t.id] = t; }
+    parent = id = t.id;
+  }
+  return id;
+}
+
+/* ---------- filters ---------- */
+const F = { q: '', cols: new Set(), tags: new Set(), modes: new Set(), minP: 0, sort: 'new', tab: 'cols' };
+
+function filtered() {
+  const q = F.q.trim().toLowerCase();
+  const tagSets = [...F.tags].map(t => descendants(t));
+  let list = live(db.games).filter(g => {
+    if (q && !(g.name || '').toLowerCase().includes(q) && !(g.note || '').toLowerCase().includes(q)) return false;
+    if (F.cols.size && !(g.cols || []).some(c => F.cols.has(c))) return false;
+    for (const s of tagSets) if (!(g.tags || []).some(t => s.has(t))) return false;
+    if (F.modes.size && !(g.modes || []).some(m => F.modes.has(m))) return false;
+    if (F.minP && !((g.maxP || 0) >= F.minP)) return false;
+    return true;
+  });
+  if (F.sort === 'name') list.sort(sortAr);
+  else if (F.sort === 'year') list.sort((a, b) => (b.year || 0) - (a.year || 0));
+  else list.sort((a, b) => (b.added || 0) - (a.added || 0));
+  return list;
+}
+
+function countBy(fn) { let n = 0; for (const g of live(db.games)) if (fn(g)) n++; return n; }
+
+function renderChips() {
+  let h = '';
+  if (F.tab === 'cols') {
+    const cs = live(db.cols).sort(sortAr);
+    h = cs.map(c => `<button class="chip ${F.cols.has(c.id) ? 'on' : ''}" data-col="${esc(c.id)}">${esc(c.name)} <span class="n">${countBy(g => (g.cols || []).includes(c.id))}</span></button>`).join('')
+      || '<span class="mute">ما عندك كولكشنات للحين. افتح أي لعبة وأضف لها كولكشن.</span>';
+  } else if (F.tab === 'tags') {
+    const all = live(db.tags);
+    const mains = all.filter(t => !t.parent || !db.tags[t.parent] || db.tags[t.parent].d).sort(sortAr);
+    const chip = (t, sub) => { const s = descendants(t.id); return `<button class="chip ${sub ? 'sub' : ''} ${F.tags.has(t.id) ? 'on' : ''}" data-tag="${esc(t.id)}">${sub ? '› ' : '#'}${esc(t.name)} <span class="n">${countBy(g => (g.tags || []).some(x => s.has(x)))}</span></button>`; };
+    h = mains.map(m => chip(m, false) + all.filter(t => t.parent === m.id).sort(sortAr).map(s => chip(s, true)).join('')).join('')
+      || '<span class="mute">ما عندك هاشتاقات للحين. افتح أي لعبة وأضف لها هاشتاق.</span>';
+  } else {
+    h = MODES.map(m => `<button class="chip ${F.modes.has(m) ? 'on' : ''}" data-mode="${esc(m)}">${esc(m)} <span class="n">${countBy(g => (g.modes || []).includes(m))}</span></button>`).join('')
+      + PCOUNTS.map(n => `<button class="chip ${F.minP === n ? 'on' : ''}" data-minp="${n}">${n}+ لاعبين</button>`).join('');
+  }
+  $('#chips').innerHTML = h;
+  const parts = [...[...F.cols].map(colName), ...[...F.tags].map(t => '#' + tagLabel(t)), ...F.modes, F.minP ? F.minP + '+ لاعبين' : null].filter(Boolean);
+  $('#active').innerHTML = parts.length ? `<span>الفلتر: ${parts.map(esc).join(' + ')}</span><button id="clearF">مسح الفلتر</button>` : '';
+}
+
+function renderGrid() {
+  const list = filtered();
+  const total = live(db.games).length;
+  $('#count').textContent = list.length === total ? `${total} لعبة` : `${list.length} من ${total} لعبة`;
+  $('#grid').innerHTML = list.map(g => {
+    const tg = (g.tags || []).map(tagLabel).filter(Boolean).slice(0, 3);
+    const img = crop(g.img);
+    return `<button class="card" data-game="${esc(g.id)}">
+      <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(g.name)}</div>
+      <div class="bd"><b>${esc(g.name)}</b>${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
+      ${tg.length ? `<div class="tg">${tg.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}</div></button>`;
+  }).join('');
+  const e = $('#empty');
+  if (!total) { e.hidden = false; e.innerHTML = `<p>مكتبتك فاضية. ابدأ بإضافة أول لعبة.</p><button class="btn" id="emptyAdd">إضافة لعبة</button>`; }
+  else if (!list.length) { e.hidden = false; e.innerHTML = '<p>ما فيه ألعاب تطابق الفلتر.</p>'; }
+  else e.hidden = true;
+}
+function render() { renderChips(); renderGrid(); }
+
+/* ---------- sheets ---------- */
+let sheetFn = null;
+function openSheet(fn) { sheetFn = fn; fn(); $('#ov').hidden = false; }
+function closeSheet() { $('#ov').hidden = true; sheetFn = null; $('#sheet').innerHTML = ''; render(); }
+const refresh = () => sheetFn && sheetFn();
+const head = t => `<div class="sh"><h2>${t}</h2><button class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
+
+/* game sheet */
+function gameSheet(id) {
+  return () => {
+    const g = db.games[id]; if (!g) return closeSheet();
+    const cs = live(db.cols).sort(sortAr);
+    const all = live(db.tags);
+    const mains = all.filter(t => !t.parent || !db.tags[t.parent] || db.tags[t.parent].d).sort(sortAr);
+    const has = (arr, v) => (arr || []).includes(v);
+    const img = g.img ? crop(g.img) : '';
+    $('#sheet').innerHTML = head(esc(g.name)) + `
+      ${img ? `<div class="hero" style="background-image:url('${esc(img)}')"></div>` : ''}
+      <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
+      ${g.genres?.length ? `<div class="mute">التصنيف في RAWG: ${esc(g.genres.join('، '))}</div>` : ''}
+      ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
+
+      <div class="blk"><h3>الكولكشنات</h3>
+        <div class="row">${cs.map(c => `<button class="chip ${has(g.cols, c.id) ? 'on' : ''}" data-gcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما فيه كولكشنات بعد.</span>'}</div>
+        <form class="li" id="newCol"><input name="n" placeholder="كولكشن جديد، مثلاً: ألعاب إكس بوكس"><button class="btn sm">إضافة</button></form>
+      </div>
+
+      <div class="blk"><h3>الهاشتاقات</h3>
+        <div class="row">${mains.map(m => `<button class="chip ${has(g.tags, m.id) ? 'on' : ''}" data-gtag="${esc(m.id)}">#${esc(m.name)}</button>` + all.filter(t => t.parent === m.id).sort(sortAr).map(s => `<button class="chip sub ${has(g.tags, s.id) ? 'on' : ''}" data-gtag="${esc(s.id)}">› ${esc(s.name)}</button>`).join('')).join('') || '<span class="mute">ما فيه هاشتاقات بعد.</span>'}</div>
+        <form class="li" id="newTag"><input name="n" placeholder="هاشتاق جديد، أو رئيسي/فرعي مثل: رعب/نجاة"><button class="btn sm">إضافة</button></form>
+        ${g.genres?.length ? `<div class="row" style="margin-top:8px"><span class="mute">اقتراحات:</span>${g.genres.map(x => `<button class="chip sub" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>` : ''}
+      </div>
+
+      <div class="blk"><h3>اللاعبين</h3>
+        <div class="row">${MODES.map(m => `<button class="chip ${has(g.modes, m) ? 'on' : ''}" data-gmode="${esc(m)}">${esc(m)}</button>`).join('')}</div>
+        <div class="li"><label class="mute" for="maxP" style="flex:none">أقصى عدد لاعبين</label><input id="maxP" type="number" min="1" max="100" inputmode="numeric" value="${esc(g.maxP || '')}" style="width:6em;flex:none"></div>
+      </div>
+
+      <div class="blk"><h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="مثلاً: تنفع لأخوي، خلصتها 2024…">${esc(g.note || '')}</textarea></div>
+      <div class="blk row"><button class="btn sec danger" id="delGame">حذف من المكتبة</button></div>`;
+
+    const s = $('#sheet');
+    s.querySelector('#more')?.addEventListener('click', e => { $('#desc').classList.toggle('open'); e.target.textContent = $('#desc').classList.contains('open') ? 'عرض أقل' : 'عرض المزيد'; });
+    const toggle = (key, v) => { g[key] = has(g[key], v) ? g[key].filter(x => x !== v) : [...(g[key] || []), v]; touch(g); save(); refresh(); };
+    s.querySelectorAll('[data-gcol]').forEach(b => b.onclick = () => toggle('cols', b.dataset.gcol));
+    s.querySelectorAll('[data-gtag]').forEach(b => b.onclick = () => toggle('tags', b.dataset.gtag));
+    s.querySelectorAll('[data-gmode]').forEach(b => b.onclick = () => toggle('modes', b.dataset.gmode));
+    s.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { const t = ensureTag(b.dataset.sug); if (!has(g.tags, t)) g.tags = [...(g.tags || []), t]; touch(g); save(); refresh(); });
+    s.querySelector('#newCol').onsubmit = e => { e.preventDefault(); const c = ensureCol(e.target.n.value); if (c && !has(g.cols, c)) g.cols = [...(g.cols || []), c]; touch(g); save(); refresh(); };
+    s.querySelector('#newTag').onsubmit = e => { e.preventDefault(); const t = ensureTag(e.target.n.value); if (t && !has(g.tags, t)) g.tags = [...(g.tags || []), t]; touch(g); save(); refresh(); };
+    s.querySelector('#maxP').onchange = e => { g.maxP = parseInt(e.target.value) || 0; touch(g); save(); };
+    s.querySelector('#note').onchange = e => { g.note = e.target.value; touch(g); save(); };
+    s.querySelector('#delGame').onclick = async () => { if (await ask(`تحذف "${g.name}" من مكتبتك؟`, 'حذف')) { g.d = 1; touch(g); save(); closeSheet(); toast('انحذفت'); } };
+  };
+}
+
+/* ---------- RAWG ---------- */
+async function rawg(path, params = {}) {
+  if (!cfg.rawg) throw new Error('nokey');
+  const u = new URL('https://api.rawg.io/api/' + path);
+  u.searchParams.set('key', cfg.rawg);
+  for (const k in params) u.searchParams.set(k, params[k]);
+  const r = await fetch(u);
+  if (r.status === 401 || r.status === 403) throw new Error('badkey');
+  if (!r.ok) throw new Error('RAWG ' + r.status);
+  return r.json();
+}
+function fromRawg(x) {
+  return {
+    id: 'r' + x.id, rawg: x.id, name: x.name, img: x.background_image || '',
+    year: x.released ? +x.released.slice(0, 4) : null,
+    plats: (x.platforms || []).map(p => p.platform?.name).filter(Boolean),
+    genres: (x.genres || []).map(g => g.name),
+    cols: [], tags: [], modes: [], maxP: 0, note: '', added: now()
+  };
+}
+async function addFromRawg(x, withDetails = true) {
+  const id = 'r' + x.id;
+  if (db.games[id] && !db.games[id].d) return id;
+  const g = fromRawg(x);
+  if (withDetails) {
+    try { const d = await rawg('games/' + x.id); g.desc = (d.description_raw || '').slice(0, 700); if (!g.img) g.img = d.background_image || ''; } catch {}
+  }
+  db.games[id] = touch(g);
+  save();
+  return id;
+}
+const rawgErr = e => e.message === 'nokey' ? 'حط مفتاح RAWG من الإعدادات أول.' : e.message === 'badkey' ? 'مفتاح RAWG غير صحيح.' : 'تعذّر الاتصال بـRAWG، تأكد من النت.';
+
+let lastResults = [], lastQ = '';
+function addSheet() {
+  $('#sheet').innerHTML = head('إضافة لعبة') + `
+    ${cfg.rawg ? '' : `<p class="mute">عشان البحث يشتغل حط مفتاح RAWG المجاني من <button class="chip" id="toSet">الإعدادات</button></p>`}
+    <form class="li" id="sf"><input name="q" type="search" placeholder="اسم اللعبة…" value="${esc(lastQ)}" autocomplete="off"><button class="btn">بحث</button></form>
+    <div id="results">${resultsHtml()}</div>
+    <div class="blk"><h3>إضافة دفعة وحدة</h3>
+      <textarea id="bulk" rows="4" placeholder="اكتب اسم كل لعبة في سطر، والتطبيق يضيف أقرب نتيجة لكل اسم"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn sec" id="bulkGo">إضافة الكل</button><span class="mute" id="bulkSt"></span></div>
+    </div>
+    <div class="blk"><h3>إضافة يدوية بدون بحث</h3>
+      <form class="li" id="mf"><input name="n" placeholder="اسم اللعبة"><button class="btn sec sm">إضافة</button></form>
+    </div>`;
+  const s = $('#sheet');
+  s.querySelector('#toSet')?.addEventListener('click', () => openSheet(settingsSheet));
+  s.querySelector('#sf').onsubmit = async e => {
+    e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return;
+    lastQ = q; $('#results').innerHTML = '<p class="mute">جاري البحث…</p>';
+    try { lastResults = (await rawg('games', { search: q, page_size: 12 })).results || []; $('#results').innerHTML = resultsHtml(); bindResults(); }
+    catch (err) { $('#results').innerHTML = `<p class="danger">${esc(rawgErr(err))}</p>`; }
+  };
+  s.querySelector('#mf').onsubmit = e => {
+    e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return;
+    const g = touch({ id: uid(), name: n, img: '', cols: [], tags: [], modes: [], maxP: 0, note: '', added: now() });
+    db.games[g.id] = g; save(); openSheet(gameSheet(g.id));
+  };
+  s.querySelector('#bulkGo').onclick = async () => {
+    const names = $('#bulk').value.split('\n').map(x => x.trim()).filter(Boolean);
+    if (!names.length) return;
+    if (!cfg.rawg) return toast('حط مفتاح RAWG من الإعدادات أول.');
+    const st = $('#bulkSt'), miss = []; let ok = 0;
+    $('#bulkGo').disabled = true;
+    for (let i = 0; i < names.length; i++) {
+      st.textContent = `${i + 1} من ${names.length}…`;
+      try { const r = (await rawg('games', { search: names[i], page_size: 1 })).results?.[0]; if (r) { await addFromRawg(r, false); ok++; } else miss.push(names[i]); }
+      catch (err) { if (err.message !== 'RAWG 404') { miss.push(...names.slice(i)); toast(rawgErr(err)); break; } }
+    }
+    $('#bulkGo').disabled = false;
+    st.textContent = `انضافت ${ok}` + (miss.length ? ` · ما لقيت: ${miss.join('، ')}` : '');
+    if (!miss.length) $('#bulk').value = '';
+    render();
+  };
+  bindResults();
+}
+function resultsHtml() {
+  return lastResults.map((x, i) => {
+    const inLib = db.games['r' + x.id] && !db.games['r' + x.id].d;
+    const img = crop(x.background_image);
+    return `<div class="res"><div class="th" ${img ? `style="background-image:url('${esc(img)}')"` : ''}></div>
+      <div class="tx"><b>${esc(x.name)}</b><span class="mute">${esc([x.released?.slice(0, 4), (x.platforms || []).slice(0, 3).map(p => p.platform?.name).join('، ')].filter(Boolean).join(' · '))}</span></div>
+      ${inLib ? `<button class="btn sec sm" data-open="r${esc(x.id)}">فتح</button>` : `<button class="btn sm" data-add="${i}">إضافة</button>`}</div>`;
+  }).join('');
+}
+function bindResults() {
+  document.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = '…';
+    const id = await addFromRawg(lastResults[+b.dataset.add]);
+    toast('انضافت للمكتبة'); openSheet(gameSheet(id));
+  });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openSheet(gameSheet(b.dataset.open)));
+}
+
+/* ---------- settings ---------- */
+function settingsSheet() {
+  const cs = live(db.cols).sort(sortAr), ts = live(db.tags).sort(sortAr);
+  const last = cfg.last ? new Date(cfg.last).toLocaleString('ar-SA-u-nu-latn') : 'ما صارت';
+  $('#sheet').innerHTML = head('الإعدادات') + `
+    <div class="blk"><h3>مفتاح RAWG (للبحث عن الألعاب)</h3>
+      <form class="li" id="rk"><input name="k" type="password" autocomplete="off" placeholder="الصق المفتاح هنا" value="${esc(cfg.rawg || '')}"><button class="btn sm">حفظ</button></form>
+      <p class="mute">مجاني: سجّل في <a href="https://rawg.io/apidocs" target="_blank" rel="noopener">rawg.io/apidocs</a> واضغط Get API Key.</p>
+    </div>
+    <div class="blk"><h3>المزامنة بين أجهزتك (GitHub)</h3>
+      <form class="li" id="gk"><input name="k" type="password" autocomplete="off" placeholder="مفتاح GitHub (Token)" value="${esc(cfg.gh || '')}"><button class="btn sm">حفظ</button></form>
+      <p class="mute">سوّ مفتاح من <a href="https://github.com/settings/tokens/new?scopes=gist&description=GameVault" target="_blank" rel="noopener">هنا</a>، خلّ صلاحية gist بس مفعّلة، واختر مدة No expiration. حط نفس المفتاح في كل أجهزتك.</p>
+      <div class="row"><button class="btn sec sm" id="syncNow" ${cfg.gh ? '' : 'disabled'}>زامن الحين</button><span class="mute" id="syncSt">آخر مزامنة: ${esc(last)}</span></div>
+    </div>
+    <div class="blk"><h3>نسخة احتياطية</h3>
+      <div class="row"><button class="btn sec sm" id="exp">تصدير ملف</button><label class="btn sec sm">استيراد ملف<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+    </div>
+    <div class="blk"><h3>الكولكشنات</h3>
+      ${cs.map(c => `<div class="li"><input data-rcol="${esc(c.id)}" value="${esc(c.name)}" aria-label="اسم الكولكشن"><button class="ib danger" data-dcol="${esc(c.id)}" aria-label="حذف"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
+    </div>
+    <div class="blk"><h3>الهاشتاقات</h3>
+      <p class="mute" style="margin:0">اختر "رئيسي" للهاشتاق الأساسي، أو اختر الهاشتاق اللي يكون تحته.</p>
+      ${ts.map(t => `<div class="li"><input data-rtag="${esc(t.id)}" value="${esc(t.name)}" aria-label="اسم الهاشتاق">
+        <select data-ptag="${esc(t.id)}" aria-label="تحت"><option value="">رئيسي</option>${ts.filter(o => o.id !== t.id && !descendants(t.id).has(o.id)).map(o => `<option value="${esc(o.id)}" ${t.parent === o.id ? 'selected' : ''}>تحت: ${esc(o.name)}</option>`).join('')}</select>
+        <button class="ib danger" data-dtag="${esc(t.id)}" aria-label="حذف"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
+    </div>`;
+  const s = $('#sheet');
+  s.querySelector('#rk').onsubmit = e => { e.preventDefault(); cfg.rawg = e.target.k.value.trim(); saveCfg(); toast('انحفظ مفتاح RAWG'); };
+  s.querySelector('#gk').onsubmit = e => { e.preventDefault(); const k = e.target.k.value.trim(); if (k !== cfg.gh) { cfg.gh = k; cfg.gist = null; } saveCfg(); toast('انحفظ'); refresh(); if (k) sync(); };
+  s.querySelector('#syncNow').onclick = () => sync(true);
+  s.querySelector('#exp').onclick = () => {
+    const b = new Blob([JSON.stringify(db)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+    a.download = `مكتبة-ألعابي-${new Date().toLocaleDateString('en-CA')}.json`; document.body.append(a); a.click(); a.remove();
+  };
+  s.querySelector('#imp').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const d = JSON.parse(await f.text()); if (!d.games) throw 0; merge(d); save(); toast('تم الاستيراد والدمج'); refresh(); }
+    catch { toast('الملف غير صالح'); }
+  };
+  s.querySelectorAll('[data-rcol]').forEach(i => i.onchange = () => { const c = db.cols[i.dataset.rcol]; if (i.value.trim()) { c.name = i.value.trim(); touch(c); save(); } });
+  s.querySelectorAll('[data-rtag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.rtag]; if (i.value.trim()) { t.name = i.value.trim(); touch(t); save(); } });
+  s.querySelectorAll('[data-ptag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.ptag]; t.parent = i.value || null; touch(t); save(); refresh(); });
+  s.querySelectorAll('[data-dcol]').forEach(b => b.onclick = async () => { const c = db.cols[b.dataset.dcol]; if (await ask(`تحذف كولكشن "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف')) { c.d = 1; touch(c); F.cols.delete(c.id); save(); refresh(); } });
+  s.querySelectorAll('[data-dtag]').forEach(b => b.onclick = async () => {
+    const t = db.tags[b.dataset.dtag];
+    if (await ask(`تحذف هاشتاق "${t.name}"؟ الهاشتاقات اللي تحته تصير رئيسية.`, 'حذف')) {
+      t.d = 1; touch(t); F.tags.delete(t.id);
+      for (const x of live(db.tags)) if (x.parent === t.id) { x.parent = null; touch(x); }
+      save(); refresh();
+    }
+  });
+}
+
+/* ---------- sync (private GitHub gist) ---------- */
+function mergeMap(a = {}, b = {}) { const o = { ...a }; for (const k in b) if (!o[k] || (b[k].u || 0) > (o[k].u || 0)) o[k] = b[k]; return o; }
+function merge(r) { for (const k of ['games', 'cols', 'tags']) db[k] = mergeMap(db[k], r[k]); }
+async function gh(path, opt = {}) {
+  const r = await fetch('https://api.github.com' + path, { ...opt, cache: 'no-store', headers: { Authorization: 'Bearer ' + cfg.gh, Accept: 'application/vnd.github+json', ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (!r.ok) { const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+async function findGist() {
+  if (cfg.gist) return cfg.gist;
+  for (let p = 1; p <= 10; p++) {
+    const l = await gh(`/gists?per_page=100&page=${p}`);
+    const g = l.find(x => x.files && x.files[FN]);
+    if (g) { cfg.gist = g.id; saveCfg(); return g.id; }
+    if (l.length < 100) break;
+  }
+  return null;
+}
+let syncing = false, again = false, pushT;
+function setDot(t) { $('#syncDot').textContent = t; const s = $('#syncSt'); if (s) s.textContent = t; }
+function schedulePush() { if (!cfg.gh) return; clearTimeout(pushT); setDot('●'); pushT = setTimeout(() => sync(), 2500); }
+async function sync(manual) {
+  if (!cfg.gh) return;
+  if (syncing) { again = true; return; }
+  syncing = true; setDot('جاري المزامنة…');
+  try {
+    let id = await findGist(), txt = null;
+    if (id) {
+      let g;
+      try { g = await gh('/gists/' + id); }
+      catch (e) { if (e.status === 404) { cfg.gist = null; saveCfg(); id = await findGist(); g = id && await gh('/gists/' + id); } else throw e; }
+      const f = g?.files?.[FN];
+      if (f) { txt = f.truncated ? await (await fetch(f.raw_url, { cache: 'no-store' })).text() : f.content; merge(JSON.parse(txt)); }
+    }
+    save(false);
+    const body = JSON.stringify(db);
+    if (!id) {
+      const g = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: 'مكتبة ألعابي – GameVault', public: false, files: { [FN]: { content: body } } }) });
+      cfg.gist = g.id;
+    } else if (body !== txt) {
+      await gh('/gists/' + id, { method: 'PATCH', body: JSON.stringify({ files: { [FN]: { content: body } } }) });
+    }
+    cfg.last = now(); saveCfg();
+    setDot(''); if (manual) toast('تمت المزامنة');
+    if ($('#ov').hidden) render(); else if (manual) refresh(); else renderGrid();
+  } catch (e) {
+    setDot('⚠');
+    const m = e.status === 401 ? 'مفتاح GitHub غير صحيح أو منتهي' : e.status === 403 || e.status === 404 ? 'المفتاح ما فيه صلاحية gist' : 'تعذّرت المزامنة، تأكد من النت';
+    const s = $('#syncSt'); if (s) s.textContent = m;
+    if (manual) toast(m);
+  }
+  syncing = false;
+  if (again) { again = false; sync(); }
+}
+
+/* ---------- events ---------- */
+$('#addBtn').onclick = () => openSheet(addSheet);
+$('#setBtn').onclick = () => openSheet(settingsSheet);
+$('#ov').onclick = e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) closeSheet(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ov2').hidden) $('#ov2').hidden = true; else if (!$('#ov').hidden) closeSheet(); } });
+$('#q').oninput = e => { F.q = e.target.value; renderGrid(); };
+$('#sort').onchange = e => { F.sort = e.target.value; renderGrid(); };
+$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; F.tab = b.dataset.tab; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); renderChips(); };
+const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
+$('#chips').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.col) tog(F.cols, b.dataset.col);
+  else if (b.dataset.tag) tog(F.tags, b.dataset.tag);
+  else if (b.dataset.mode) tog(F.modes, b.dataset.mode);
+  else if (b.dataset.minp) F.minP = F.minP === +b.dataset.minp ? 0 : +b.dataset.minp;
+  render();
+};
+$('#active').onclick = e => { if (e.target.id === 'clearF') { F.cols.clear(); F.tags.clear(); F.modes.clear(); F.minP = 0; render(); } };
+$('#grid').onclick = e => { const c = e.target.closest('[data-game]'); if (c) openSheet(gameSheet(c.dataset.game)); };
+$('#empty').onclick = e => { if (e.target.id === 'emptyAdd') openSheet(addSheet); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
+
+render();
+sync();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
