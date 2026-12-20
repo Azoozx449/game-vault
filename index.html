@@ -56,6 +56,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
 .active{max-width:1240px;margin:6px auto 0;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .active button{color:var(--acc);font-size:13px;min-height:32px}
 </style>
+<div id="libView">
 <header>
   <div class="top">
     <h1>مكتبة ألعابي<small id="count">0 لعبة</small></h1>
@@ -100,6 +101,48 @@ footer a{color:var(--acc2)}
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden></div>
 </main>
+</div>
+
+<style>
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px)}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;min-height:52px;border-radius:12px;color:var(--mute);font-size:13px}
+.bnav button.on{color:var(--ink);background:var(--panel2)}
+.bnav button.on svg{stroke:var(--acc)}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
+.toast{bottom:calc(env(safe-area-inset-bottom) + 84px)!important}
+.card .ar,.why{font-size:12px}
+.why{color:var(--ok)}
+.card .inlib{font-size:11px;color:var(--acc2)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gl button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:start;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.gl button .n{color:var(--mute);font-size:13px}
+.sect{font-size:15px;color:var(--mute);margin:18px 0 8px;font-weight:500}
+.sect:first-child{margin-top:0}
+.fpanel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.fpanel .chips{margin:0;flex-wrap:wrap;overflow:visible}
+.crumb{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.crumb b{flex:1;font-size:18px}
+</style>
+<section id="catView" hidden>
+<header>
+  <div class="top">
+    <h1>القاعدة<small id="catCount">ألعاب كل المستخدمين</small></h1>
+    <button class="ib" id="catReload" aria-label="تحديث"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+  </div>
+  <div class="sbar"><input id="cq" type="search" placeholder="ابحث في القاعدة بالعربي أو الإنجليزي…" autocomplete="off"></div>
+  <div class="tabs" id="ctabs">
+    <button data-ct="sug" class="on">اقتراحات</button>
+    <button data-ct="gen">التصنيفات</button>
+    <button data-ct="ply">اللاعبين</button>
+    <button data-ct="all">الكل</button>
+  </div>
+</header>
+<main id="catMain"></main>
+</section>
+<nav class="bnav" id="bnav">
+  <button data-view="cat"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>القاعدة</button>
+  <button data-view="lib" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15 12h.01M18 14h.01"/></svg>مكتبتي</button>
+</nav>
 <footer>بيانات الألعاب والصور من <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a></footer>
 
 <style>
@@ -387,7 +430,7 @@ function render() { renderChips(); renderGrid(); }
 const stack = [];
 function openSheet(fnc, push = false) { if (!push) stack.length = 0; stack.push(fnc); fnc(); $('#ov').hidden = false; $('#sheet').scrollTop = 0; }
 function back() { stack.pop(); const f = stack[stack.length - 1]; if (f) { f(); $('#sheet').scrollTop = 0; } else closeSheet(); }
-function closeSheet() { $('#ov').hidden = true; stack.length = 0; $('#sheet').innerHTML = ''; render(); }
+function closeSheet() { $('#ov').hidden = true; stack.length = 0; $('#sheet').innerHTML = ''; render(); if (view === 'cat') drawCat(); }
 const refresh = () => { const f = stack[stack.length - 1]; if (f) { const y = $('#sheet').scrollTop; f(); $('#sheet').scrollTop = y; } };
 const head = t => `<div class="sh">${stack.length > 1 ? `<button class="ib" data-back aria-label="رجوع">${icon('M9 6l6 6-6 6')}</button>` : ''}<h2>${t}</h2><button class="ib" data-close aria-label="إغلاق">${icon('M18 6 6 18M6 6l12 12')}</button></div>`;
 
@@ -415,6 +458,7 @@ async function enrich(g) {
   try {
     if (!g.desc || !g.meta?.developers) {
       const d = await fn({ action: 'details', id: g.rawg });
+      if (g.name_ar && !d.name_ar) sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {});
       Object.assign(g, { desc: d.descr || g.desc, meta: d.meta || g.meta, name_ar: g.name_ar || d.name_ar, slug: d.slug || g.slug });
       touch(g); save(); refresh();
     }
@@ -588,6 +632,7 @@ async function search(q, wide = false) {
       const { data, error } = await sb.rpc('search_games', { q, lim: 12 });
       if (!error && data?.length) { last = { q, rows: remember(data), src: 'local' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
     }
+    if (/[\u0600-\u06FF]/.test(q)) { last = { q, rows: [], src: 'err', err: 'ما لقيتها بالعربي في قاعدتكم. RAWG ما يفهم العربي، فاكتب اسمها بالإنجليزي مرة وحدة، وبعدها تقدر تلقاها بالعربي.' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
     const d = await fn({ action: 'search', q });
     last = { q, rows: remember(d.results || []), src: 'rawg' };
   } catch (e) { last = { q, rows: [], src: 'err', err: errText(e) }; }
@@ -709,12 +754,32 @@ async function sync(manual) {
       const { error: e2 } = await sb.from('libraries').upsert({ user_id: user.id, data: clean, updated_at: new Date().toISOString() });
       if (e2) throw e2;
     }
+    backfill();
     setSync('تمت المزامنة ' + new Date().toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }));
     if (manual) toast('تمت المزامنة');
     if ($('#ov').hidden) render(); else renderGrid();
   } catch (e) { setSync('تعذّرت المزامنة، تأكد من النت', '⚠'); if (manual) toast('تعذّرت المزامنة'); }
   syncing = false;
   if (again) { again = false; sync(); }
+}
+
+/* games in my library that the shared catalog does not have yet */
+let backfilled = false;
+async function backfill() {
+  if (backfilled || !user) return; backfilled = true;
+  const mine = live(db.games).filter(g => g.rawg);
+  if (!mine.length) return;
+  const { data, error } = await sb.from('games').select('id,name_ar').in('id', mine.map(g => g.rawg));
+  if (error) { backfilled = false; return; }
+  const have = new Map((data || []).map(r => [r.id, r.name_ar]));
+  for (const g of mine) {
+    if (!g.name_ar) { g.name_ar = arabize(g.name); touch(g); }
+    if (!have.has(g.rawg)) {
+      try { const d = await fn({ action: 'details', id: g.rawg }); Object.assign(g, { desc: g.desc || d.descr, meta: d.meta || g.meta, slug: d.slug || g.slug }); touch(g); } catch { continue; }
+    }
+    if (!have.get(g.rawg)) await sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {});
+  }
+  save();
 }
 
 /* ---------- events ---------- */
@@ -738,6 +803,208 @@ $('#chips').onclick = e => {
 $('#active').onclick = e => { if (e.target.id === 'clearF') { F.cols.clear(); F.tags.clear(); F.modes.clear(); F.minP = 0; render(); } };
 $('#grid').onclick = e => { const c = e.target.closest('[data-game]'); if (c) openSheet(gameSheet(c.dataset.game)); };
 $('#empty').onclick = e => { if (e.target.id === 'emptyAdd') openSheet(addSheet); };
+
+/* ---------- shared catalog view ---------- */
+const PLAYERS = [
+  ['فردي', ['singleplayer']],
+  ['تعاوني', ['co-op', 'online-co-op', 'local-co-op', 'cooperative']],
+  ['أونلاين', ['online-multiplayer', 'online-co-op', 'online-pvp', 'mmo', 'massively-multiplayer']],
+  ['نفس الجهاز / شاشة مقسومة', ['split-screen', 'local-multiplayer', 'local-co-op']],
+  ['تنافسي', ['pvp', 'online-pvp']],
+  ['متعدد اللاعبين', ['multiplayer', 'co-op', 'online-co-op', 'local-co-op', 'cooperative', 'online-multiplayer', 'online-pvp', 'pvp', 'split-screen', 'local-multiplayer', 'mmo', 'massively-multiplayer']]
+];
+const C = { rows: [], at: 0, loading: false, err: '', tab: 'sug', q: '', pick: null, f: { gen: new Set(), ply: new Set(), plat: '', notMine: false, sort: 'added' }, showF: false, lim: 60 };
+let view = 'lib';
+const gSlugs = r => { const m = r.meta || {}; return new Set([...(m.genres || []).map(x => 'g:' + x.s), ...(m.tags || []).map(x => 't:' + x.s)]); };
+const genresOf = r => (r.meta?.genres?.length ? r.meta.genres : (r.genres || []).map(n => ({ n, s: n.toLowerCase().replace(/\s+/g, '-') })));
+const tagSet = r => new Set([...(r.meta?.tags || []).map(x => x.s), ...genresOf(r).map(x => x.s)]);
+const plyMatch = (r, slugs) => { const s = tagSet(r); return slugs.some(x => s.has(x)); };
+
+async function loadCatalog(force) {
+  if (!user) { C.err = 'login'; drawCat(); return; }
+  if (C.loading || (!force && C.rows.length && now() - C.at < 120000)) return drawCat();
+  C.loading = true; C.err = ''; drawCat();
+  try {
+    const all = [];
+    for (let i = 0; ; i += 1000) {
+      const { data, error } = await sb.from('games').select('id,slug,name,name_ar,year,plats,genres,img,thumb,meta,created_at').range(i, i + 999);
+      if (error) throw error;
+      all.push(...data); if (data.length < 1000) break;
+    }
+    C.rows = remember(all); C.at = now();
+  } catch (e) { C.err = errText(e); }
+  C.loading = false; drawCat();
+}
+
+function catCard(r, why) {
+  const img = crop(r.thumb || r.img);
+  return `<button class="card" data-crow="${r.id}">
+    <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(r.name)}</div>
+    <div class="bd"><b>${esc(r.name)}</b>${r.name_ar ? `<span class="ar">${esc(r.name_ar)}</span>` : ''}
+    ${why ? `<span class="why">${esc(why)}</span>` : ''}${inLib(r) ? '<span class="inlib">✓ في مكتبتك</span>' : r.year ? `<span class="mute">${esc(r.year)}</span>` : ''}</div></button>`;
+}
+const gridOf = (list, whyFn) => list.length ? `<div class="grid">${list.slice(0, C.lim).map(r => catCard(r, whyFn && whyFn(r))).join('')}</div>${list.length > C.lim ? `<div class="blk"><button class="btn sec" id="catMore" style="width:100%">عرض المزيد (${list.length - C.lim})</button></div>` : ''}` : '<div class="empty"><p>ما فيه ألعاب هنا.</p></div>';
+
+function suggestions() {
+  const mine = live(db.games).filter(g => g.rawg);
+  if (!mine.length) return { list: [], names: {} };
+  const w = new Map(), names = {};
+  for (const g of mine) for (const k of gSlugs(g)) w.set(k, (w.get(k) || 0) + 1);
+  for (const r of C.rows) { for (const x of r.meta?.genres || []) names['g:' + x.s] = x.n; for (const x of r.meta?.tags || []) names['t:' + x.s] = x.n; }
+  for (const g of mine) { for (const x of g.meta?.genres || []) names['g:' + x.s] = x.n; for (const x of g.meta?.tags || []) names['t:' + x.s] = x.n; }
+  const skip = new Set(['t:singleplayer', 't:steam-achievements', 't:full-controller-support', 't:steam-cloud', 't:steam-trading-cards', 't:partial-controller-support', 't:steam-leaderboards', 't:steam-workshop', 't:controller-support']);
+  const scored = [];
+  for (const r of C.rows) {
+    if (inLib(r)) continue;
+    const s = gSlugs(r); if (!s.size) continue;
+    let sc = 0; const hits = [];
+    for (const k of s) { if (skip.has(k)) continue; const v = w.get(k); if (v) { const x = v * (k[0] === 'g' ? 2 : 1); sc += x; hits.push([k, x]); } }
+    if (sc) scored.push({ r, sc: sc / Math.sqrt(s.size + 4), hits: hits.sort((a, b) => b[1] - a[1]).slice(0, 3).map(h => names[h[0]] || h[0].slice(2)) });
+  }
+  scored.sort((a, b) => b.sc - a.sc);
+  return { list: scored, names };
+}
+
+function catFiltered() {
+  const f = C.f; let list = C.rows.filter(r => {
+    if (f.notMine && inLib(r)) return false;
+    if (f.gen.size && !genresOf(r).some(g => f.gen.has(g.s))) return false;
+    for (const p of f.ply) if (!plyMatch(r, PLAYERS[p][1])) return false;
+    if (f.plat && !(r.plats || []).includes(f.plat)) return false;
+    return true;
+  });
+  return catSort(list, f.sort);
+}
+function catSort(list, s) {
+  if (s === 'name') list.sort(sortAr);
+  else if (s === 'year') list.sort((a, b) => (b.year || 0) - (a.year || 0));
+  else list.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
+  return list;
+}
+function genreCounts() {
+  const m = new Map();
+  for (const r of C.rows) for (const g of genresOf(r)) { const o = m.get(g.s) || { n: g.n, s: g.s, c: 0 }; o.c++; m.set(g.s, o); }
+  return [...m.values()].sort((a, b) => b.c - a.c);
+}
+function tagCounts() {
+  const m = new Map(), gs = new Set(genreCounts().map(g => g.s));
+  for (const r of C.rows) for (const t of r.meta?.tags || []) { if (gs.has(t.s)) continue; const o = m.get(t.s) || { n: t.n, s: t.s, c: 0 }; o.c++; m.set(t.s, o); }
+  return [...m.values()].filter(t => t.c > 1).sort((a, b) => b.c - a.c).slice(0, 40);
+}
+
+function drawCat() {
+  if (view !== 'cat') return;
+  const el = $('#catMain');
+  $('#catCount').textContent = C.rows.length ? `${C.rows.length} لعبة من كل المستخدمين` : 'ألعاب كل المستخدمين';
+  document.querySelectorAll('#ctabs button').forEach(b => b.classList.toggle('on', b.dataset.ct === C.tab && !C.q));
+  if (C.err === 'login') { el.innerHTML = `<div class="empty"><p>سجّل دخولك عشان تشوف القاعدة.</p><button class="btn" id="catLogin">تسجيل الدخول</button></div>`; return; }
+  if (C.err) { el.innerHTML = `<div class="empty"><p class="danger">${esc(C.err)}</p><button class="btn sec" id="catRetry">حاول مرة ثانية</button></div>`; return; }
+  if (C.loading && !C.rows.length) { el.innerHTML = '<div class="empty"><p>جاري تحميل القاعدة…</p></div>'; return; }
+  if (!C.rows.length) { el.innerHTML = '<div class="empty"><p>القاعدة فاضية للحين. كل لعبة تضيفها أو تدوّرها تنحفظ هنا تلقائيًا.</p></div>'; return; }
+  let h = '';
+  const q = C.q.trim();
+  if (q) {
+    const ql = q.toLowerCase(), nq = normAr(q);
+    const list = C.rows.filter(r => (r.name || '').toLowerCase().includes(ql) || (nq && normAr(r.name_ar).includes(nq)) || (nq && normAr(arabize(r.name)).includes(nq)));
+    h = `<div class="sect">نتايج "${esc(q)}" في القاعدة: ${list.length}</div>` + gridOf(catSort(list, 'name'))
+      + (/[\u0600-\u06FF]/.test(q) ? '' : `<div class="blk"><button class="btn sec" id="catRawg" style="width:100%">ما لقيتها؟ دوّر في RAWG</button></div>`);
+  } else if (C.pick) {
+    const p = C.pick;
+    const list = catSort(C.rows.filter(r => p.kind === 'ply' ? plyMatch(r, PLAYERS[p.i][1]) : p.kind === 'gen' ? genresOf(r).some(g => g.s === p.s) : (r.meta?.tags || []).some(t => t.s === p.s)), 'added');
+    h = `<div class="crumb"><button class="ib" id="catBack" aria-label="رجوع">${icon('M9 6l6 6-6 6')}</button><b>${p.kind === 'tag' ? '#' : ''}${esc(p.label)}</b><span class="mute">${list.length}</span></div>`
+      + gridOf(list)
+      + (p.kind !== 'ply' ? `<div class="blk"><button class="btn sec" id="catRawgTag" style="width:100%">شوف كل ألعاب ${esc(p.label)} في RAWG</button></div>` : '');
+  } else if (C.tab === 'sug') {
+    const mine = live(db.games).filter(g => g.rawg).length;
+    if (!mine) h = '<div class="empty"><p>أضف كم لعبة لمكتبتك، وبعدها أقترح لك ألعاب من القاعدة تشبهها.</p></div>';
+    else {
+      const { list } = suggestions();
+      h = `<p class="mute" style="margin-top:0">مبنية على تصنيفات وهاشتاقات ${mine} لعبة في مكتبتك.</p>`
+        + (list.length ? gridOf(list.map(x => x.r), r => { const x = list.find(y => y.r === r); return x ? 'يشبه: ' + x.hits.join('، ') : ''; }) : '<div class="empty"><p>ما لقيت ألعاب تشبه مكتبتك في القاعدة للحين. كل ما كبرت القاعدة تزيد الاقتراحات.</p></div>');
+    }
+  } else if (C.tab === 'gen') {
+    h = '<div class="sect">التصنيفات</div><div class="gl">' + genreCounts().map(g => `<button data-pg="${esc(g.s)}" data-l="${esc(g.n)}"><span>${esc(g.n)}</span><span class="n">${g.c}</span></button>`).join('') + '</div>';
+    const tc = tagCounts();
+    if (tc.length) h += '<div class="sect">أشهر الهاشتاقات</div><div class="row">' + tc.map(t => `<button class="chip" data-pt="${esc(t.s)}" data-l="${esc(t.n)}">#${esc(t.n)} <span class="n">${t.c}</span></button>`).join('') + '</div>';
+  } else if (C.tab === 'ply') {
+    h = '<div class="sect">حسب طريقة اللعب</div><div class="gl">' + PLAYERS.map((p, i) => `<button data-pp="${i}" data-l="${esc(p[0])}"><span>${esc(p[0])}</span><span class="n">${C.rows.filter(r => plyMatch(r, p[1])).length}</span></button>`).join('') + '</div>'
+      + '<p class="mute">مأخوذة من هاشتاقات RAWG، فبعض الألعاب ممكن تكون ناقصة.</p>';
+  } else {
+    const f = C.f, list = catFiltered();
+    const plats = [...new Set(C.rows.flatMap(r => r.plats || []))].sort();
+    const nf = f.gen.size + f.ply.size + (f.plat ? 1 : 0) + (f.notMine ? 1 : 0);
+    h = `<div class="li" style="margin:0 0 10px"><button class="btn sec sm" id="catFBtn">${icon('M3 5h18l-7 8v6l-4 2v-8z')} الفلتر${nf ? ` (${nf})` : ''}</button>
+      <span class="mute" style="flex:1">${list.length} لعبة</span>
+      <select id="catSort" aria-label="الترتيب"><option value="added" ${f.sort === 'added' ? 'selected' : ''}>آخر المضاف</option><option value="name" ${f.sort === 'name' ? 'selected' : ''}>الاسم</option><option value="year" ${f.sort === 'year' ? 'selected' : ''}>سنة الإصدار</option></select></div>`;
+    if (C.showF) h += `<div class="fpanel">
+      <b>التصنيف</b><div class="chips">${genreCounts().map(g => `<button class="chip ${f.gen.has(g.s) ? 'on' : ''}" data-fg="${esc(g.s)}">${esc(g.n)} <span class="n">${g.c}</span></button>`).join('')}</div>
+      <b>اللاعبين</b><div class="chips">${PLAYERS.map((p, i) => `<button class="chip ${f.ply.has(i) ? 'on' : ''}" data-fp="${i}">${esc(p[0])}</button>`).join('')}</div>
+      <b>المنصة</b><select id="catPlat"><option value="">كل المنصات</option>${plats.map(p => `<option ${p === f.plat ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+      <label class="row"><input type="checkbox" id="catNotMine" style="width:auto" ${f.notMine ? 'checked' : ''}> اخفِ الألعاب اللي في مكتبتي</label>
+      ${nf ? '<button class="btn sec sm" id="catClear">مسح الفلتر</button>' : ''}</div>`;
+    h += gridOf(list);
+  }
+  el.innerHTML = h;
+}
+
+function catSheet(id) {
+  return () => {
+    const r = rowCache.get(id); if (!r) return closeSheet();
+    if (inLib(r)) { stack[stack.length - 1] = gameSheet('r' + id); return refresh(); }
+    const img = r.img || r.thumb;
+    const gens = genresOf(r), tags = (r.meta?.tags || []).slice(0, 14), devs = r.meta?.developers || [];
+    $('#sheet').innerHTML = head(esc(r.name)) + `
+      ${img ? `<div class="hero" style="background-image:url('${esc(crop(img))}')"></div>` : ''}
+      ${r.name_ar ? `<div style="color:var(--acc2)">${esc(r.name_ar)}</div>` : ''}
+      <div class="mute">${[r.year, (r.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="blk"><button class="btn" data-add="${r.id}" style="width:100%">أضف لمكتبتي</button></div>
+      ${r.descr ? `<div class="blk"><div class="desc">${esc(r.descr)}</div></div>` : ''}
+      ${gens.length ? `<div class="blk"><h3>التصنيف</h3><div class="row">${gens.map(g => `<button class="chip" data-sg="${esc(g.s)}" data-l="${esc(g.n)}">${esc(g.n)}</button>`).join('')}</div></div>` : ''}
+      ${tags.length ? `<div class="blk"><h3>الهاشتاقات</h3><div class="row">${tags.map(t => `<button class="chip" data-st="${esc(t.s)}" data-l="${esc(t.n)}">#${esc(t.n)}</button>`).join('')}</div></div>` : ''}
+      ${devs.length ? `<div class="blk"><h3>المطوّر</h3><div class="mute">${devs.map(d => esc(d.n)).join('، ')}</div></div>` : ''}
+      ${r.slug ? `<div class="blk"><a href="https://rawg.io/games/${esc(r.slug)}" target="_blank" rel="noopener">صفحة اللعبة في RAWG</a></div>` : ''}`;
+    bindRows($('#sheet'), false);
+    $('#sheet').querySelectorAll('[data-sg],[data-st]').forEach(b => b.onclick = () => { closeSheet(); C.q = ''; $('#cq').value = ''; C.pick = { kind: b.dataset.sg ? 'gen' : 'tag', s: b.dataset.sg || b.dataset.st, label: b.dataset.l }; drawCat(); scrollTo(0, 0); });
+    if (!r.descr && user) sb.from('games').select('descr').eq('id', id).maybeSingle().then(({ data }) => { if (data?.descr) { r.descr = data.descr; if (!$('#ov').hidden) refresh(); } });
+  };
+}
+
+function setView(v) {
+  view = v;
+  $('#libView').hidden = v !== 'lib'; $('#catView').hidden = v !== 'cat';
+  document.querySelectorAll('#bnav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  scrollTo(0, 0);
+  if (v === 'cat') loadCatalog(); else render();
+}
+$('#bnav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); };
+$('#ctabs').onclick = e => { const b = e.target.closest('[data-ct]'); if (!b) return; C.tab = b.dataset.ct; C.pick = null; C.q = ''; $('#cq').value = ''; C.lim = 60; drawCat(); };
+let cqT; $('#cq').oninput = e => { clearTimeout(cqT); cqT = setTimeout(() => { C.q = e.target.value; C.pick = null; C.lim = 60; drawCat(); }, 150); };
+$('#catReload').onclick = () => loadCatalog(true);
+$('#catMain').onclick = e => {
+  const t = e.target, b = t.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.crow) return openSheet(catSheet(+d.crow));
+  if (b.id === 'catMore') { C.lim += 60; return drawCat(); }
+  if (b.id === 'catLogin') return openSheet(settingsSheet);
+  if (b.id === 'catRetry') return loadCatalog(true);
+  if (b.id === 'catBack') { C.pick = null; C.lim = 60; return drawCat(); }
+  if (b.id === 'catRawg') { const q = C.q; openSheet(addSheet); $('#aq') && ($('#aq').value = q); return search(q, true); }
+  if (b.id === 'catRawgTag') return openSheet(browseSheet(C.pick.kind === 'gen' ? 'genres' : 'tags', C.pick.s, C.pick.label));
+  if (d.pg || d.pt) { C.pick = { kind: d.pg ? 'gen' : 'tag', s: d.pg || d.pt, label: d.l }; C.lim = 60; drawCat(); return scrollTo(0, 0); }
+  if (d.pp) { C.pick = { kind: 'ply', i: +d.pp, label: d.l }; C.lim = 60; drawCat(); return scrollTo(0, 0); }
+  if (b.id === 'catFBtn') { C.showF = !C.showF; return drawCat(); }
+  if (d.fg) { tog(C.f.gen, d.fg); return drawCat(); }
+  if (d.fp) { tog(C.f.ply, +d.fp); return drawCat(); }
+  if (b.id === 'catClear') { C.f.gen.clear(); C.f.ply.clear(); C.f.plat = ''; C.f.notMine = false; return drawCat(); }
+};
+$('#catMain').onchange = e => {
+  if (e.target.id === 'catSort') C.f.sort = e.target.value;
+  else if (e.target.id === 'catPlat') C.f.plat = e.target.value;
+  else if (e.target.id === 'catNotMine') C.f.notMine = e.target.checked;
+  else return;
+  drawCat();
+};
+
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
 
 sb.auth.onAuthStateChange((ev, session) => {
@@ -745,6 +1012,7 @@ sb.auth.onAuthStateChange((ev, session) => {
   if (user && user.id !== was) sync();
   if (!user) setSync('');
   if (!$('#ov').hidden && stack.length) refresh(); else render();
+  if (view === 'cat') { C.err = ''; loadCatalog(true); }
 });
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
