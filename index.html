@@ -70,9 +70,9 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92
     <select id="sort" aria-label="الترتيب"><option value="new">الأحدث</option><option value="name">الاسم</option><option value="year">سنة الإصدار</option></select>
   </div>
   <div class="tabs" id="tabs">
-    <button data-tab="cols" class="on">الكولكشنات</button>
+    <button data-tab="mine" class="on">ألعابي</button>
     <button data-tab="tags">الهاشتاقات</button>
-    <button data-tab="players">اللاعبين</button>
+    <button data-tab="cols">مجموعات</button>
   </div>
   <div class="chips" id="chips"></div>
   <div class="active" id="active"></div>
@@ -87,6 +87,47 @@ main{max-width:1240px;margin:auto;padding:14px 16px calc(env(safe-area-inset-bot
 .card .ar{font-size:13px;color:var(--acc2)}
 .card b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .tg{display:flex;gap:4px;flex-wrap:wrap}
+.card{position:relative}
+.qa{position:absolute;top:6px;left:6px;display:flex;gap:6px;z-index:1}
+.qa span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0009;backdrop-filter:blur(4px);color:#fff;font-size:17px;line-height:1}
+.qa span svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa .wish{color:#ff5d73}
+.stb{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;border:2px solid #fff;z-index:1;box-shadow:0 0 0 1px #0006}
+.frame{padding:4px;border-radius:17px}
+.frame>.card{border:0;height:100%;width:100%}
+#chips{display:block;overflow:visible;padding-bottom:0}
+.ob{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 7px 2px 5px;border-radius:7px;color:#fff}
+.ob svg,.pad{width:15px;height:15px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.chip.tri{gap:5px}
+.chip.tri .tl{font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:#0004}
+.chip.must{background:#256d3d;border-color:#3aa55d;color:#fff}
+.chip.pref{background:#1d4f7a;border-color:#4cc9f0;color:#fff}
+.chip.block{background:#7a2330;border-color:#d64545;color:#fff;text-decoration:line-through}
+.chip.block .tl{text-decoration:none}
+.chip.fixed{border-width:2px}
+.chip.st{gap:6px}.chip.st i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.reel{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none;max-width:1240px;margin:6px auto 0}
+.reel::-webkit-scrollbar{display:none}
+.reel>*{scroll-snap-align:start;flex:none}
+.reelh{max-width:1240px;margin:8px auto 0;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.reelh span{flex:1}
+.chip .x{color:#ff8a8a;font-weight:700;margin-inline-start:2px}
+.chip.add{border-style:dashed;color:var(--acc2)}
+.markbar{max-width:1240px;margin:8px auto 0;display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.markbar span{flex:1}
+.card.marked{outline:3px solid var(--ok);outline-offset:-3px}
+.card .mk{position:absolute;inset:0;display:grid;place-items:center;background:#0008;font-size:38px;color:var(--ok);z-index:2}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:30%;padding:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;min-height:40px;display:flex;gap:6px;align-items:center;justify-content:center}
+.seg button i{width:11px;height:11px;border-radius:50%}
+.seg button.on{border-width:2px;color:#fff}
+.own-opt{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;width:100%;text-align:start}
+.own-opt .ic{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;flex:none}
+.own-opt .ic svg{width:30px;height:30px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.own-opt b{flex:1;font-size:17px}
+.own-opt .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px}
+.own-opt .ck.on{background:var(--acc2);border-color:var(--acc2);color:#111}
+.accs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 62px 0 0}
 .card .tg span{font-size:11px;background:var(--panel2);border-radius:6px;padding:1px 6px;color:var(--mute)}
 .empty{text-align:center;padding:60px 20px;color:var(--mute)}
 .empty .btn{margin-top:14px}
@@ -422,63 +463,234 @@ const errText = e => e.message === 'login' ? 'سجّل دخولك من الإع�
   : 'تعذّر الاتصال، تأكد من النت.';
 
 /* ---------- filters ---------- */
-const F = { q: '', cols: new Set(), tags: new Set(), modes: new Set(), minP: 0, sort: 'new', tab: 'cols' };
+/* ---- tri-state filters: one tap = must, two = prefer, three = blocked, four = off ---- */
+const TRI = ['', 'must', 'pref', 'block'];
+const TRI_LBL = { must: '✓ لازم', pref: '~ يفضل', block: '✕ محجوب' };
+function cycle(map, key) { const n = TRI[(TRI.indexOf(map.get(key) || '') + 1) % 4]; n ? map.set(key, n) : map.delete(key); }
+const triChip = (map, key, label, cls = '') => { const s = map.get(key); return `<button class="chip tri ${cls} ${s || ''}" data-tri="${esc(key)}">${s ? `<span class="tl">${TRI_LBL[s]}</span>` : ''}${label}</button>`; };
+/* keys: plain keys must all match / none blocked; platform keys (p: / a:) are any-of, and a block hides only games that are on blocked platforms alone */
+function triScore(map, keys, ents) {
+  let score = 0; const mustP = [], blockP = [];
+  for (const [k, s] of map) {
+    const plat = k.startsWith('p:') || k.startsWith('a:');
+    if (s === 'pref') { if (keys.has(k)) score++; continue; }
+    if (plat) { (s === 'must' ? mustP : blockP).push(k); continue; }
+    if (s === 'must' && !keys.has(k)) return -1;
+    if (s === 'block' && keys.has(k)) return -1;
+  }
+  if (mustP.length && !mustP.some(k => keys.has(k))) return -1;
+  if (blockP.length && ents.length && ents.every(e => e.some(k => blockP.includes(k)))) return -1;
+  return score;
+}
+function triSummary(map, label) {
+  if (!map.size) return '';
+  const order = { must: 0, pref: 1, block: 2 };
+  return [...map].sort((a, b) => order[a[1]] - order[b[1]]).map(([k, s]) => `<span class="chip tri ${s}" style="min-height:28px;font-size:12px"><span class="tl">${TRI_LBL[s]}</span>${esc(label(k))}</span>`).join('');
+}
+
+/* game status, ownership, wishlist */
+const STAT = { done: ['أنهيتها', '#3aa55d'], play: ['باقي ما خلصتها', '#f39c32'], drop: ['ما راح أنهيها', '#6b7086'] };
+const PLAT = { ps: ['PlayStation', '#1f4fd6', '#ffffff'], xb: ['Xbox', '#111111', '#2fd15a'], ns: ['Switch', '#e4002b', '#ffffff'], pc: ['PC', '#111111', '#c9ccd4'] };
+const FRAME = { ps: ['#1f4fd6'], ns: ['#e4002b'], xb: ['#1f9e3a'], pc: ['#111111', '#8a8f9c'] };
+const PLAT_BORDER = { xb: '#1f9e3a', pc: '#8a8f9c' };
+const padSvg = c => `<svg class="pad" viewBox="0 0 24 24" style="stroke:${c}"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15 12h.01M18 14h.01"/></svg>`;
+const ownBadge = o => { const [n, bg, fg] = PLAT[o.p] || ['?', '#333', '#fff']; return `<span class="ob" style="background:${bg};color:${fg};${PLAT_BORDER[o.p] ? `outline:1px solid ${PLAT_BORDER[o.p]}` : ''}">${padSvg(fg)}${esc(o.a || n)}</span>`; };
+function frameStyle(g) {
+  const cs = (g.own || []).flatMap(o => FRAME[o.p] || []);
+  if (!cs.length) return '';
+  if (cs.length === 1) return `background:${cs[0]}`;
+  const step = 100 / cs.length;
+  return `background:linear-gradient(90deg,${cs.map((c, i) => `${c} ${i * step}% ${(i + 1) * step}%`).join(',')})`;
+}
+const accts = () => ({ ps: [], xb: [], ns: [], pc: [], ...(P().accts || {}) });
+function setWish(g, on) { g.wish = !!on; touch(g); save(); }
+function setOwn(g, own) { g.own = own; if (own.length && g.wish) g.wish = false; touch(g); save(); }
+
+/* library view state */
+const F = { q: '', sort: 'new', tab: 'mine', st: '', mark: '', marked: new Set(), tri: new Map(), edit: false };
+const TAG_SKIP = new Set(['singleplayer', 'steam-achievements', 'full-controller-support', 'steam-cloud', 'steam-trading-cards', 'partial-controller-support', 'steam-leaderboards', 'steam-workshop', 'controller-support', 'in-app-purchases']);
+const POPULAR = ['action', 'adventure', 'role-playing-games-rpg', 'shooter', 'open-world', 'horror', 'co-op', 'souls-like', 'metroidvania', 'story-rich', 'indie', 'multiplayer'];
+const rawgOf = g => [...(g.meta?.genres || []), ...(g.meta?.tags || [])].concat(g.meta?.genres?.length ? [] : (g.genres || []).map(n => ({ n, s: GENRE_BY_NAME[slugify(n)] || slugify(n) })));
+function libKeys(g) {
+  const k = new Set();
+  for (const c of g.cols || []) k.add('c:' + c);
+  for (const t of g.tags || []) { let x = t; const seen = new Set(); while (x && !seen.has(x)) { seen.add(x); k.add('t:' + x); x = db.tags[x]?.parent; } }
+  for (const x of rawgOf(g)) k.add('r:' + x.s);
+  if (g.wish) k.add('wish');
+  if (g.own?.length) { k.add('own'); for (const o of g.own) { k.add('p:' + o.p); if (o.a) k.add('a:' + o.p + ':' + o.a); } }
+  return k;
+}
+const libEnts = g => (g.own || []).map(o => ['p:' + o.p, o.a ? 'a:' + o.p + ':' + o.a : '']);
+function keyLabel(k) {
+  if (k === 'own') return 'أملكها';
+  if (k === 'wish') return 'مرغوبة';
+  const [t, ...r] = k.split(':'), v = r.join(':');
+  if (t === 'c') return colName(v) || '؟';
+  if (t === 't') return '#' + (tagLabel(v) || '؟');
+  if (t === 'r') return '#' + trName({ s: v, n: v });
+  if (t === 'p') return PLAT[v]?.[0] || v;
+  if (t === 'a') return r[1];
+  return k;
+}
+const ownView = () => F.tab === 'cols' && F.tri.get('own') === 'must';
 function filtered() {
   const q = F.q.trim().toLowerCase(), nq = normAr(q);
-  const tagSets = [...F.tags].map(t => descendants(t));
-  let list = live(db.games).filter(g => {
-    if (q && ![g.name, g.name_ar, g.note].some(v => (v || '').toLowerCase().includes(q)) && !(nq && normAr(g.name_ar).includes(nq))) return false;
-    if (F.cols.size && !(g.cols || []).some(c => F.cols.has(c))) return false;
-    for (const s of tagSets) if (!(g.tags || []).some(t => s.has(t))) return false;
-    if (F.modes.size && !(g.modes || []).some(m => F.modes.has(m))) return false;
-    if (F.minP && !((g.maxP || 0) >= F.minP)) return false;
-    return true;
-  });
-  if (F.sort === 'name') list.sort(sortAr);
-  else if (F.sort === 'year') list.sort((a, b) => (b.year || 0) - (a.year || 0));
-  else list.sort((a, b) => (b.added || 0) - (a.added || 0));
-  return list;
+  const out = [];
+  for (const g of live(db.games)) {
+    if (q && ![g.name, g.name_ar, g.note].some(v => (v || '').toLowerCase().includes(q)) && !(nq && normAr(g.name_ar).includes(nq))) continue;
+    if (F.mark) { if (g.st && !F.marked.has(g.id)) continue; }
+    else if (F.tab === 'mine' && F.st && g.st !== F.st) continue;
+    const sc = triScore(F.tri, libKeys(g), libEnts(g)); if (sc < 0) continue;
+    out.push([g, sc]);
+  }
+  const by = F.sort === 'name' ? (a, b) => sortAr(a, b) : F.sort === 'year' ? (a, b) => (b.year || 0) - (a.year || 0) : (a, b) => (b.added || 0) - (a.added || 0);
+  return out.sort((a, b) => b[1] - a[1] || by(a[0], b[0])).map(x => x[0]);
 }
 function countBy(fn) { let n = 0; for (const g of live(db.games)) if (fn(g)) n++; return n; }
 
+function rawgRow() {
+  const p = P(), hide = new Set(p.rowHide || []), pin = p.rowPin || [];
+  const cnt = new Map();
+  for (const g of live(db.games)) for (const x of rawgOf(g)) { if (TAG_SKIP.has(x.s)) continue; const o = cnt.get(x.s) || { s: x.s, n: x.n, c: 0 }; o.c++; cnt.set(x.s, o); }
+  let top = [...cnt.values()].sort((a, b) => b.c - a.c);
+  const extra = (catN() ? tagCountsAll() : POPULAR.map(s => ({ s, n: s, c: 0 })));
+  for (const x of extra) if (top.length < 10 && !cnt.has(x.s) && !TAG_SKIP.has(x.s)) top.push({ ...x, c: 0 });
+  const out = [], seen = new Set();
+  for (const s of pin) if (!seen.has(s)) { seen.add(s); out.push(cnt.get(s) || { s, n: s, c: 0 }); }
+  for (const t of top) if (out.length < 10 + pin.length && !hide.has(t.s) && !seen.has(t.s)) { seen.add(t.s); out.push(t); }
+  return out;
+}
+function catN() { try { return C.rows.length; } catch { return 0; } }
+function tagCountsAll() {
+  const m = new Map();
+  for (const r of C.rows) for (const x of [...(r.meta?.genres || []), ...(r.meta?.tags || [])]) { if (TAG_SKIP.has(x.s)) continue; const o = m.get(x.s) || { s: x.s, n: x.n, c: 0 }; o.c++; m.set(x.s, o); }
+  return [...m.values()].sort((a, b) => b.c - a.c);
+}
+function userRow() {
+  const hide = new Set(P().userHide || []), all = live(db.tags);
+  const mains = all.filter(t => !t.parent || !db.tags[t.parent] || db.tags[t.parent].d).sort(sortAr);
+  return mains.flatMap(m => [{ t: m, sub: false }, ...all.filter(t => t.parent === m.id).sort(sortAr).map(t => ({ t, sub: true }))]).filter(x => !hide.has(x.t.id));
+}
+
 function renderChips() {
   let h = '';
-  if (F.tab === 'cols') {
-    h = live(db.cols).sort(sortAr).map(c => `<button class="chip ${F.cols.has(c.id) ? 'on' : ''}" data-col="${esc(c.id)}">${esc(c.name)} <span class="n">${countBy(g => (g.cols || []).includes(c.id))}</span></button>`).join('')
-      || '<span class="mute">ما عندك كولكشنات للحين. افتح أي لعبة وأضف لها كولكشن.</span>';
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === F.tab));
+  if (F.tab === 'mine') {
+    const all = live(db.games);
+    h = `<div class="reel">${Object.entries(STAT).map(([k, [n, c]]) => `<button class="chip st ${F.st === k ? 'on' : ''}" data-st="${k}"><i style="background:${c}"></i>${n} <span class="n">${all.filter(g => g.st === k).length}</span></button>`).join('')}<button class="chip st ${!F.st ? 'on' : ''}" data-st="">الكل <span class="n">${all.length}</span></button></div>`;
+    if (F.mark) h += `<div class="markbar"><span>اضغط الألعاب اللي ${esc(STAT[F.mark][0])} · علّمت ${F.marked.size}</span><button class="btn sm" id="markDone">تم</button></div>`;
+    else if (F.st) h += `<div class="markbar"><span>${countBy(g => !g.st)} لعبة بدون حالة</span><button class="btn sec sm" id="markGo">تعليم من الكل</button></div>`;
   } else if (F.tab === 'tags') {
-    const all = live(db.tags);
-    const mains = all.filter(t => !t.parent || !db.tags[t.parent] || db.tags[t.parent].d).sort(sortAr);
-    const chip = (t, sub) => { const s = descendants(t.id); return `<button class="chip ${sub ? 'sub' : ''} ${F.tags.has(t.id) ? 'on' : ''}" data-tag="${esc(t.id)}">${sub ? '› ' : '#'}${esc(t.name)} <span class="n">${countBy(g => (g.tags || []).some(x => s.has(x)))}</span></button>`; };
-    h = mains.map(m => chip(m, false) + all.filter(t => t.parent === m.id).sort(sortAr).map(s => chip(s, true)).join('')).join('')
-      || '<span class="mute">ما عندك هاشتاقات للحين. افتح أي لعبة وأضف لها هاشتاق.</span>';
+    const ed = F.edit;
+    const rr = rawgRow(), ur = userRow();
+    h = `<div class="reelh"><span>هاشتاقات RAWG</span><button class="btn sec sm" id="tagEdit">${ed ? 'تم' : 'تعديل'}</button></div>
+      <div class="reel">${rr.map(x => ed ? `<button class="chip" data-hr="${esc(x.s)}">#${esc(trName(x))} <span class="x">✕</span></button>` : triChip(F.tri, 'r:' + x.s, `#${esc(trName(x))} <span class="n">${countBy(g => rawgOf(g).some(y => y.s === x.s))}</span>`)).join('')}${ed ? '<button class="chip add" id="addR">＋</button>' : ''}</div>
+      <div class="reelh"><span>هاشتاقاتي</span></div>
+      <div class="reel">${ur.map(({ t, sub }) => { const s = descendants(t.id); return ed ? `<button class="chip ${sub ? 'sub' : ''}" data-hu="${esc(t.id)}">${sub ? '› ' : '#'}${esc(t.name)} <span class="x">✕</span></button>` : triChip(F.tri, 't:' + t.id, `${sub ? '› ' : '#'}${esc(t.name)} <span class="n">${countBy(g => (g.tags || []).some(x => s.has(x)))}</span>`, sub ? 'sub' : ''); }).join('') || (ed ? '' : '<span class="mute">ما عندك هاشتاقات. اضغط تعديل ثم ＋.</span>')}${ed ? '<button class="chip add" id="addU">＋</button>' : ''}</div>`;
   } else {
-    h = MODES.map(m => `<button class="chip ${F.modes.has(m) ? 'on' : ''}" data-mode="${esc(m)}">${esc(m)} <span class="n">${countBy(g => (g.modes || []).includes(m))}</span></button>`).join('')
-      + PCOUNTS.map(n => `<button class="chip ${F.minP === n ? 'on' : ''}" data-minp="${n}">${n}+ لاعبين</button>`).join('');
+    h = `<div class="reel">${triChip(F.tri, 'own', `${padSvg('currentColor')} أملكها <span class="n">${countBy(g => g.own?.length)}</span>`, 'fixed')}${triChip(F.tri, 'wish', `♥ مرغوبة <span class="n">${countBy(g => g.wish)}</span>`, 'fixed')}${live(db.cols).sort(sortAr).map(c => triChip(F.tri, 'c:' + c.id, `${esc(c.name)} <span class="n">${countBy(g => (g.cols || []).includes(c.id))}</span>`)).join('')}</div>`;
+    if (ownView()) {
+      const ac = accts();
+      h += `<div class="reelh"><span>المنصات والحسابات</span></div><div class="reel">${Object.keys(PLAT).map(p => triChip(F.tri, 'p:' + p, `<i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${FRAME[p][0]}"></i> ${PLAT[p][0]} <span class="n">${countBy(g => (g.own || []).some(o => o.p === p))}</span>`) + (ac[p] || []).map(a => triChip(F.tri, 'a:' + p + ':' + a, `${esc(a)} <span class="n">${countBy(g => (g.own || []).some(o => o.p === p && o.a === a))}</span>`, 'sub')).join('')).join('')}</div>`;
+    }
   }
   $('#chips').innerHTML = h;
-  const parts = [...[...F.cols].map(colName), ...[...F.tags].map(t => '#' + tagLabel(t)), ...F.modes, F.minP ? F.minP + '+ لاعبين' : null].filter(Boolean);
-  $('#active').innerHTML = parts.length ? `<span>الفلتر: ${parts.map(esc).join(' + ')}</span><button id="clearF">مسح الفلتر</button>` : '';
+  const sum = triSummary(F.tri, keyLabel);
+  $('#active').innerHTML = sum ? `<div class="reel" style="margin:0;flex:1">${sum}</div><button id="clearF">مسح الفلتر</button>` : '';
 }
 
 function renderGrid() {
-  const list = filtered(), total = live(db.games).length;
+  const list = filtered(), total = live(db.games).length, ov = ownView();
   $('#count').textContent = list.length === total ? `${total} لعبة` : `${list.length} من ${total} لعبة`;
   $('#grid').innerHTML = list.map(g => {
     const tg = (g.tags || []).map(tagLabel).filter(Boolean).slice(0, 3);
     const img = crop(g.img);
-    return `<button class="card" data-game="${esc(g.id)}">
+    const card = `<button class="card ${F.marked.has(g.id) ? 'marked' : ''}" data-game="${esc(g.id)}">
       <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(g.name)}</div>
+      ${F.mark ? (F.marked.has(g.id) ? '<span class="mk">✓</span>' : '') : `<span class="qa"><span class="${g.wish ? 'wish' : ''}" data-qwish="${esc(g.id)}" title="مرغوبة">${g.wish ? '♥' : '♡'}</span><span data-qown="${esc(g.id)}" title="أملكها">${padSvg(g.own?.length ? '#4cc9f0' : '#fff')}</span></span>`}
+      ${g.st ? `<span class="stb" style="background:${STAT[g.st][1]}" title="${STAT[g.st][0]}"></span>` : ''}
       <div class="bd"><b>${esc(g.name)}</b>${g.name_ar ? `<span class="ar">${esc(g.name_ar)}</span>` : ''}${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
-      ${tg.length ? `<div class="tg">${tg.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}</div></button>`;
+      ${ov && g.own?.length ? `<div class="tg">${g.own.map(ownBadge).join('')}</div>` : tg.length ? `<div class="tg">${tg.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}</div></button>`;
+    return ov && g.own?.length ? `<div class="frame" style="${frameStyle(g)}">${card}</div>` : card;
   }).join('');
   const e = $('#empty');
   if (!total) { e.hidden = false; e.innerHTML = `<p>مكتبتك فاضية. ابدأ بإضافة أول لعبة.</p><button class="btn" id="emptyAdd">إضافة لعبة</button>`; }
-  else if (!list.length) { e.hidden = false; e.innerHTML = '<p>ما فيه ألعاب تطابق الفلتر.</p>'; }
+  else if (!list.length) { e.hidden = false; e.innerHTML = F.mark ? '<p>كل ألعابك لها حالة.</p>' : '<p>ما فيه ألعاب تطابق الفلتر.</p>'; }
   else e.hidden = true;
   $('#acct').hidden = !!user;
 }
 function render() { renderChips(); renderGrid(); }
+
+/* pickers for the hashtag rows: every tap saves at once */
+function rowPicker(kind) {
+  return () => {
+    const p = P();
+    if (kind === 'r') {
+      const shown = new Set(rawgRow().map(x => x.s));
+      const pool = new Map();
+      for (const g of live(db.games)) for (const x of rawgOf(g)) if (!TAG_SKIP.has(x.s)) pool.set(x.s, x);
+      for (const x of (catN() ? tagCountsAll().slice(0, 120) : [])) if (!pool.has(x.s)) pool.set(x.s, x);
+      for (const s of Object.keys(TAG_AR)) if (!pool.has(s) && !TAG_SKIP.has(s)) pool.set(s, { s, n: s });
+      for (const s of Object.keys(GENRE_AR)) if (!pool.has(s)) pool.set(s, { s, n: s });
+      $('#sheet').innerHTML = head('هاشتاقات RAWG في الصف') + `<p class="mute" style="margin-top:0">علّم اللي تبيه يطلع في الصف، وينحفظ على طول.</p>
+        <input id="pf" placeholder="ابحث…" autocomplete="off"><div class="pf" id="pl" style="margin-top:10px">${[...pool.values()].map(x => `<button class="chip ${shown.has(x.s) ? 'on' : ''}" data-pk="${esc(x.s)}" data-nm="${esc(trName(x) + ' ' + x.s)}">${shown.has(x.s) ? '✓ ' : ''}#${esc(trName(x))}</button>`).join('')}</div>`;
+      $('#pl').onclick = e => {
+        const b = e.target.closest('[data-pk]'); if (!b) return;
+        const s = b.dataset.pk, cur = P(); let hide = (cur.rowHide || []).filter(x => x !== s), pin = (cur.rowPin || []).filter(x => x !== s);
+        if (b.classList.contains('on')) { hide.push(s); } else pin.push(s);
+        setPref('rowHide', hide); setPref('rowPin', pin); refresh(); renderChips();
+      };
+    } else {
+      const hide = new Set(p.userHide || []);
+      const all = live(db.tags).sort(sortAr);
+      $('#sheet').innerHTML = head('هاشتاقاتي في الصف') + `<p class="mute" style="margin-top:0">علّم اللي تبيه يطلع، أو سوّ هاشتاق جديد. ينحفظ على طول.</p>
+        <form class="li" id="nt"><input name="n" placeholder="هاشتاق جديد، أو رئيسي/فرعي مثل: رعب/نجاة"><button class="btn sm">إضافة</button></form>
+        <div class="pf" id="pl" style="margin-top:10px">${all.map(t => `<button class="chip ${hide.has(t.id) ? '' : 'on'}" data-pk="${esc(t.id)}">${hide.has(t.id) ? '' : '✓ '}#${esc(tagLabel(t.id))}</button>`).join('') || '<span class="mute">ما عندك هاشتاقات.</span>'}</div>`;
+      $('#nt').onsubmit = e => { e.preventDefault(); if (ensureTag(e.target.n.value)) { save(); refresh(); renderChips(); } };
+      $('#pl').onclick = e => {
+        const b = e.target.closest('[data-pk]'); if (!b) return;
+        const id = b.dataset.pk, h2 = new Set(P().userHide || []);
+        h2.has(id) ? h2.delete(id) : h2.add(id); setPref('userHide', [...h2]); refresh(); renderChips();
+      };
+    }
+    const pf = $('#pf'); if (pf) pf.oninput = () => { const q = pf.value.trim().toLowerCase(); document.querySelectorAll('#pl [data-nm]').forEach(b => b.hidden = q && !b.dataset.nm.toLowerCase().includes(q)); };
+  };
+}
+
+/* "I own it" picker: platforms, and an account under each */
+function ownSheet(gid, row) {
+  return () => {
+    let g = gid && db.games[gid];
+    const own = new Map((g?.own || []).map(o => [o.p, o.a || '']));
+    const ac = accts();
+    $('#sheet').innerHTML = head('أملكها على') + `<div class="mute" style="margin-top:-6px">${esc(g?.name || row?.name || '')} · تقدر تختار أكثر من منصة</div>
+      ${Object.entries(PLAT).map(([p, [n, bg, fg]]) => `<button class="own-opt" data-op="${p}"><span class="ic" style="background:${bg};${PLAT_BORDER[p] ? `border:2px solid ${PLAT_BORDER[p]}` : ''}">${padSvg(fg).replace('class="pad"', '')}</span><b>${n}</b><span class="ck ${own.has(p) ? 'on' : ''}">${own.has(p) ? '✓' : ''}</span></button>
+        ${own.has(p) ? `<div class="accs"><button class="chip ${!own.get(p) ? 'on' : ''}" data-oa="${p}" data-a="">عام</button>${(ac[p] || []).map(a => `<button class="chip ${own.get(p) === a ? 'on' : ''}" data-oa="${p}" data-a="${esc(a)}">${esc(a)}</button>`).join('')}<button class="chip add" data-newacc="${p}">＋ حساب</button></div>` : ''}`).join('')}
+      ${own.size ? '<div class="blk"><button class="btn sec" id="ownNone" style="width:100%">ما أملكها</button></div>' : ''}`;
+    const commit = () => {
+      if (!g && row) { const id = 'r' + row.id; if (!inLib(row)) { addGame(row); } g = db.games[id]; gid = id; }
+      if (!g) return;
+      setOwn(g, [...own].map(([p, a]) => ({ p, a: a || null })));
+      refresh();
+    };
+    $('#sheet').querySelectorAll('[data-op]').forEach(b => b.onclick = () => { const p = b.dataset.op; own.has(p) ? own.delete(p) : own.set(p, ''); commit(); });
+    $('#sheet').querySelectorAll('[data-oa]').forEach(b => b.onclick = () => { own.set(b.dataset.oa, b.dataset.a); commit(); });
+    $('#sheet').querySelectorAll('[data-newacc]').forEach(b => b.onclick = async () => {
+      const p = b.dataset.newacc, n = (await promptText(`اسم حساب ${PLAT[p][0]}`)).trim(); if (!n) return;
+      const a = accts(); if (!a[p].includes(n)) a[p] = [...a[p], n]; setPref('accts', a);
+      own.set(p, n); commit();
+    });
+    $('#ownNone')?.addEventListener('click', () => { own.clear(); commit(); });
+  };
+}
+function promptText(msg) {
+  return new Promise(res => {
+    $('#dlg').innerHTML = `<p>${esc(msg)}</p><form id="ptf"><input name="v" autocomplete="off" dir="auto"><div class="row" style="margin-top:10px"><button class="btn">حفظ</button><button class="btn sec" type="button" data-a="n">إلغاء</button></div></form>`;
+    $('#ov2').hidden = false; const f = $('#ptf'); f.v.focus();
+    f.onsubmit = e => { e.preventDefault(); $('#ov2').hidden = true; res(f.v.value); };
+    $('#dlg').onclick = e => { if (e.target.closest('[data-a="n"]')) { $('#ov2').hidden = true; res(''); } };
+  });
+}
 
 /* ---------- sheets (with back stack) ---------- */
 const stack = [];
@@ -542,14 +754,16 @@ function gameSheet(id) {
       ${img ? `<div class="hero" style="background-image:url('${esc(img)}')"></div>` : ''}
       <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
       ${scoreBox(g)}
+      <div class="blk"><h3>حالتها عندي</h3><div class="seg">${Object.entries(STAT).map(([k, [n, c]]) => `<button data-gst="${k}" class="${g.st === k ? 'on' : ''}" style="${g.st === k ? `background:${c};border-color:${c}` : ''}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
+      <div class="blk row"><button class="btn ${g.wish ? '' : 'sec'} sm" id="gWish">${g.wish ? '♥ مرغوبة' : '♡ مرغوبة'}</button><button class="btn ${g.own?.length ? '' : 'sec'} sm" id="gOwn">${padSvg('currentColor')} ${g.own?.length ? 'أملكها' : 'أملكها؟'}</button>${(g.own || []).map(ownBadge).join('')}</div>
       ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="sugAr" title="اقتراح نطق عربي">اقتراح</button><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
       ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
 
       ${g.rawg ? `<div class="blk"><h3>من RAWG — اضغط أي واحد يطلع لك نفس ألعاب موقعهم</h3>${rawgChips || (user ? '<span class="mute">جاري التحميل…</span>' : '<span class="mute">سجّل دخولك عشان تطلع.</span>')}</div>` : ''}
 
-      <div class="blk"><h3>الكولكشنات</h3>
-        <div class="row">${cs.map(c => `<button class="chip ${has(g.cols, c.id) ? 'on' : ''}" data-gcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما فيه كولكشنات بعد.</span>'}</div>
-        <form class="li" id="newCol"><input name="n" placeholder="كولكشن جديد، مثلاً: ألعاب إكس بوكس"><button class="btn sm">إضافة</button></form>
+      <div class="blk"><h3>المجموعات</h3>
+        <div class="row">${cs.map(c => `<button class="chip ${has(g.cols, c.id) ? 'on' : ''}" data-gcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما فيه مجموعات بعد.</span>'}</div>
+        <form class="li" id="newCol"><input name="n" placeholder="مجموعة جديدة، مثلاً: ألعاب إكس بوكس"><button class="btn sm">إضافة</button></form>
       </div>
 
       <div class="blk"><h3>هاشتاقاتي</h3>
@@ -576,6 +790,9 @@ function gameSheet(id) {
     });
     const toggle = (key, v) => { g[key] = has(g[key], v) ? g[key].filter(x => x !== v) : [...(g[key] || []), v]; touch(g); save(); refresh(); };
     s.querySelectorAll('[data-gcol]').forEach(b => b.onclick = () => toggle('cols', b.dataset.gcol));
+    s.querySelectorAll('[data-gst]').forEach(b => b.onclick = () => { g.st = g.st === b.dataset.gst ? undefined : b.dataset.gst; touch(g); save(); refresh(); });
+    s.querySelector('#gWish').onclick = () => { setWish(g, !g.wish); refresh(); };
+    s.querySelector('#gOwn').onclick = () => openSheet(ownSheet(id), true);
     s.querySelectorAll('[data-gtag]').forEach(b => b.onclick = () => toggle('tags', b.dataset.gtag));
     s.querySelectorAll('[data-gmode]').forEach(b => b.onclick = () => toggle('modes', b.dataset.gmode));
     s.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { const t = ensureTag(b.dataset.sug); if (!has(g.tags, t)) g.tags = [...(g.tags || []), t]; touch(g); save(); refresh(); });
@@ -744,8 +961,11 @@ function settingsSheet() {
     <div class="blk"><h3>نسخة احتياطية</h3>
       <div class="row"><button class="btn sec sm" id="exp">تصدير ملف</button><label class="btn sec sm">استيراد ملف<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     </div>
-    <div class="blk"><h3>الكولكشنات</h3>
-      ${cs.map(c => `<div class="li"><input data-rcol="${esc(c.id)}" value="${esc(c.name)}" aria-label="اسم الكولكشن"><button class="ib danger" data-dcol="${esc(c.id)}" aria-label="حذف">${trash}</button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
+    <div class="blk"><h3>حساباتي في المنصات</h3>
+      ${Object.entries(PLAT).map(([p, [n]]) => `<div class="li"><b style="flex:none;width:6.5em">${n}</b><div class="pf" style="flex:1">${(accts()[p] || []).map(a => `<button class="chip" data-delacc="${p}" data-a="${esc(a)}">${esc(a)} <span class="x">✕</span></button>`).join('') || '<span class="mute">—</span>'}</div><button class="btn sec sm" data-newacc2="${p}">＋</button></div>`).join('')}
+    </div>
+    <div class="blk"><h3>المجموعات</h3>
+      ${cs.map(c => `<div class="li"><input data-rcol="${esc(c.id)}" value="${esc(c.name)}" aria-label="اسم المجموعة"><button class="ib danger" data-dcol="${esc(c.id)}" aria-label="حذف">${trash}</button></div>`).join('') || '<span class="mute">لا يوجد.</span>'}
     </div>
     <div class="blk"><h3>الهاشتاقات</h3>
       <p class="mute" style="margin:0">اختر "رئيسي" للهاشتاق الأساسي، أو اختر الهاشتاق اللي يكون تحته.</p>
@@ -784,14 +1004,16 @@ function settingsSheet() {
     const f = e.target.files[0]; if (!f) return;
     try { const d = JSON.parse(await f.text()); if (!d.games) throw 0; merge(d); save(); toast('تم الاستيراد والدمج'); refresh(); } catch { toast('الملف غير صالح'); }
   };
+  s.querySelectorAll('[data-newacc2]').forEach(b => b.onclick = async () => { const p = b.dataset.newacc2, n = (await promptText(`اسم حساب ${PLAT[p][0]}`)).trim(); if (!n) return; const a = accts(); if (!a[p].includes(n)) a[p] = [...a[p], n]; setPref('accts', a); refresh(); });
+  s.querySelectorAll('[data-delacc]').forEach(b => b.onclick = async () => { const p = b.dataset.delacc, n = b.dataset.a; if (!(await ask(`تحذف حساب "${n}"؟ الألعاب تبقى عندك على ${PLAT[p][0]} بدون اسم حساب.`, 'حذف'))) return; const a = accts(); a[p] = a[p].filter(x => x !== n); setPref('accts', a); for (const g of live(db.games)) if ((g.own || []).some(o => o.p === p && o.a === n)) { g.own = g.own.map(o => o.p === p && o.a === n ? { p, a: null } : o); touch(g); } save(); refresh(); });
   s.querySelectorAll('[data-rcol]').forEach(i => i.onchange = () => { const c = db.cols[i.dataset.rcol]; if (i.value.trim()) { c.name = i.value.trim(); touch(c); save(); } });
   s.querySelectorAll('[data-rtag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.rtag]; if (i.value.trim()) { t.name = i.value.trim(); touch(t); save(); } });
   s.querySelectorAll('[data-ptag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.ptag]; t.parent = i.value || null; touch(t); save(); refresh(); });
-  s.querySelectorAll('[data-dcol]').forEach(b => b.onclick = async () => { const c = db.cols[b.dataset.dcol]; if (await ask(`تحذف كولكشن "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف')) { c.d = 1; touch(c); F.cols.delete(c.id); save(); refresh(); } });
+  s.querySelectorAll('[data-dcol]').forEach(b => b.onclick = async () => { const c = db.cols[b.dataset.dcol]; if (await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف')) { c.d = 1; touch(c); F.tri.delete('c:' + c.id); save(); refresh(); } });
   s.querySelectorAll('[data-dtag]').forEach(b => b.onclick = async () => {
     const t = db.tags[b.dataset.dtag];
     if (await ask(`تحذف هاشتاق "${t.name}"؟ الهاشتاقات اللي تحته تصير رئيسية.`, 'حذف')) {
-      t.d = 1; touch(t); F.tags.delete(t.id);
+      t.d = 1; touch(t); F.tri.delete('t:' + t.id);
       for (const x of live(db.tags)) if (x.parent === t.id) { x.parent = null; touch(x); }
       save(); refresh();
     }
@@ -840,7 +1062,7 @@ async function sync(manual) {
     const before = remote ? JSON.stringify(remote) : '';
     if (remote) merge(remote);
     save(false);
-    const clean = { v: 2, games: db.games, cols: db.cols, tags: db.tags };
+    const clean = { v: 2, games: db.games, cols: db.cols, tags: db.tags, ...(db.prefs ? { prefs: db.prefs } : {}) };
     if (JSON.stringify(clean) !== before) {
       const { error: e2 } = await sb.from('libraries').upsert({ user_id: user.id, data: clean, updated_at: new Date().toISOString() });
       if (e2) throw e2;
@@ -905,18 +1127,29 @@ $('#ov').onclick = e => { if (e.target.id === 'ov' || e.target.closest('[data-cl
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ov2').hidden) $('#ov2').hidden = true; else if (!$('#ov').hidden) closeSheet(); } });
 $('#q').oninput = e => { F.q = e.target.value; renderGrid(); };
 $('#sort').onchange = e => { F.sort = e.target.value; renderGrid(); };
-$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; F.tab = b.dataset.tab; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); renderChips(); };
+$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; F.tab = b.dataset.tab; F.edit = false; F.mark = ''; F.marked.clear(); render(); };
 const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
 $('#chips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.col) tog(F.cols, b.dataset.col);
-  else if (b.dataset.tag) tog(F.tags, b.dataset.tag);
-  else if (b.dataset.mode) tog(F.modes, b.dataset.mode);
-  else if (b.dataset.minp) F.minP = F.minP === +b.dataset.minp ? 0 : +b.dataset.minp;
-  render();
+  const d = b.dataset;
+  if (d.tri) { cycle(F.tri, d.tri); return render(); }
+  if (d.st !== undefined) { F.st = d.st; F.mark = ''; F.marked.clear(); return render(); }
+  if (b.id === 'markGo') { F.mark = F.st; F.marked.clear(); return render(); }
+  if (b.id === 'markDone') { F.mark = ''; F.marked.clear(); return render(); }
+  if (b.id === 'tagEdit') { F.edit = !F.edit; return renderChips(); }
+  if (d.hr) { const p = P(); setPref('rowHide', [...new Set([...(p.rowHide || []), d.hr])]); setPref('rowPin', (p.rowPin || []).filter(x => x !== d.hr)); F.tri.delete('r:' + d.hr); return render(); }
+  if (d.hu) { setPref('userHide', [...new Set([...(P().userHide || []), d.hu])]); F.tri.delete('t:' + d.hu); return render(); }
+  if (b.id === 'addR') return openSheet(rowPicker('r'));
+  if (b.id === 'addU') return openSheet(rowPicker('u'));
 };
-$('#active').onclick = e => { if (e.target.id === 'clearF') { F.cols.clear(); F.tags.clear(); F.modes.clear(); F.minP = 0; render(); } };
-$('#grid').onclick = e => { const c = e.target.closest('[data-game]'); if (c) openSheet(gameSheet(c.dataset.game)); };
+$('#active').onclick = e => { if (e.target.id === 'clearF') { F.tri.clear(); render(); } };
+$('#grid').onclick = e => {
+  const w = e.target.closest('[data-qwish]'); if (w) { const g = db.games[w.dataset.qwish]; setWish(g, !g.wish); toast(g.wish ? 'انضافت لمرغوبة' : 'انشالت من مرغوبة'); return render(); }
+  const o = e.target.closest('[data-qown]'); if (o) return openSheet(ownSheet(o.dataset.qown));
+  const c = e.target.closest('[data-game]'); if (!c) return;
+  if (F.mark) { const g = db.games[c.dataset.game]; if (F.marked.has(g.id)) { F.marked.delete(g.id); g.st = undefined; } else { F.marked.add(g.id); g.st = F.mark; } touch(g); save(); return render(); }
+  openSheet(gameSheet(c.dataset.game));
+};
 $('#empty').onclick = e => { if (e.target.id === 'emptyAdd') openSheet(addSheet); };
 
 /* ---------- shared catalog view ---------- */
@@ -928,7 +1161,7 @@ const PLAYERS = [
   ['تنافسي', ['pvp', 'online-pvp']],
   ['متعدد اللاعبين', ['multiplayer', 'co-op', 'online-co-op', 'local-co-op', 'cooperative', 'online-multiplayer', 'online-pvp', 'pvp', 'split-screen', 'local-multiplayer', 'mmo', 'massively-multiplayer']]
 ];
-const C = { rows: [], at: 0, loading: false, err: '', tab: 'sug', q: '', pick: null, f: { gen: new Set(), ply: new Set(), plat: '', notMine: false, sort: 'added' }, showF: false, lim: 60 };
+const C = { rows: [], at: 0, loading: false, err: '', tab: 'sug', q: '', pick: null, f: { notMine: false, sort: 'added' }, tri: new Map(), showF: false, lim: 60 };
 let view = 'lib';
 const vis = () => C.rows.filter(r => !isHidden(r));
 const gSlugs = r => { const m = r.meta || {}; return new Set([...(m.genres || []).map(x => 'g:' + x.s), ...(m.tags || []).map(x => 't:' + x.s)]); };
@@ -981,15 +1214,29 @@ function suggestions() {
   return { list: scored, names };
 }
 
+function catKeys(r) {
+  const k = new Set();
+  for (const g of genresOf(r)) k.add('g:' + g.s);
+  for (const t of r.meta?.tags || []) k.add('t:' + t.s);
+  PLAYERS.forEach((p, i) => { if (plyMatch(r, p[1])) k.add('y:' + i); });
+  for (const n of r.plats || []) k.add('p:' + n);
+  return k;
+}
+function catKeyLabel(k) {
+  const [t, ...r] = k.split(':'), v = r.join(':');
+  if (t === 'g' || t === 't') return (t === 't' ? '#' : '') + trName({ s: v, n: v });
+  if (t === 'y') return PLAYERS[+v]?.[0] || v;
+  return v;
+}
 function catFiltered() {
-  const f = C.f; let list = vis().filter(r => {
-    if (f.notMine && inLib(r)) return false;
-    if (f.gen.size && !genresOf(r).some(g => f.gen.has(g.s))) return false;
-    for (const p of f.ply) if (!plyMatch(r, PLAYERS[p][1])) return false;
-    if (f.plat && !(r.plats || []).includes(f.plat)) return false;
-    return true;
-  });
-  return catSort(list, f.sort);
+  const f = C.f, out = [];
+  for (const r of vis()) {
+    if (f.notMine && inLib(r)) continue;
+    const sc = triScore(C.tri, catKeys(r), (r.plats || []).map(n => ['p:' + n])); if (sc < 0) continue;
+    out.push([r, sc]);
+  }
+  const sorted = catSort(out.map(x => x[0]), f.sort), sc = new Map(out.map(x => [x[0], x[1]]));
+  return C.tri.size ? sorted.map((r, i) => [r, i]).sort((a, b) => sc.get(b[0]) - sc.get(a[0]) || a[1] - b[1]).map(x => x[0]) : sorted;
 }
 function catSort(list, s) {
   if (s === 'name') list.sort(sortAr);
@@ -1049,16 +1296,22 @@ function drawCat() {
       + '<p class="mute">مأخوذة من هاشتاقات RAWG، فبعض الألعاب ممكن تكون ناقصة.</p>';
   } else {
     const f = C.f, list = catFiltered();
-    const plats = [...new Set(vis().flatMap(r => r.plats || []))].sort();
-    const nf = f.gen.size + f.ply.size + (f.plat ? 1 : 0) + (f.notMine ? 1 : 0);
+    const platCnt = new Map(); for (const r of vis()) for (const n of r.plats || []) platCnt.set(n, (platCnt.get(n) || 0) + 1);
+    const plats = [...platCnt].sort((a, b) => b[1] - a[1]);
+    const nf = C.tri.size + (f.notMine ? 1 : 0);
     h = `<div class="li" style="margin:0 0 10px"><button class="btn sec sm" id="catFBtn">${icon('M3 5h18l-7 8v6l-4 2v-8z')} الفلتر${nf ? ` (${nf})` : ''}</button>
       <span class="mute" style="flex:1">${list.length} لعبة</span>
       <select id="catSort" aria-label="الترتيب"><option value="added" ${f.sort === 'added' ? 'selected' : ''}>آخر المضاف</option><option value="name" ${f.sort === 'name' ? 'selected' : ''}>الاسم</option><option value="year" ${f.sort === 'year' ? 'selected' : ''}>سنة الإصدار</option><option value="rating" ${f.sort === 'rating' ? 'selected' : ''}>الأعلى تقييماً</option><option value="metacritic" ${f.sort === 'metacritic' ? 'selected' : ''}>Metacritic</option></select></div>`;
+    const sum = triSummary(C.tri, catKeyLabel);
+    if (sum && !C.showF) h += `<div class="li" style="margin:0 0 10px"><div class="reel" style="margin:0;flex:1">${sum}</div><button class="chip" id="catClear">مسح</button></div>`;
     if (C.showF) h += `<div class="fpanel">
-      <b>التصنيف</b><div class="chips">${genreCounts().map(g => `<button class="chip ${f.gen.has(g.s) ? 'on' : ''}" data-fg="${esc(g.s)}">${esc(g.n)} <span class="n">${g.c}</span></button>`).join('')}</div>
-      <b>اللاعبين</b><div class="chips">${PLAYERS.map((p, i) => `<button class="chip ${f.ply.has(i) ? 'on' : ''}" data-fp="${i}">${esc(p[0])}</button>`).join('')}</div>
-      <b>المنصة</b><select id="catPlat"><option value="">كل المنصات</option>${plats.map(p => `<option ${p === f.plat ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+      <p class="mute" style="margin:0">ضغطة: لازم · ضغطتين: يفضل · ثلاث: محجوب · أربع: تشيله</p>
+      <b>التصنيف</b><div class="chips">${genreCounts().map(g => triChip(C.tri, 'g:' + g.s, `${esc(g.n)} <span class="n">${g.c}</span>`)).join('')}</div>
+      <b>اللاعبين</b><div class="chips">${PLAYERS.map((p, i) => triChip(C.tri, 'y:' + i, esc(p[0]))).join('')}</div>
+      <b>المنصات</b><div class="chips">${plats.map(([n, c]) => triChip(C.tri, 'p:' + n, `${esc(n)} <span class="n">${c}</span>`)).join('')}</div>
+      <b>الهاشتاقات</b><div class="chips">${tagCounts().slice(0, 30).map(t => triChip(C.tri, 't:' + t.s, `#${esc(t.n)} <span class="n">${t.c}</span>`, 'sub')).join('')}</div>
       <label class="row"><input type="checkbox" id="catNotMine" style="width:auto" ${f.notMine ? 'checked' : ''}> اخفِ الألعاب اللي في مكتبتي</label>
+      ${sum ? `<div class="reel" style="margin:0">${sum}</div>` : ''}
       ${nf ? '<button class="btn sec sm" id="catClear">مسح الفلتر</button>' : ''}</div>`;
     h += gridOf(list);
   }
@@ -1077,7 +1330,7 @@ function catSheet(id) {
       ${r.name_ar ? `<div style="color:var(--acc2)">${esc(r.name_ar)}</div>` : ''}
       <div class="mute">${[r.year, (r.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
       ${scoreBox(r)}
-      <div class="blk row"><button class="btn" data-add="${r.id}" style="flex:1">أضف لمكتبتي</button><button class="btn sec" id="hideG">إخفاء</button></div>
+      <div class="blk row"><button class="btn" data-add="${r.id}" style="flex:1">أضف لمكتبتي</button><button class="btn sec" id="cWish">♡</button><button class="btn sec" id="cOwn">${padSvg('currentColor')}</button><button class="btn sec" id="hideG">إخفاء</button></div>
       ${r.descr ? `<div class="blk"><div class="desc" dir="auto">${esc(r.descr)}</div></div>` : asked ? '' : '<p class="mute">جاري تحميل التفاصيل…</p>'}
       ${gens.length ? `<div class="blk"><h3>التصنيف</h3><div class="row">${gens.map(g => `<button class="chip" data-sg="${esc(g.s)}" data-l="${esc(trName(g))}">${esc(trName(g))}</button>`).join('')}</div></div>` : ''}
       ${tags.length ? `<div class="blk"><h3>الهاشتاقات</h3><div class="row">${tags.map(t => `<button class="chip" data-st="${esc(t.s)}" data-l="${esc(trName(t))}">#${esc(trName(t))}</button>`).join('')}</div></div>` : ''}
@@ -1085,6 +1338,8 @@ function catSheet(id) {
       ${r.slug ? `<div class="blk"><a href="https://rawg.io/games/${esc(r.slug)}" target="_blank" rel="noopener">صفحة اللعبة في RAWG</a></div>` : ''}`;
     bindRows($('#sheet'), false);
     $('#hideG').onclick = () => { hideGame(r.id, r.name); closeSheet(); };
+    $('#cWish').onclick = async () => { const gid = await addGame(r); setWish(db.games[gid], true); toast('انضافت لمرغوبة'); refresh(); };
+    $('#cOwn').onclick = () => openSheet(ownSheet(null, r), true);
     $('#sheet').querySelectorAll('[data-sg],[data-st]').forEach(b => b.onclick = () => {
       const kind = b.dataset.sg ? 'gen' : 'tag', s = b.dataset.sg || b.dataset.st;
       if (view !== 'cat') return openSheet(browseSheet(kind === 'gen' ? 'genres' : 'tags', s, b.dataset.l), true);
@@ -1121,13 +1376,11 @@ $('#catMain').onclick = e => {
   if (d.pg || d.pt) { C.pick = { kind: d.pg ? 'gen' : 'tag', s: d.pg || d.pt, label: d.l }; C.lim = 60; drawCat(); return scrollTo(0, 0); }
   if (d.pp) { C.pick = { kind: 'ply', i: +d.pp, label: d.l }; C.lim = 60; drawCat(); return scrollTo(0, 0); }
   if (b.id === 'catFBtn') { C.showF = !C.showF; return drawCat(); }
-  if (d.fg) { tog(C.f.gen, d.fg); return drawCat(); }
-  if (d.fp) { tog(C.f.ply, +d.fp); return drawCat(); }
-  if (b.id === 'catClear') { C.f.gen.clear(); C.f.ply.clear(); C.f.plat = ''; C.f.notMine = false; return drawCat(); }
+  if (d.tri) { cycle(C.tri, d.tri); return drawCat(); }
+  if (b.id === 'catClear') { C.tri.clear(); C.f.notMine = false; return drawCat(); }
 };
 $('#catMain').onchange = e => {
   if (e.target.id === 'catSort') C.f.sort = e.target.value;
-  else if (e.target.id === 'catPlat') C.f.plat = e.target.value;
   else if (e.target.id === 'catNotMine') C.f.notMine = e.target.checked;
   else return;
   drawCat();
