@@ -113,6 +113,18 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
 .card .ar,.why{font-size:12px}
 .why{color:var(--ok)}
 .card .inlib{font-size:11px;color:var(--acc2)}
+.sc{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:11px}
+.mc{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 6px;border-radius:6px;font-weight:700;font-size:11px;color:#fff;white-space:nowrap}
+.mc b{font-size:13px}
+.mc.g{background:#3aa55d}.mc.y{background:#d9a21b;color:#111}.mc.r{background:#d64545}
+.scb{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:10px}
+.sci{display:flex;gap:8px;align-items:center}
+.scb .mc{height:40px;min-width:46px;justify-content:center;font-size:20px;border-radius:9px}
+.scb .lb{font-size:12px;color:var(--mute);line-height:1.35}
+.res{cursor:pointer}
+.res .hide{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mute);flex:none}
+.res .hide svg{width:18px;height:18px}
+.pf{display:flex;gap:6px;flex-wrap:wrap}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .gl button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:start;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .gl button .n{color:var(--mute);font-size:13px}
@@ -302,10 +314,52 @@ function arabize(name) {
     .replace(/\s+/g, ' ')
     .trim();
 }
-const normAr = s => (s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[جغ]/g, 'ق').replace(/[\s:\-]/g, '').toLowerCase();
+const normAr = s => (s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[جغ]/g, 'ق').replace(/[\s:\-ا]/g, '').toLowerCase();
 
 /* ---------- storage ---------- */
 const blank = () => ({ v: 2, games: {}, cols: {}, tags: {} });
+/* per-account RAWG filter, defaults for everyone */
+const DEF_PREFS = { pp: [1, 2, 3, 7], noDlc: true, obscure: true, hideG: [], hideT: [], hidden: {} };
+const PPLATS = [[1, 'PC'], [2, 'PlayStation'], [3, 'Xbox'], [7, 'Nintendo'], [4, 'iPhone'], [8, 'Android'], [5, 'Mac'], [6, 'Linux'], [14, 'المتصفح'], [11, 'SEGA'], [9, 'Atari']];
+const P = () => ({ ...DEF_PREFS, ...(db.prefs || {}) });
+function setPref(k, v) { db.prefs = touch({ ...P(), [k]: v }); save(); }
+const rawgArgs = () => { const p = P(); return { pp: p.pp.join(','), noDlc: p.noDlc }; };
+const isHidden = r => !!P().hidden[r.id];
+function rawgOk(r) {
+  const p = P();
+  if (p.hidden[r.id]) return false;
+  if (p.obscure && r.added != null && r.added < 50) return false;
+  if (p.hideG.length && genresOf(r).some(g => p.hideG.includes(g.s))) return false;
+  if (p.hideT.length && (r.meta?.tags || []).some(t => p.hideT.includes(t.s))) return false;
+  return true;
+}
+function hideGame(id, name) { const h = { ...P().hidden, [id]: name || 1 }; setPref('hidden', h); toast('انخفت، وترجعها من الإعدادات'); }
+/* Arabic names for RAWG genres and common tags */
+const GENRE_AR = { action: 'أكشن', indie: 'مستقلة', adventure: 'مغامرة', 'role-playing-games-rpg': 'تقمص أدوار', strategy: 'استراتيجية', shooter: 'تصويب', casual: 'كاجوال', simulation: 'محاكاة', puzzle: 'ألغاز', arcade: 'أركيد', platformer: 'منصات', 'massively-multiplayer': 'أونلاين جماعي', racing: 'سباق', sports: 'رياضة', fighting: 'قتال', family: 'عائلية', 'board-games': 'ألعاب لوحية', educational: 'تعليمية', card: 'ورق' };
+const TAG_AR = { singleplayer: 'فردي', multiplayer: 'متعدد اللاعبين', atmospheric: 'أجواء', 'great-soundtrack': 'موسيقى رائعة', rpg: 'تقمص أدوار', 'co-op': 'تعاوني', 'story-rich': 'قصة غنية', 'open-world': 'عالم مفتوح', cooperative: 'تعاوني', 'first-person': 'منظور أول', 'third-person': 'منظور ثالث', '2d': 'ثنائي الأبعاد', '3d': 'ثلاثي الأبعاد', fantasy: 'فانتازيا', 'sci-fi': 'خيال علمي', horror: 'رعب', fps: 'تصويب منظور أول', exploration: 'استكشاف', funny: 'مضحكة', sandbox: 'ساندبوكس', survival: 'نجاة', difficult: 'صعبة', comedy: 'كوميديا', pvp: 'لاعب ضد لاعب', 'online-co-op': 'تعاوني أونلاين', 'online-multiplayer': 'أونلاين', 'online-pvp': 'لاعب ضد لاعب أونلاين', 'local-co-op': 'تعاوني محلي', 'local-multiplayer': 'متعدد محلي', 'split-screen': 'شاشة مقسومة', mmo: 'أونلاين جماعي', 'female-protagonist': 'بطلة', violent: 'عنيفة', gore: 'دموية', blood: 'دم', 'action-rpg': 'أكشن تقمص أدوار', platformer: 'منصات', retro: 'ريترو', 'pixel-graphics': 'بكسل آرت', '3d-platformer': 'منصات ثلاثية الأبعاد', '2d-platformer': 'منصات ثنائية الأبعاد', metroidvania: 'مترويدفانيا', 'souls-like': 'سولز لايك', roguelike: 'روغ لايك', 'rogue-lite': 'روغ لايت', roguelite: 'روغ لايت', 'action-roguelike': 'أكشن روغ لايك', 'turn-based': 'أدوار', 'turn-based-strategy': 'استراتيجية أدوار', 'turn-based-combat': 'قتال بالأدوار', 'turn-based-tactics': 'تكتيك بالأدوار', 'real-time': 'وقت حقيقي', rts: 'استراتيجية وقت حقيقي', 'real-time-strategy': 'استراتيجية وقت حقيقي', strategy: 'استراتيجية', tactical: 'تكتيكية', stealth: 'تسلل', 'hack-and-slash': 'هاك آند سلاش', 'beat-em-up': 'بيت إم أب', 'shoot-em-up': 'شوت إم أب', 'bullet-hell': 'بوليت هيل', racing: 'سباق', sports: 'رياضة', fighting: 'قتال', music: 'موسيقى', rhythm: 'إيقاع', 'visual-novel': 'رواية مرئية', anime: 'أنمي', cute: 'لطيفة', colorful: 'ملونة', relaxing: 'مريحة', casual: 'كاجوال', cartoon: 'كرتونية', 'family-friendly': 'للعائلة', kids: 'للأطفال', building: 'بناء', crafting: 'صناعة', 'base-building': 'بناء قواعد', 'city-builder': 'بناء مدن', management: 'إدارة', economy: 'اقتصاد', trading: 'تجارة', space: 'فضاء', 'post-apocalyptic': 'ما بعد نهاية العالم', zombies: 'زومبي', 'survival-horror': 'رعب ونجاة', 'psychological-horror': 'رعب نفسي', dark: 'مظلمة', 'dark-fantasy': 'فانتازيا مظلمة', medieval: 'قروسطية', historical: 'تاريخية', war: 'حرب', 'world-war-ii': 'الحرب العالمية الثانية', military: 'عسكرية', cyberpunk: 'سايبربنك', steampunk: 'ستيمبنك', futuristic: 'مستقبلية', mystery: 'غموض', detective: 'تحقيق', 'point-click': 'تأشير ونقر', 'point-and-click': 'تأشير ونقر', adventure: 'مغامرة', 'action-adventure': 'أكشن ومغامرة', narrative: 'سردية', 'choices-matter': 'قراراتك تفرق', 'multiple-endings': 'نهايات متعددة', 'character-customization': 'تخصيص الشخصية', loot: 'غنائم', 'looter-shooter': 'تصويب وغنائم', crpg: 'تقمص أدوار كلاسيكي', jrpg: 'تقمص أدوار ياباني', 'party-based-rpg': 'تقمص أدوار بفريق', 'dungeon-crawler': 'استكشاف زنزانات', 'procedural-generation': 'توليد عشوائي', physics: 'فيزياء', destruction: 'تدمير', driving: 'قيادة', flight: 'طيران', simulation: 'محاكاة', 'battle-royale': 'باتل رويال', moba: 'موبا', 'card-game': 'لعبة ورق', deckbuilding: 'بناء مجموعة ورق', 'deck-building': 'بناء مجموعة ورق', 'board-game': 'لعبة لوحية', 'tower-defense': 'دفاع الأبراج', wargame: 'محاكاة حرب', hunting: 'صيد', fishing: 'صيد سمك', 'farming-sim': 'محاكاة مزرعة', farming: 'زراعة', 'life-sim': 'محاكاة حياة', 'dating-sim': 'محاكاة مواعدة', romance: 'رومانسية', magic: 'سحر', dragons: 'تنانين', robots: 'روبوتات', aliens: 'فضائيين', vampire: 'مصاصي دماء', ninja: 'نينجا', pirates: 'قراصنة', superhero: 'أبطال خارقين', mechs: 'روبوتات عملاقة', 'time-travel': 'سفر عبر الزمن', nonlinear: 'غير خطية', linear: 'خطية', short: 'قصيرة', 'replay-value': 'تنعاد', classic: 'كلاسيكية', 'cult-classic': 'كلاسيكية محبوبة', remake: 'ريميك', remastered: 'ريماستر', 'early-access': 'وصول مبكر', 'free-to-play': 'مجانية', vr: 'واقع افتراضي', '4-player-local': '4 لاعبين محلي', competitive: 'تنافسية', 'team-based': 'فرق', 'class-based': 'أصناف', 'hero-shooter': 'تصويب أبطال', 'third-person-shooter': 'تصويب منظور ثالث', 'top-down': 'منظور علوي', 'top-down-shooter': 'تصويب منظور علوي', isometric: 'منظور مائل', 'side-scroller': 'تمرير جانبي', 'open-world-survival-craft': 'نجاة وصناعة في عالم مفتوح', 'immersive-sim': 'محاكاة غامرة', parkour: 'باركور', swordplay: 'قتال سيوف', 'martial-arts': 'فنون قتالية', 'boss-rush': 'زعماء متتالين', emotional: 'مؤثرة', philosophical: 'فلسفية', 'lore-rich': 'عالم غني بالتفاصيل', beautiful: 'جميلة', stylized: 'بأسلوب فني', 'hand-drawn': 'مرسومة يدويًا', minimalist: 'بسيطة', surreal: 'سريالية', cinematic: 'سينمائية', realistic: 'واقعية', 'quick-time-events': 'أحداث سريعة', investigation: 'تحقيق', 'puzzle-platformer': 'منصات وألغاز', puzzle: 'ألغاز', 'hidden-object': 'أشياء مخفية', logic: 'منطق', 'match-3': 'مطابقة ثلاثية', clicker: 'نقر', idle: 'ألعاب انتظار', automation: 'أتمتة', 'colony-sim': 'محاكاة مستعمرة', 'god-game': 'لعبة إله', '4x': 'استراتيجية 4X', 'grand-strategy': 'استراتيجية كبرى', 'massively-multiplayer': 'أونلاين جماعي', 'steam-achievements': 'إنجازات ستيم', 'full-controller-support': 'دعم كامل لليد', 'partial-controller-support': 'دعم جزئي لليد', 'steam-cloud': 'حفظ سحابي', 'steam-trading-cards': 'بطاقات ستيم', 'steam-leaderboards': 'لوحة صدارة', 'steam-workshop': 'ورشة ستيم', 'controller-support': 'دعم اليد', 'in-app-purchases': 'مشتريات داخلية', 'online': 'أونلاين', 'first-person-shooter': 'تصويب منظور أول', 'shooter': 'تصويب', 'arcade': 'أركيد', 'mystery-dungeon': 'زنزانات غامضة', 'family': 'عائلية', 'education': 'تعليمية', 'educational': 'تعليمية', 'great-story': 'قصة رائعة', 'masterpiece': 'تحفة', 'dark-humor': 'كوميديا سوداء', 'psychological': 'نفسية', 'thriller': 'إثارة', 'crime': 'جريمة', 'mafia': 'مافيا', 'western': 'غرب أمريكي', 'ninja-gaiden': 'نينجا', 'samurai': 'ساموراي', 'japan': 'يابان', 'mythology': 'أساطير', 'lovecraftian': 'لافكرافتية', 'cosmic-horror': 'رعب كوني', 'demons': 'شياطين', 'gothic': 'قوطية', 'underwater': 'تحت الماء', 'naval': 'بحرية', 'tanks': 'دبابات', 'cars': 'سيارات', 'motorbike': 'دراجات نارية', 'football': 'كرة قدم', 'soccer': 'كرة قدم', 'basketball': 'كرة سلة', 'golf': 'غولف', 'skateboarding': 'تزلج', 'boxing': 'ملاكمة', 'wrestling': 'مصارعة', 'party-game': 'لعبة جماعة', 'party': 'جماعة', 'trivia': 'معلومات عامة', 'word-game': 'كلمات', 'drawing': 'رسم', 'cooking': 'طبخ', 'pets': 'حيوانات أليفة', 'cats': 'قطط', 'dogs': 'كلاب', 'animals': 'حيوانات', 'nature': 'طبيعة', 'relaxing-game': 'مريحة', 'wholesome': 'لطيفة', 'cozy': 'دافئة' };
+const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const GENRE_BY_NAME = { rpg: 'role-playing-games-rpg', 'role-playing-games-rpg': 'role-playing-games-rpg', 'board-games': 'board-games', 'massively-multiplayer': 'massively-multiplayer' };
+function trName(x) {
+  if (!x) return '';
+  const s = x.s || GENRE_BY_NAME[slugify(x.n || x)] || slugify(x.n || x);
+  return GENRE_AR[s] || TAG_AR[s] || x.n || x;
+}
+/* scores, all out of 100 */
+const mcCls = m => m >= 75 ? 'g' : m >= 50 ? 'y' : 'r';
+const pScore = r => r.rating ? Math.round(r.rating * 20) : null;
+const nfmt = n => (+n || 0).toLocaleString('en');
+function scores(r) {
+  const m = r.metacritic, p = pScore(r);
+  if (!m && !p) return '';
+  return `<span class="sc">${m ? `<span class="mc ${mcCls(m)}" title="Metacritic">النقاد <b>${m}</b></span>` : ''}${p ? `<span class="mc ${mcCls(p)}" title="لاعبين RAWG">اللاعبين <b>${p}</b></span><span class="mute" style="font-size:11px">(${nfmt(r.ratings_count)})</span>` : ''}</span>`;
+}
+function scoreBox(r) {
+  const m = r.metacritic, p = pScore(r);
+  if (!m && !p) return '';
+  return `<div class="scb">${m ? `<div class="sci"><span class="mc ${mcCls(m)}">${m}</span><div class="lb">النقاد<br>Metacritic من 100</div></div>` : ''}${p ? `<div class="sci"><span class="mc ${mcCls(p)}">${p}</span><div class="lb">اللاعبين<br>${nfmt(r.ratings_count)} تقييم في RAWG</div></div>` : ''}</div>`;
+}
+const SCORE_KEYS = ['rating', 'ratings_count', 'metacritic', 'added'];
+const copyScores = (g, r) => { for (const k of SCORE_KEYS) if (r[k] != null) g[k] = r[k]; };
 let db, user = null;
 try { db = JSON.parse(localStorage.getItem(LS)) || blank(); } catch { db = blank(); }
 for (const k of ['games', 'cols', 'tags']) db[k] ||= {};
@@ -446,7 +500,9 @@ async function addGame(row, details = true) {
     meta: row.meta || {}, desc: row.descr || old?.desc || '', d: 0,
     cols: old?.cols || [], tags: old?.tags || [], modes: old?.modes || [], maxP: old?.maxP || 0, note: old?.note || '', added: now()
   });
+  copyScores(g, row);
   if (!g.name_ar) { g.name_ar = arabize(g.name); if (user && g.rawg) sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {}); }
+  if (user && g.rawg) sb.rpc('mark_listed', { gids: [g.rawg] }).then(() => {}, () => {});
   db.games[id] = g; save();
   if (details) enrich(g);
   return id;
@@ -459,7 +515,7 @@ async function enrich(g) {
     if (!g.desc || !g.meta?.developers) {
       const d = await fn({ action: 'details', id: g.rawg });
       if (g.name_ar && !d.name_ar) sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {});
-      Object.assign(g, { desc: d.descr || g.desc, meta: d.meta || g.meta, name_ar: g.name_ar || d.name_ar, slug: d.slug || g.slug });
+      Object.assign(g, { desc: d.descr || g.desc, meta: d.meta || g.meta, name_ar: g.name_ar || d.name_ar, slug: d.slug || g.slug }); copyScores(g, d);
       touch(g); save(); refresh();
     }
     if (!g.img?.includes('/storage/')) {
@@ -481,10 +537,11 @@ function gameSheet(id) {
     const img = crop(g.img);
     const meta = g.meta || {};
     const rawgChips = Object.keys(KINDS).filter(k => meta[k]?.length).map(k =>
-      `<div class="rk"><span class="mute">${KINDS[k]}:</span>${meta[k].map(x => `<button class="chip rchip" data-kind="${k}" data-slug="${esc(x.s)}" data-label="${esc(x.n)}">${k === 'tags' ? '#' : ''}${esc(x.n)}</button>`).join('')}</div>`).join('');
+      `<div class="rk"><span class="mute">${KINDS[k]}:</span>${meta[k].map(x => `<button class="chip rchip" data-kind="${k}" data-slug="${esc(x.s)}" data-label="${esc(trName(x))}">${k === 'tags' ? '#' : ''}${esc(k === 'tags' || k === 'genres' ? trName(x) : x.n)}</button>`).join('')}</div>`).join('');
     $('#sheet').innerHTML = head(esc(g.name)) + `
       ${img ? `<div class="hero" style="background-image:url('${esc(img)}')"></div>` : ''}
       <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
+      ${scoreBox(g)}
       ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="sugAr" title="اقتراح نطق عربي">اقتراح</button><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
       ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
 
@@ -498,7 +555,7 @@ function gameSheet(id) {
       <div class="blk"><h3>هاشتاقاتي</h3>
         <div class="row">${mains.map(m => `<button class="chip ${has(g.tags, m.id) ? 'on' : ''}" data-gtag="${esc(m.id)}">#${esc(m.name)}</button>` + all.filter(t => t.parent === m.id).sort(sortAr).map(s => `<button class="chip sub ${has(g.tags, s.id) ? 'on' : ''}" data-gtag="${esc(s.id)}">› ${esc(s.name)}</button>`).join('')).join('') || '<span class="mute">ما فيه هاشتاقات بعد.</span>'}</div>
         <form class="li" id="newTag"><input name="n" placeholder="هاشتاق جديد، أو رئيسي/فرعي مثل: رعب/نجاة"><button class="btn sm">إضافة</button></form>
-        ${g.genres?.length ? `<div class="row" style="margin-top:8px"><span class="mute">اقتراحات:</span>${g.genres.map(x => `<button class="chip sub" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>` : ''}
+        ${g.genres?.length ? `<div class="row" style="margin-top:8px"><span class="mute">اقتراحات:</span>${g.genres.map(x => `<button class="chip sub" data-sug="${esc(trName(x))}">+ ${esc(trName(x))}</button>`).join('')}</div>` : ''}
       </div>
 
       <div class="blk"><h3>اللاعبين</h3>
@@ -536,9 +593,9 @@ function gameSheet(id) {
 function resultRow(r) {
   const img = crop(r.thumb || r.img);
   const sub = [r.name_ar, r.year, (r.plats || []).slice(0, 3).join('، ')].filter(Boolean).join(' · ');
-  return `<div class="res"><div class="th" ${img ? `style="background-image:url('${esc(img)}')"` : ''}></div>
-    <div class="tx"><b>${esc(r.name)}</b><span class="mute">${esc(sub)}</span></div>
-    ${inLib(r) ? `<button class="btn sec sm" data-open="r${esc(r.id)}">فتح</button>` : `<button class="btn sm" data-add="${esc(r.id)}">إضافة</button>`}</div>`;
+  return `<div class="res" data-prev="${esc(r.id)}"><div class="th" ${img ? `style="background-image:url('${esc(img)}')"` : ''}></div>
+    <div class="tx"><b>${esc(r.name)}</b><span class="mute">${esc(sub)}</span>${scores(r)}</div>
+    ${inLib(r) ? `<button class="btn sec sm" data-open="r${esc(r.id)}">فتح</button>` : `<button class="btn sm" data-add="${esc(r.id)}">إضافة</button><button class="hide" data-hide="${esc(r.id)}" aria-label="إخفاء" title="إخفاء">${icon('M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.6M6.6 6.6C4.1 8.3 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 10a3 3 0 0 0 4.1 4.1')}</button>`}</div>`;
 }
 let rowCache = new Map();
 function bindRows(root, stay) {
@@ -550,6 +607,12 @@ function bindRows(root, stay) {
     else openSheet(gameSheet(id), true);
   });
   root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openSheet(gameSheet(b.dataset.open), true));
+  root.querySelectorAll('[data-hide]').forEach(b => b.onclick = e => { e.stopPropagation(); const r = rowCache.get(+b.dataset.hide); hideGame(+b.dataset.hide, r?.name); b.closest('.res')?.remove(); });
+  root.querySelectorAll('[data-prev]').forEach(el => el.onclick = e => {
+    if (e.target.closest('button')) return;
+    const r = rowCache.get(+el.dataset.prev); if (!r) return;
+    openSheet(inLib(r) ? gameSheet('r' + r.id) : catSheet(r.id), true);
+  });
 }
 const remember = rows => { for (const r of rows) rowCache.set(r.id, r); return rows; };
 
@@ -559,14 +622,14 @@ function browseSheet(kind, slug, label) {
   const load = async () => {
     if (st.busy || !st.next) return;
     st.busy = true; draw();
-    try { const d = await fn({ action: 'browse', kind, slug, page: st.page + 1, ordering: st.order }); st.page++; st.next = d.next; st.count = d.count; st.rows.push(...remember(d.results || [])); st.err = ''; }
+    try { const d = await fn({ action: 'browse', kind, slug, page: st.page + 1, ordering: st.order, ...rawgArgs() }); st.page++; st.next = d.next; st.count = d.count; st.rows.push(...remember(d.results || []).filter(rawgOk)); st.err = ''; }
     catch (e) { st.err = errText(e); }
     st.busy = false; draw();
   };
   function draw() {
     if (stack[stack.length - 1] !== view) return;
     $('#sheet').innerHTML = head(`${kind === 'tags' ? '#' : ''}${esc(label)}`) + `
-      <div class="li"><span class="mute" style="flex:1">${KINDS[kind] || ''}${st.count ? ` · ${st.count.toLocaleString('en')} لعبة في RAWG` : ''}</span>
+      <div class="li"><span class="mute" style="flex:1">${KINDS[kind] || ''}${st.count ? ` · ${st.count.toLocaleString('en')} لعبة في RAWG` : ''}</span><button class="chip" id="fset" title="تصفية البحث">${icon('M3 5h18l-7 8v6l-4 2v-8z')}</button>
         <select id="ord" aria-label="الترتيب">${Object.entries(ORDERS).map(([k, v]) => `<option value="${k}" ${k === st.order ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
       <div id="rows">${st.rows.map(resultRow).join('')}</div>
       ${st.err ? `<p class="danger">${esc(st.err)}</p>` : ''}
@@ -574,6 +637,7 @@ function browseSheet(kind, slug, label) {
     bindRows($('#rows'), true);
     $('#ord').onchange = e => { st.order = e.target.value; st.rows = []; st.page = 0; st.next = true; load(); };
     $('#moreRows')?.addEventListener('click', load);
+    $('#fset').onclick = () => openSheet(filterSheet, true);
   }
   const view = () => { draw(); if (!st.page && !st.busy && !st.err) load(); };
   return view;
@@ -630,11 +694,11 @@ async function search(q, wide = false) {
     if (!user) throw new Error('login');
     if (!wide) {
       const { data, error } = await sb.rpc('search_games', { q, lim: 12 });
-      if (!error && data?.length) { last = { q, rows: remember(data), src: 'local' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
+      if (!error && data?.length) { last = { q, rows: remember(data).filter(r => !isHidden(r)), src: 'local' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
     }
     if (/[\u0600-\u06FF]/.test(q)) { last = { q, rows: [], src: 'err', err: 'ما لقيتها بالعربي في قاعدتكم. RAWG ما يفهم العربي، فاكتب اسمها بالإنجليزي مرة وحدة، وبعدها تقدر تلقاها بالعربي.' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
-    const d = await fn({ action: 'search', q });
-    last = { q, rows: remember(d.results || []), src: 'rawg' };
+    const d = await fn({ action: 'search', q, ...rawgArgs() });
+    last = { q, rows: remember(d.results || []).filter(rawgOk), src: 'rawg' };
   } catch (e) { last = { q, rows: [], src: 'err', err: errText(e) }; }
   if ($('#results')) { $('#results').innerHTML = searchHtml(); bindSearch(); }
 }
@@ -673,6 +737,7 @@ function settingsSheet() {
         <div class="row" style="margin-top:8px"><button class="btn" name="in">تسجيل دخول</button><button class="btn sec" name="up" type="button" id="signup">حساب جديد</button></div>
         <p class="danger" id="authErr"></p></form>`}
     </div>
+    <div class="blk"><h3>بحث RAWG</h3><button class="btn sec sm" id="toFilter">${icon('M3 5h18l-7 8v6l-4 2v-8z')} تصفية البحث والألعاب المخفية</button></div>
     <div class="blk"><h3>الأسماء العربية</h3>
       <div class="row"><button class="btn sec sm" id="arAll">عرّب أسماء الألعاب الناقصة</button><span class="mute" id="arSt"></span></div>
     </div>
@@ -704,6 +769,7 @@ function settingsSheet() {
   }
   s.querySelector('#out')?.addEventListener('click', async () => { if (await ask('تسجل خروج؟ مكتبتك تبقى محفوظة في هذا الجهاز وفي حسابك.', 'خروج')) await sb.auth.signOut(); });
   s.querySelector('#syncNow')?.addEventListener('click', () => sync(true));
+  s.querySelector('#toFilter').onclick = () => openSheet(filterSheet, true);
   s.querySelector('#arAll').onclick = async () => {
     const list = live(db.games).filter(g => !g.name_ar); let n = 0;
     for (const g of list) { g.name_ar = arabize(g.name); touch(g); n++; if (user && g.rawg) await sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {}); }
@@ -732,9 +798,34 @@ function settingsSheet() {
   });
 }
 
+/* RAWG search filter, per account */
+function filterSheet() {
+  const p = P();
+  const allTags = Object.entries(TAG_AR).filter(([s]) => !GENRE_AR[s]).slice(0, 80);
+  const hid = Object.entries(p.hidden);
+  $('#sheet').innerHTML = head('تصفية بحث RAWG') + `
+    <p class="mute" style="margin-top:0">تخص حسابك بس، وتمشي على كل أجهزتك. البحث في القاعدة ما يتأثر إلا بالألعاب المخفية.</p>
+    <div class="blk"><h3>المنصات اللي تبيها</h3><div class="pf">${PPLATS.map(([id, n]) => `<button class="chip ${p.pp.includes(id) ? 'on' : ''}" data-pp="${id}">${esc(n)}</button>`).join('')}</div>
+      <p class="mute">${p.pp.length ? '' : 'ما اخترت شي، فتطلع كل المنصات.'}</p></div>
+    <div class="blk"><label class="row"><input type="checkbox" id="fDlc" style="width:auto" ${p.noDlc ? 'checked' : ''}> اخفِ الإضافات (DLC) وطلّع اللعبة الأصلية بس</label>
+      <label class="row" style="margin-top:8px"><input type="checkbox" id="fObs" style="width:auto" ${p.obscure ? 'checked' : ''}> اخفِ الألعاب المغمورة (أضافها أقل من 50 مستخدم في RAWG)</label></div>
+    <div class="blk"><h3>تصنيفات ما تبيها</h3><div class="pf">${Object.entries(GENRE_AR).map(([s, n]) => `<button class="chip ${p.hideG.includes(s) ? 'on' : ''}" data-hg="${s}">${esc(n)}</button>`).join('')}</div></div>
+    <div class="blk"><h3>هاشتاقات ما تبيها</h3><div class="pf">${allTags.map(([s, n]) => `<button class="chip sub ${p.hideT.includes(s) ? 'on' : ''}" data-ht="${s}">#${esc(n)}</button>`).join('')}</div></div>
+    <div class="blk"><h3>ألعاب أخفيتها (${hid.length})</h3>${hid.map(([id, n]) => `<div class="li"><span style="flex:1">${esc(typeof n === 'string' ? n : '#' + id)}</span><button class="btn sec sm" data-unhide="${esc(id)}">إظهار</button></div>`).join('') || '<span class="mute">ولا وحدة.</span>'}</div>
+    <div class="blk"><button class="btn sec" id="fReset" style="width:100%">رجّع الإعدادات الافتراضية</button></div>`;
+  const s = $('#sheet'), arr = (k, v) => { const a = P()[k]; setPref(k, a.includes(v) ? a.filter(x => x !== v) : [...a, v]); refresh(); };
+  s.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => arr('pp', +b.dataset.pp));
+  s.querySelectorAll('[data-hg]').forEach(b => b.onclick = () => arr('hideG', b.dataset.hg));
+  s.querySelectorAll('[data-ht]').forEach(b => b.onclick = () => arr('hideT', b.dataset.ht));
+  s.querySelectorAll('[data-unhide]').forEach(b => b.onclick = () => { const h = { ...P().hidden }; delete h[b.dataset.unhide]; setPref('hidden', h); refresh(); });
+  s.querySelector('#fDlc').onchange = e => setPref('noDlc', e.target.checked);
+  s.querySelector('#fObs').onchange = e => setPref('obscure', e.target.checked);
+  s.querySelector('#fReset').onclick = async () => { if (await ask('ترجع تصفية البحث للافتراضي؟ الألعاب المخفية تبقى مخفية.', 'رجّع')) { setPref('pp', DEF_PREFS.pp); setPref('noDlc', true); setPref('obscure', true); setPref('hideG', []); setPref('hideT', []); refresh(); } };
+}
+
 /* ---------- sync with my account ---------- */
 function mergeMap(a = {}, b = {}) { const o = { ...a }; for (const k in b) if (!o[k] || (b[k].u || 0) > (o[k].u || 0)) o[k] = b[k]; return o; }
-function merge(r) { for (const k of ['games', 'cols', 'tags']) db[k] = mergeMap(db[k], r[k]); }
+function merge(r) { for (const k of ['games', 'cols', 'tags']) db[k] = mergeMap(db[k], r[k]); if (r.prefs && (r.prefs.u || 0) > (db.prefs?.u || 0)) db.prefs = r.prefs; }
 let syncing = false, again = false, pushT, syncMsg = '';
 function setSync(t, dot) { syncMsg = t; $('#syncDot').textContent = dot ?? ''; const s = $('#syncSt'); if (s) s.textContent = t; }
 function schedulePush() { if (!user) return; clearTimeout(pushT); setSync('بانتظار المزامنة', '●'); pushT = setTimeout(() => sync(), 2000); }
@@ -780,6 +871,30 @@ async function backfill() {
     if (!have.get(g.rawg)) await sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {});
   }
   save();
+  await sb.rpc('mark_listed', { gids: mine.map(g => g.rawg) }).then(() => {}, () => {});
+  fillScores();
+}
+/* scores for games stored before scores existed: a few RAWG requests in the background, once each */
+let filling = false;
+async function fillScores() {
+  if (filling || !user) return; filling = true;
+  try {
+    const { data } = await sb.from('games').select('id').eq('listed', true).or('scored.is.null,scored.eq.false').limit(400);
+    for (const r of data || []) {
+      try {
+        const d = await fn({ action: 'details', id: r.id });
+        const g = db.games['r' + r.id]; if (g && !g.d) { copyScores(g, d); touch(g); }
+        const c = rowCache.get(r.id); if (c) Object.assign(c, d);
+      } catch (e) { if (/RAWG 4|login/.test(e.message)) break; }
+      await new Promise(ok => setTimeout(ok, 250));
+    }
+    const mine = live(db.games).filter(g => g.rawg && g.rating == null && g.metacritic == null);
+    for (let i = 0; i < mine.length; i += 200) {
+      const { data: rows } = await sb.from('games').select('id,rating,ratings_count,metacritic,added').in('id', mine.slice(i, i + 200).map(g => g.rawg));
+      for (const r of rows || []) { const g = db.games['r' + r.id]; if (g && (r.rating != null || r.metacritic != null)) { copyScores(g, r); touch(g); } }
+    }
+    save();
+  } finally { filling = false; }
 }
 
 /* ---------- events ---------- */
@@ -815,6 +930,7 @@ const PLAYERS = [
 ];
 const C = { rows: [], at: 0, loading: false, err: '', tab: 'sug', q: '', pick: null, f: { gen: new Set(), ply: new Set(), plat: '', notMine: false, sort: 'added' }, showF: false, lim: 60 };
 let view = 'lib';
+const vis = () => C.rows.filter(r => !isHidden(r));
 const gSlugs = r => { const m = r.meta || {}; return new Set([...(m.genres || []).map(x => 'g:' + x.s), ...(m.tags || []).map(x => 't:' + x.s)]); };
 const genresOf = r => (r.meta?.genres?.length ? r.meta.genres : (r.genres || []).map(n => ({ n, s: n.toLowerCase().replace(/\s+/g, '-') })));
 const tagSet = r => new Set([...(r.meta?.tags || []).map(x => x.s), ...genresOf(r).map(x => x.s)]);
@@ -827,7 +943,7 @@ async function loadCatalog(force) {
   try {
     const all = [];
     for (let i = 0; ; i += 1000) {
-      const { data, error } = await sb.from('games').select('id,slug,name,name_ar,year,plats,genres,img,thumb,meta,created_at').range(i, i + 999);
+      const { data, error } = await sb.from('games').select('id,slug,name,name_ar,year,plats,genres,img,thumb,meta,created_at,rating,ratings_count,metacritic,added').eq('listed', true).order('id').range(i, i + 999);
       if (error) throw error;
       all.push(...data); if (data.length < 1000) break;
     }
@@ -840,7 +956,7 @@ function catCard(r, why) {
   const img = crop(r.thumb || r.img);
   return `<button class="card" data-crow="${r.id}">
     <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(r.name)}</div>
-    <div class="bd"><b>${esc(r.name)}</b>${r.name_ar ? `<span class="ar">${esc(r.name_ar)}</span>` : ''}
+    <div class="bd"><b>${esc(r.name)}</b>${r.name_ar ? `<span class="ar">${esc(r.name_ar)}</span>` : ''}${scores(r)}
     ${why ? `<span class="why">${esc(why)}</span>` : ''}${inLib(r) ? '<span class="inlib">✓ في مكتبتك</span>' : r.year ? `<span class="mute">${esc(r.year)}</span>` : ''}</div></button>`;
 }
 const gridOf = (list, whyFn) => list.length ? `<div class="grid">${list.slice(0, C.lim).map(r => catCard(r, whyFn && whyFn(r))).join('')}</div>${list.length > C.lim ? `<div class="blk"><button class="btn sec" id="catMore" style="width:100%">عرض المزيد (${list.length - C.lim})</button></div>` : ''}` : '<div class="empty"><p>ما فيه ألعاب هنا.</p></div>';
@@ -850,11 +966,11 @@ function suggestions() {
   if (!mine.length) return { list: [], names: {} };
   const w = new Map(), names = {};
   for (const g of mine) for (const k of gSlugs(g)) w.set(k, (w.get(k) || 0) + 1);
-  for (const r of C.rows) { for (const x of r.meta?.genres || []) names['g:' + x.s] = x.n; for (const x of r.meta?.tags || []) names['t:' + x.s] = x.n; }
-  for (const g of mine) { for (const x of g.meta?.genres || []) names['g:' + x.s] = x.n; for (const x of g.meta?.tags || []) names['t:' + x.s] = x.n; }
+  for (const r of vis()) { for (const x of r.meta?.genres || []) names['g:' + x.s] = trName(x); for (const x of r.meta?.tags || []) names['t:' + x.s] = trName(x); }
+  for (const g of mine) { for (const x of g.meta?.genres || []) names['g:' + x.s] = trName(x); for (const x of g.meta?.tags || []) names['t:' + x.s] = trName(x); }
   const skip = new Set(['t:singleplayer', 't:steam-achievements', 't:full-controller-support', 't:steam-cloud', 't:steam-trading-cards', 't:partial-controller-support', 't:steam-leaderboards', 't:steam-workshop', 't:controller-support']);
   const scored = [];
-  for (const r of C.rows) {
+  for (const r of vis()) {
     if (inLib(r)) continue;
     const s = gSlugs(r); if (!s.size) continue;
     let sc = 0; const hits = [];
@@ -866,7 +982,7 @@ function suggestions() {
 }
 
 function catFiltered() {
-  const f = C.f; let list = C.rows.filter(r => {
+  const f = C.f; let list = vis().filter(r => {
     if (f.notMine && inLib(r)) return false;
     if (f.gen.size && !genresOf(r).some(g => f.gen.has(g.s))) return false;
     for (const p of f.ply) if (!plyMatch(r, PLAYERS[p][1])) return false;
@@ -878,17 +994,19 @@ function catFiltered() {
 function catSort(list, s) {
   if (s === 'name') list.sort(sortAr);
   else if (s === 'year') list.sort((a, b) => (b.year || 0) - (a.year || 0));
+  else if (s === 'rating') list.sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.ratings_count || 0) - (a.ratings_count || 0));
+  else if (s === 'metacritic') list.sort((a, b) => (b.metacritic || 0) - (a.metacritic || 0));
   else list.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
   return list;
 }
 function genreCounts() {
   const m = new Map();
-  for (const r of C.rows) for (const g of genresOf(r)) { const o = m.get(g.s) || { n: g.n, s: g.s, c: 0 }; o.c++; m.set(g.s, o); }
+  for (const r of vis()) for (const g of genresOf(r)) { const o = m.get(g.s) || { n: trName(g), s: g.s, c: 0 }; o.c++; m.set(g.s, o); }
   return [...m.values()].sort((a, b) => b.c - a.c);
 }
 function tagCounts() {
   const m = new Map(), gs = new Set(genreCounts().map(g => g.s));
-  for (const r of C.rows) for (const t of r.meta?.tags || []) { if (gs.has(t.s)) continue; const o = m.get(t.s) || { n: t.n, s: t.s, c: 0 }; o.c++; m.set(t.s, o); }
+  for (const r of vis()) for (const t of r.meta?.tags || []) { if (gs.has(t.s)) continue; const o = m.get(t.s) || { n: trName(t), s: t.s, c: 0 }; o.c++; m.set(t.s, o); }
   return [...m.values()].filter(t => t.c > 1).sort((a, b) => b.c - a.c).slice(0, 40);
 }
 
@@ -905,12 +1023,12 @@ function drawCat() {
   const q = C.q.trim();
   if (q) {
     const ql = q.toLowerCase(), nq = normAr(q);
-    const list = C.rows.filter(r => (r.name || '').toLowerCase().includes(ql) || (nq && normAr(r.name_ar).includes(nq)) || (nq && normAr(arabize(r.name)).includes(nq)));
+    const list = vis().filter(r => (r.name || '').toLowerCase().includes(ql) || (nq && normAr(r.name_ar).includes(nq)) || (nq && normAr(arabize(r.name)).includes(nq)));
     h = `<div class="sect">نتايج "${esc(q)}" في القاعدة: ${list.length}</div>` + gridOf(catSort(list, 'name'))
       + (/[\u0600-\u06FF]/.test(q) ? '' : `<div class="blk"><button class="btn sec" id="catRawg" style="width:100%">ما لقيتها؟ دوّر في RAWG</button></div>`);
   } else if (C.pick) {
     const p = C.pick;
-    const list = catSort(C.rows.filter(r => p.kind === 'ply' ? plyMatch(r, PLAYERS[p.i][1]) : p.kind === 'gen' ? genresOf(r).some(g => g.s === p.s) : (r.meta?.tags || []).some(t => t.s === p.s)), 'added');
+    const list = catSort(vis().filter(r => p.kind === 'ply' ? plyMatch(r, PLAYERS[p.i][1]) : p.kind === 'gen' ? genresOf(r).some(g => g.s === p.s) : (r.meta?.tags || []).some(t => t.s === p.s)), 'added');
     h = `<div class="crumb"><button class="ib" id="catBack" aria-label="رجوع">${icon('M9 6l6 6-6 6')}</button><b>${p.kind === 'tag' ? '#' : ''}${esc(p.label)}</b><span class="mute">${list.length}</span></div>`
       + gridOf(list)
       + (p.kind !== 'ply' ? `<div class="blk"><button class="btn sec" id="catRawgTag" style="width:100%">شوف كل ألعاب ${esc(p.label)} في RAWG</button></div>` : '');
@@ -927,15 +1045,15 @@ function drawCat() {
     const tc = tagCounts();
     if (tc.length) h += '<div class="sect">أشهر الهاشتاقات</div><div class="row">' + tc.map(t => `<button class="chip" data-pt="${esc(t.s)}" data-l="${esc(t.n)}">#${esc(t.n)} <span class="n">${t.c}</span></button>`).join('') + '</div>';
   } else if (C.tab === 'ply') {
-    h = '<div class="sect">حسب طريقة اللعب</div><div class="gl">' + PLAYERS.map((p, i) => `<button data-pp="${i}" data-l="${esc(p[0])}"><span>${esc(p[0])}</span><span class="n">${C.rows.filter(r => plyMatch(r, p[1])).length}</span></button>`).join('') + '</div>'
+    h = '<div class="sect">حسب طريقة اللعب</div><div class="gl">' + PLAYERS.map((p, i) => `<button data-pp="${i}" data-l="${esc(p[0])}"><span>${esc(p[0])}</span><span class="n">${vis().filter(r => plyMatch(r, p[1])).length}</span></button>`).join('') + '</div>'
       + '<p class="mute">مأخوذة من هاشتاقات RAWG، فبعض الألعاب ممكن تكون ناقصة.</p>';
   } else {
     const f = C.f, list = catFiltered();
-    const plats = [...new Set(C.rows.flatMap(r => r.plats || []))].sort();
+    const plats = [...new Set(vis().flatMap(r => r.plats || []))].sort();
     const nf = f.gen.size + f.ply.size + (f.plat ? 1 : 0) + (f.notMine ? 1 : 0);
     h = `<div class="li" style="margin:0 0 10px"><button class="btn sec sm" id="catFBtn">${icon('M3 5h18l-7 8v6l-4 2v-8z')} الفلتر${nf ? ` (${nf})` : ''}</button>
       <span class="mute" style="flex:1">${list.length} لعبة</span>
-      <select id="catSort" aria-label="الترتيب"><option value="added" ${f.sort === 'added' ? 'selected' : ''}>آخر المضاف</option><option value="name" ${f.sort === 'name' ? 'selected' : ''}>الاسم</option><option value="year" ${f.sort === 'year' ? 'selected' : ''}>سنة الإصدار</option></select></div>`;
+      <select id="catSort" aria-label="الترتيب"><option value="added" ${f.sort === 'added' ? 'selected' : ''}>آخر المضاف</option><option value="name" ${f.sort === 'name' ? 'selected' : ''}>الاسم</option><option value="year" ${f.sort === 'year' ? 'selected' : ''}>سنة الإصدار</option><option value="rating" ${f.sort === 'rating' ? 'selected' : ''}>الأعلى تقييماً</option><option value="metacritic" ${f.sort === 'metacritic' ? 'selected' : ''}>Metacritic</option></select></div>`;
     if (C.showF) h += `<div class="fpanel">
       <b>التصنيف</b><div class="chips">${genreCounts().map(g => `<button class="chip ${f.gen.has(g.s) ? 'on' : ''}" data-fg="${esc(g.s)}">${esc(g.n)} <span class="n">${g.c}</span></button>`).join('')}</div>
       <b>اللاعبين</b><div class="chips">${PLAYERS.map((p, i) => `<button class="chip ${f.ply.has(i) ? 'on' : ''}" data-fp="${i}">${esc(p[0])}</button>`).join('')}</div>
@@ -948,6 +1066,7 @@ function drawCat() {
 }
 
 function catSheet(id) {
+  let asked = false;
   return () => {
     const r = rowCache.get(id); if (!r) return closeSheet();
     if (inLib(r)) { stack[stack.length - 1] = gameSheet('r' + id); return refresh(); }
@@ -957,15 +1076,24 @@ function catSheet(id) {
       ${img ? `<div class="hero" style="background-image:url('${esc(crop(img))}')"></div>` : ''}
       ${r.name_ar ? `<div style="color:var(--acc2)">${esc(r.name_ar)}</div>` : ''}
       <div class="mute">${[r.year, (r.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
-      <div class="blk"><button class="btn" data-add="${r.id}" style="width:100%">أضف لمكتبتي</button></div>
-      ${r.descr ? `<div class="blk"><div class="desc">${esc(r.descr)}</div></div>` : ''}
-      ${gens.length ? `<div class="blk"><h3>التصنيف</h3><div class="row">${gens.map(g => `<button class="chip" data-sg="${esc(g.s)}" data-l="${esc(g.n)}">${esc(g.n)}</button>`).join('')}</div></div>` : ''}
-      ${tags.length ? `<div class="blk"><h3>الهاشتاقات</h3><div class="row">${tags.map(t => `<button class="chip" data-st="${esc(t.s)}" data-l="${esc(t.n)}">#${esc(t.n)}</button>`).join('')}</div></div>` : ''}
+      ${scoreBox(r)}
+      <div class="blk row"><button class="btn" data-add="${r.id}" style="flex:1">أضف لمكتبتي</button><button class="btn sec" id="hideG">إخفاء</button></div>
+      ${r.descr ? `<div class="blk"><div class="desc" dir="auto">${esc(r.descr)}</div></div>` : asked ? '' : '<p class="mute">جاري تحميل التفاصيل…</p>'}
+      ${gens.length ? `<div class="blk"><h3>التصنيف</h3><div class="row">${gens.map(g => `<button class="chip" data-sg="${esc(g.s)}" data-l="${esc(trName(g))}">${esc(trName(g))}</button>`).join('')}</div></div>` : ''}
+      ${tags.length ? `<div class="blk"><h3>الهاشتاقات</h3><div class="row">${tags.map(t => `<button class="chip" data-st="${esc(t.s)}" data-l="${esc(trName(t))}">#${esc(trName(t))}</button>`).join('')}</div></div>` : ''}
       ${devs.length ? `<div class="blk"><h3>المطوّر</h3><div class="mute">${devs.map(d => esc(d.n)).join('، ')}</div></div>` : ''}
       ${r.slug ? `<div class="blk"><a href="https://rawg.io/games/${esc(r.slug)}" target="_blank" rel="noopener">صفحة اللعبة في RAWG</a></div>` : ''}`;
     bindRows($('#sheet'), false);
-    $('#sheet').querySelectorAll('[data-sg],[data-st]').forEach(b => b.onclick = () => { closeSheet(); C.q = ''; $('#cq').value = ''; C.pick = { kind: b.dataset.sg ? 'gen' : 'tag', s: b.dataset.sg || b.dataset.st, label: b.dataset.l }; drawCat(); scrollTo(0, 0); });
-    if (!r.descr && user) sb.from('games').select('descr').eq('id', id).maybeSingle().then(({ data }) => { if (data?.descr) { r.descr = data.descr; if (!$('#ov').hidden) refresh(); } });
+    $('#hideG').onclick = () => { hideGame(r.id, r.name); closeSheet(); };
+    $('#sheet').querySelectorAll('[data-sg],[data-st]').forEach(b => b.onclick = () => {
+      const kind = b.dataset.sg ? 'gen' : 'tag', s = b.dataset.sg || b.dataset.st;
+      if (view !== 'cat') return openSheet(browseSheet(kind === 'gen' ? 'genres' : 'tags', s, b.dataset.l), true);
+      closeSheet(); C.q = ''; $('#cq').value = ''; C.pick = { kind, s, label: b.dataset.l }; drawCat(); scrollTo(0, 0);
+    });
+    if (!asked && user && (!r.descr || !r.meta?.developers || !r.scored)) {
+      asked = true;
+      fn({ action: 'details', id }).then(d => { Object.assign(r, d); if (!$('#ov').hidden && stack.length) refresh(); }, () => { if (!$('#ov').hidden) refresh(); });
+    }
   };
 }
 

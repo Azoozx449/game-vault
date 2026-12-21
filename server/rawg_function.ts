@@ -1,0 +1,143 @@
+// GameVault server: RAWG proxy + shared catalog + cover thumbnails
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const KEY = (Deno.env.get("RAWG_KEY") || "").replace(/\s+/g, "");
+let admin = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+try { const s = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"); admin = s.default || Object.values(s)[0] || admin; } catch { /* legacy key */ }
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, admin as string);
+const json = (b: unknown, s = 200) =>
+  new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
+
+// deno-lint-ignore no-explicit-any
+const ns = (a: any[] = []) => a.map((x) => ({ n: x.name, s: x.slug }));
+// deno-lint-ignore no-explicit-any
+const toRow = (x: any) => {
+  const r: Record<string, unknown> = {
+    id: x.id,
+    name: x.name,
+    slug: x.slug,
+    year: x.released ? +x.released.slice(0, 4) : null,
+    // deno-lint-ignore no-explicit-any
+    plats: (x.platforms || []).map((p: any) => p.platform?.name).filter(Boolean),
+    // deno-lint-ignore no-explicit-any
+    genres: (x.genres || []).map((g: any) => g.name),
+    img: x.background_image || null,
+    rating: typeof x.rating === "number" ? x.rating : null,
+    ratings_count: x.ratings_count ?? null,
+    metacritic: x.metacritic ?? null,
+    added: x.added ?? null,
+    scored: true,
+  };
+  // deno-lint-ignore no-explicit-any
+  const meta: any = { genres: ns(x.genres), tags: ns((x.tags || []).filter((t: any) => !t.language || t.language === "eng")) };
+  if (x.developers) meta.developers = ns(x.developers);
+  if (x.publishers) meta.publishers = ns(x.publishers);
+  r.meta = meta;
+  return r;
+};
+
+async function rawg(path: string, params: Record<string, string | number> = {}) {
+  if (!KEY) throw new Error("RAWG_KEY missing");
+  const u = new URL("https://api.rawg.io/api/" + path);
+  u.searchParams.set("key", KEY);
+  for (const k in params) u.searchParams.set(k, String(params[k]));
+  const r = await fetch(u);
+  if (!r.ok) { console.log("RAWG error", r.status, (await r.text()).slice(0, 200)); throw new Error("RAWG " + r.status); }
+  return r.json();
+}
+
+// optional per-user filters sent by the app: parent platform ids and "no DLC"
+// deno-lint-ignore no-explicit-any
+const filters = (b: any) => {
+  const f: Record<string, string> = {};
+  const pp = String(b.pp || "").replace(/[^0-9,]/g, "");
+  if (pp) f.parent_platforms = pp;
+  if (b.noDlc) f.exclude_additions = "true";
+  return f;
+};
+
+// save rows, keep our own fields (Arabic name, thumbnail, description), return stored rows
+// deno-lint-ignore no-explicit-any
+async function store(rows: any[]) {
+  if (!rows.length) return [];
+  const ids = rows.map((r) => r.id);
+  const { data: old } = await sb.from("games").select("id,meta").in("id", ids);
+  // deno-lint-ignore no-explicit-any
+  const oldMeta = new Map((old || []).map((g: any) => [g.id, g.meta || {}]));
+  for (const r of rows) r.meta = { ...oldMeta.get(r.id), ...r.meta };
+  const up = await sb.from("games").upsert(rows, { onConflict: "id" });
+  if (up.error) console.log("store error", up.error.message);
+  const { data } = await sb.from("games").select("*").in("id", ids);
+  // deno-lint-ignore no-explicit-any
+  const byId = new Map((data || []).map((g: any) => [g.id, g]));
+  return rows.map((r) => byId.get(r.id) || r);
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  const token = (req.headers.get("Authorization") || "").replace("Bearer ", "");
+  const { data: { user } } = await sb.auth.getUser(token);
+  if (!user) return json({ error: "auth" }, 401);
+
+  try {
+    const b = await req.json();
+
+    if (b.action === "diag") return json({ keyLen: KEY.length, hex: /^[0-9a-f]+$/.test(KEY) });
+
+    if (b.action === "search") {
+      const q = String(b.q || "").slice(0, 100);
+      if (!q) return json({ results: [] });
+      const res = (await rawg("games", { search: q, page_size: Math.min(+b.size || 12, 20), ...filters(b) })).results || [];
+      return json({ results: await store(res.map(toRow)) });
+    }
+
+    // same list as clicking a tag / genre / developer / publisher on rawg.io
+    if (b.action === "browse") {
+      const kinds = ["tags", "genres", "developers", "publishers", "platforms"];
+      if (!kinds.includes(b.kind)) return json({ error: "kind" }, 400);
+      const d = await rawg("games", { [b.kind]: String(b.slug), page: +b.page || 1, page_size: 20, ordering: b.ordering || "-added", ...filters(b) });
+      return json({ results: await store((d.results || []).map(toRow)), next: !!d.next, count: d.count || 0 });
+    }
+
+    // full details by id or by rawg.io slug (fetched once, then served from the catalog)
+    // opening a game puts it in the shared catalog view
+    if (b.action === "details") {
+      if (b.id) {
+        const { data: g } = await sb.from("games").select("*").eq("id", +b.id).maybeSingle();
+        if (g?.descr && g?.meta?.developers && g?.scored) {
+          if (!g.opened) await sb.from("games").update({ opened: true }).eq("id", g.id);
+          return json({ ...g, opened: true });
+        }
+      }
+      const d = await rawg("games/" + (b.id ? +b.id : encodeURIComponent(String(b.slug))));
+      const row = { ...toRow(d), descr: (d.description_raw || "").slice(0, 700), opened: true };
+      return json((await store([row]))[0]);
+    }
+
+    if (b.action === "thumb") {
+      const id = +b.id;
+      const { data: g } = await sb.from("games").select("id,img,thumb").eq("id", id).maybeSingle();
+      if (!g) return json({ error: "not found" }, 404);
+      if (g.thumb || !g.img) return json({ thumb: g.thumb || null });
+      const src = g.img.replace("/media/games/", "/media/crop/600/400/games/").replace("/media/screenshots/", "/media/crop/600/400/screenshots/");
+      const r = await fetch(src);
+      if (!r.ok) return json({ thumb: null });
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      const path = `${id}.jpg`;
+      const up = await sb.storage.from("covers").upload(path, bytes, { contentType: r.headers.get("content-type") || "image/jpeg", upsert: true });
+      if (up.error) return json({ thumb: null, error: up.error.message });
+      const url = sb.storage.from("covers").getPublicUrl(path).data.publicUrl;
+      await sb.from("games").update({ thumb: url }).eq("id", id);
+      return json({ thumb: url });
+    }
+
+    return json({ error: "unknown action" }, 400);
+  } catch (e) {
+    return json({ error: String((e as Error).message || e) }, 500);
+  }
+});
