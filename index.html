@@ -173,6 +173,20 @@ footer a{color:var(--acc2)}
 .bnav button.on svg{stroke:var(--acc)}
 body{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
 .toast{bottom:calc(env(safe-area-inset-bottom) + 84px)!important}
+.toast.ok{background:#2f9e55!important;border-color:#5fd38d!important;color:#fff!important;font-weight:700}
+.avbig{position:relative;width:96px;height:96px;flex:none}
+.avbig .av{width:96px!important;height:96px!important}
+.avbig .plus{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:#0006;color:#fff;font-size:40px;font-weight:300}
+.avbig .trash,.avbig .pen{position:absolute;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bg)}
+.avbig .trash{background:#d64545;bottom:-2px;left:-2px}
+.avbig .pen{background:var(--acc2);top:-2px;left:-2px;color:#111}
+.avbig .trash svg,.avbig .pen svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.avbig .pen svg{stroke:#111}
+.crop{width:260px;height:260px;border-radius:50%;overflow:hidden;margin:10px auto;position:relative;touch-action:none;background:#000;box-shadow:0 0 0 3px var(--acc2)}
+.crop canvas{width:100%;height:100%}
+.gate{text-align:center;padding:10px 4px}
+.gate h2{margin:6px 0}
+.gate input{text-align:center;font-size:18px;margin-top:12px}
 .card .ar,.why{font-size:12px}
 .why{color:var(--ok)}
 .card .inlib{font-size:11px;color:var(--acc2)}
@@ -435,7 +449,7 @@ const touch = x => (x.u = now(), x);
 
 /* ---------- helpers ---------- */
 let toastT;
-function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); }
+function toast(m, ok) { const t = $('#toast'); t.textContent = m; t.classList.toggle('ok', !!ok); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); }
 function ask(msg, okText = 'تأكيد') {
   return new Promise(res => {
     $('#dlg').innerHTML = `<p>${esc(msg)}</p><div class="row"><button class="btn" data-a="y">${esc(okText)}</button><button class="btn sec" data-a="n">إلغاء</button></div>`;
@@ -719,7 +733,7 @@ function promptText(msg) {
 const stack = [];
 function openSheet(fnc, push = false) { if (!push) stack.length = 0; stack.push(fnc); fnc(); $('#ov').hidden = false; $('#sheet').scrollTop = 0; }
 function back() { stack.pop(); const f = stack[stack.length - 1]; if (f) { f(); $('#sheet').scrollTop = 0; } else closeSheet(); }
-function closeSheet() { $('#ov').hidden = true; stack.length = 0; $('#sheet').innerHTML = ''; render(); if (view === 'cat') drawCat(); }
+function closeSheet() { if (S.gate) return; $('#ov').hidden = true; stack.length = 0; $('#sheet').innerHTML = ''; render(); if (view === 'cat') drawCat(); }
 const refresh = () => { const f = stack[stack.length - 1]; if (f) { const y = $('#sheet').scrollTop; f(); $('#sheet').scrollTop = y; } };
 const head = t => `<div class="sh">${stack.length > 1 ? `<button class="ib" data-back aria-label="رجوع">${icon('M9 6l6 6-6 6')}</button>` : ''}<h2>${t}</h2><button class="ib" data-close aria-label="إغلاق">${icon('M18 6 6 18M6 6l12 12')}</button></div>`;
 
@@ -1146,14 +1160,15 @@ async function fillScores() {
 }
 
 /* ---------- people: profiles, friends, reviews, community tags, shared collections ---------- */
-const S = { profs: new Map(), friends: [], reviews: new Map(), ctags: new Map(), cols: [], members: [], loaded: 0, mod: false, shared: new Map(), hideBy: new Set() };
-const PCOLS = ['#4cc9f0', '#ff5d73', '#5fd38d', '#ffc857', '#b388ff', '#ff8a3d', '#00d1b2', '#f15bb5'];
+const S = { gate: false, profs: new Map(), friends: [], reviews: new Map(), ctags: new Map(), cols: [], members: [], loaded: 0, mod: false, shared: new Map(), hideBy: new Set() };
+const PCOLS = ['#4cc9f0', '#ff5d73', '#5fd38d', '#ffc857', '#b388ff', '#ff8a3d', '#00d1b2', '#f15bb5', '#3d7bff', '#e63946', '#2ec4b6', '#ffd60a', '#9d4edd', '#fb8500', '#80ed99', '#ff99c8'];
 const PMARKS = ['★', '♦', '●', '▲', '♥', '⚡', '☾', '♞'];
 const me = () => user && S.profs.get(user.id);
 const pName = id => { const p = S.profs.get(id); return p?.display_name || (p?.username ? '@' + p.username : 'مستخدم'); };
+const SIL = '<svg viewBox="0 0 24 24" style="width:78%;height:78%;margin-top:22%;fill:#d7dbe6"><circle cx="12" cy="8" r="4.6"/><path d="M2.8 24c.6-5.3 4.4-8.6 9.2-8.6s8.6 3.3 9.2 8.6z"/></svg>';
 function avatar(id, size = 32) {
   const p = S.profs.get(id) || {}, c = p.color || '#4cc9f0';
-  return `<span class="av" style="width:${size}px;height:${size}px;box-shadow:0 0 0 2px ${esc(c)};background-color:${esc(c)};${p.avatar ? `background-image:url('${esc(p.avatar)}')` : ''};font-size:${Math.round(size / 2.4)}px">${p.avatar ? '' : esc((pName(id).replace('@', '') || '?').slice(0, 1))}${size >= 26 ? `<span class="mk">${esc(p.mark || '★')}</span>` : ''}</span>`;
+  return `<span class="av" style="width:${size}px;height:${size}px;box-shadow:0 0 0 2px ${esc(c)};background-color:#8e94a6;overflow:hidden;${p.avatar ? `background-image:url('${esc(p.avatar)}')` : ''}">${p.avatar ? '' : SIL}</span>`;
 }
 const friendIds = () => S.friends.filter(f => f.status === 'accepted').map(f => f.requester === user.id ? f.addressee : f.requester);
 const relation = id => { const f = S.friends.find(f => (f.requester === id && f.addressee === user.id) || (f.addressee === id && f.requester === user.id)); return !f ? '' : f.status === 'accepted' ? 'friend' : f.requester === user.id ? 'sent' : 'got'; };
@@ -1179,6 +1194,7 @@ async function loadSocial(force) {
     S.ctags = new Map(); for (const x of t.data || []) { if (!S.ctags.has(x.game)) S.ctags.set(x.game, new Map()); const g = S.ctags.get(x.game); if (!g.has(x.tag)) g.set(x.tag, new Set()); g.get(x.tag).add(x.user_id); }
   } catch { S.loaded = 0; }
   meBtn(); invite();
+  if (me() && !me().username && !S.gate) { S.gate = true; openSheet(gateSheet); }
   if (!$('#ov').hidden && stack.length) refresh(); else if (view === 'cat') drawCat(); else render();
 }
 function meBtn() {
@@ -1196,6 +1212,69 @@ async function invite() {
   toast('انرسل طلب صداقة، ينتظر قبوله'); loadSocial(true);
 }
 { const u = new URL(location.href), code = u.searchParams.get('invite'); if (code) { sessionStorage.setItem('gv-invite', code); u.searchParams.delete('invite'); history.replaceState(null, '', u); } }
+
+/* every account needs a username before using the app */
+const UNAME = /^[A-Za-z0-9_.]{3,20}$/;
+function gateSheet() {
+  $('#sheet').innerHTML = `<div class="gate">${avatar(user.id, 72)}<h2>اختر اسم مستخدم</h2>
+    <p class="mute">أصدقاؤك يلقونك فيه. حروف إنجليزية وأرقام و _ . من 3 إلى 20. تقدر تغيره بعدين من "ملفي".</p>
+    <form id="gf"><input name="u" dir="ltr" autocomplete="off" autocapitalize="none" placeholder="username"><p class="mute" id="gm" style="min-height:1.4em"></p><button class="btn" style="width:100%">متابعة</button></form></div>`;
+  const f = $('#gf'), m = $('#gm');
+  f.u.oninput = () => { m.textContent = f.u.value && !UNAME.test(f.u.value.trim()) ? 'حروف إنجليزية وأرقام و _ . من 3 إلى 20' : ''; };
+  f.onsubmit = async e => {
+    e.preventDefault(); const u = f.u.value.trim();
+    if (!UNAME.test(u)) { m.textContent = 'حروف إنجليزية وأرقام و _ . من 3 إلى 20'; return; }
+    const { error } = await sb.from('profiles').update({ username: u }).eq('id', user.id);
+    if (error) { m.textContent = /duplicate|unique/i.test(error.message) ? 'الاسم مأخوذ، جرّب غيره' : 'تعذّر الحفظ، حاول مرة ثانية'; return; }
+    S.gate = false; toast('تم الحفظ ✓', true); closeSheet(); loadSocial(true);
+  };
+  setTimeout(() => f.u.focus(), 50);
+}
+/* profile picture: pick, move and zoom inside the circle */
+function avatarEditor(src) {
+  let img = null, zoom = 1, ox = 0, oy = 0, fresh = null;
+  const load = async s => {
+    if (Array.isArray(s)) { for (const x of s) { try { return await load(x); } catch { } } throw new Error('img'); }
+    if (s instanceof Blob) { fresh = s; img = await createImageBitmap(s); }
+    else { img = await new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = s; }); }
+    zoom = 1; ox = oy = 0; draw();
+  };
+  const draw = () => {
+    const c = $('#cropc'); if (!c || !img) return; const z = c.width, g = c.getContext('2d');
+    const k = Math.max(z / img.width, z / img.height) * zoom, w = img.width * k, hh = img.height * k;
+    ox = Math.min(Math.max(ox, -(w - z) / 2), (w - z) / 2); oy = Math.min(Math.max(oy, -(hh - z) / 2), (hh - z) / 2);
+    g.fillStyle = '#000'; g.fillRect(0, 0, z, z); g.drawImage(img, (z - w) / 2 + ox, (z - hh) / 2 + oy, w, hh);
+  };
+  return () => {
+    $('#sheet').innerHTML = head('تعديل الصورة') + `<p class="mute" style="text-align:center;margin:0">اسحب الصورة عشان تختار الجزء اللي يطلع، وكبّر بالشريط.</p>
+      <div class="crop"><canvas id="cropc" width="512" height="512"></canvas></div>
+      <div class="li"><span class="mute" style="flex:none">تكبير</span><input type="range" id="cz" min="1" max="4" step="0.01" value="1" style="flex:1;padding:0"></div>
+      <div class="row" style="margin-top:10px"><label class="btn sec" style="flex:1;text-align:center">بدّل الصورة<input type="file" id="cf" accept="image/*" hidden></label><button class="btn" id="cs" style="flex:1">حفظ</button></div>`;
+    const c = $('#cropc'); let drag = null;
+    c.onpointerdown = e => { drag = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
+    c.onpointermove = e => { if (!drag) return; const r = 512 / c.clientWidth; ox += (e.clientX - drag[0]) * r; oy += (e.clientY - drag[1]) * r; drag = [e.clientX, e.clientY]; draw(); };
+    c.onpointerup = c.onpointercancel = () => drag = null;
+    $('#cz').oninput = e => { zoom = +e.target.value; draw(); };
+    $('#cf').onchange = e => { const f = e.target.files[0]; if (f) load(f).catch(() => toast('ما قدرت أفتح الصورة')); };
+    $('#cs').onclick = async () => {
+      if (!img) return;
+      try {
+        const out = document.createElement('canvas'); out.width = out.height = 256; out.getContext('2d').drawImage(c, 0, 0, 256, 256);
+        const blob = await new Promise(r => out.toBlob(r, 'image/jpeg', .88));
+        if (fresh) {
+          const big = document.createElement('canvas'), k = Math.min(1, 1400 / Math.max(img.width, img.height)); big.width = img.width * k; big.height = img.height * k;
+          big.getContext('2d').drawImage(img, 0, 0, big.width, big.height);
+          const ob = await new Promise(r => big.toBlob(r, 'image/jpeg', .86));
+          await sb.storage.from('avatars').upload(`${user.id}/orig.jpg`, ob, { upsert: true, contentType: 'image/jpeg' });
+        }
+        const path = `${user.id}/avatar.jpg`, up = await sb.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg' }); if (up.error) throw up.error;
+        const { error } = await sb.from('profiles').update({ avatar: sb.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + now() }).eq('id', user.id); if (error) throw error;
+        toast('تم الحفظ ✓', true); await loadSocial(true); back();
+      } catch { toast('تعذّر حفظ الصورة'); }
+    };
+    if (!img) load(src).catch(() => toast('ما قدرت أفتح الصورة')); else draw();
+  };
+}
 
 /* reviews and community hashtags block, inside a game page */
 function socialBlock(gid, el) {
@@ -1309,7 +1388,7 @@ function profileSheet(uid) {
     if (!user) return openSheet(settingsSheet);
     const mine = uid === user.id, p = S.profs.get(uid) || {}, rel = mine ? '' : relation(uid);
     const games = mine ? live(db.games) : lib ? Object.values(lib.games || {}).filter(g => !g.d) : null;
-    if (!mine && !lib && !loading) { loading = true; sb.from('libraries').select('data').eq('user_id', uid).maybeSingle().then(({ data }) => { lib = data?.data || { games: {}, hidden: true }; if (!data) lib.hidden = true; refresh(); }); }
+    if (!mine && !lib && !loading) { loading = true; sb.rpc('friend_lib', { uid }).then(({ data }) => { lib = data || { games: {}, hidden: true }; if (!data) lib.hidden = true; refresh(); }); }
     const cnt = fn2 => games ? games.filter(fn2).length : '…';
     const TABS = [['all', 'الكل', () => true], ['wish', 'المرغوبة', g => g.wish], ['own', 'المملوكة', g => g.own?.length], ['done', 'أنهاها', g => g.st === 'done'], ['play', 'باقي', g => g.st === 'play'], ['drop', 'سحب', g => g.st === 'drop']];
     const show = games ? games.filter(TABS.find(t => t[0] === tab)[2]) : [];
@@ -1317,7 +1396,7 @@ function profileSheet(uid) {
     const outgoing = S.friends.filter(f => f.requester === user.id && f.status === 'pending').map(f => f.addressee);
     const mergeInv = S.members.filter(m => m.member === user.id && !m.src_col).map(m => S.cols.find(c => c.id === m.col && c.kind === 'merge')).filter(Boolean);
     $('#sheet').innerHTML = head(mine ? 'ملفي' : esc(pName(uid))) + `
-      <div class="li" style="gap:12px">${avatar(uid, 64)}<div style="flex:1"><b style="font-size:18px">${esc(pName(uid))}</b><div class="mute" dir="ltr" style="text-align:end">${p.username ? '@' + esc(p.username) : ''}</div></div></div>
+      <div class="li" style="gap:14px">${mine ? `<div class="avbig" id="avb">${avatar(uid, 96)}${p.avatar ? `<span class="trash" id="avd" title="حذف الصورة"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>${'<span class="pen" id="avp" hidden title="تعديل"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>'}` : '<label class="plus" title="أضف صورة">＋<input type="file" id="avf" accept="image/*" hidden></label>'}</div>` : avatar(uid, 64)}<div style="flex:1"><b style="font-size:18px">${esc(pName(uid))}</b><div class="mute" dir="ltr" style="text-align:end">${p.username ? '@' + esc(p.username) : ''}</div></div></div>
       ${!mine && lib?.hidden ? '<p class="mute">ملفه خاص، أو لازم تكونون أصدقاء عشان تشوفه.</p>' : `
       <div class="stats"><div><b>${cnt(g => g.st === 'done')}</b><span>أنهاها</span></div><div><b>${cnt(g => g.st === 'drop')}</b><span>سحب عليها</span></div><div><b>${cnt(g => g.st === 'play')}</b><span>باقي ما خلصها</span></div><div><b>${cnt(() => true)}</b><span>كل ألعابه</span></div><div><b>${cnt(g => g.wish)}</b><span>المرغوبة</span></div><div><b>${cnt(g => g.own?.length)}</b><span>المملوكة</span></div></div>
       ${mine ? '' : `<div class="blk"><div class="pf">${TABS.map(([k, n]) => `<button class="chip ${tab === k ? 'on' : ''}" data-ptab="${k}">${n}</button>`).join('')}</div>
@@ -1334,15 +1413,13 @@ function profileSheet(uid) {
       <div class="blk"><h3>أضف صديق</h3><form class="li" id="usf"><input name="q" placeholder="ابحث باسم المستخدم" autocomplete="off"><button class="btn sm">بحث</button></form><div id="usr"></div>
         <div class="li" style="margin-top:8px"><button class="btn sec sm" id="inv">نسخ رابط دعوة</button><span class="mute">أي أحد يفتحه يرسل لك طلب صداقة</span></div></div>
       <div class="blk"><h3>بياناتي</h3>
-        <div class="li"><label class="btn sec sm">تغيير الصورة<input type="file" id="avf" accept="image/*" hidden></label>${p.avatar ? '<button class="btn sec sm" id="avd">شيل الصورة</button>' : ''}</div>
         <form id="pf2"><div class="li"><input name="u" placeholder="اسم المستخدم (إنجليزي، 3-20)" dir="ltr" value="${esc(p.username || '')}"></div>
           <div class="li"><input name="n" placeholder="اسمك اللي يطلع للناس" value="${esc(p.display_name || '')}" maxlength="40"></div>
           <div class="li"><span class="mute" style="flex:none">لونك</span><div class="pf">${PCOLS.map(c => `<button type="button" class="sw ${p.color === c ? 'on' : ''}" data-col="${c}" style="background:${c}"></button>`).join('')}</div></div>
-          <div class="li"><span class="mute" style="flex:none">علامتك</span><div class="pf">${PMARKS.map(m => `<button type="button" class="chip ${p.mark === m ? 'on' : ''}" data-mark="${m}">${m}</button>`).join('')}</div></div>
           <div class="li"><span class="mute" style="flex:none">مين يشوف ملفي</span><select name="pv">${Object.entries(PRIV).map(([k, n]) => `<option value="${k}" ${p.privacy === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
           <button class="btn" style="width:100%;margin-top:8px">حفظ</button></form></div>` : ''}`;
     const s = $('#sheet');
-    const saveP = async patch => { const { error } = await sb.from('profiles').update(patch).eq('id', user.id); if (error) { toast(/duplicate|unique/i.test(error.message) ? 'اسم المستخدم مأخوذ' : /check/i.test(error.message) ? 'اسم المستخدم: حروف إنجليزية وأرقام و _ . من 3 إلى 20' : 'تعذّر الحفظ'); return false; } await loadSocial(true); return true; };
+    const saveP = async patch => { const { error } = await sb.from('profiles').update(patch).eq('id', user.id); if (error) { toast(/duplicate|unique/i.test(error.message) ? 'اسم المستخدم مأخوذ، جرّب غيره' : /check/i.test(error.message) ? 'اسم المستخدم: حروف إنجليزية وأرقام و _ . من 3 إلى 20' : 'تعذّر الحفظ'); return false; } await loadSocial(true); return true; };
     s.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { tab = b.dataset.ptab; refresh(); });
     s.querySelectorAll('.mini [data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
     s.querySelectorAll('[data-openp]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openp), true));
@@ -1369,24 +1446,14 @@ function profileSheet(uid) {
       const link = location.origin + location.pathname + '?invite=' + data;
       try { await navigator.clipboard.writeText(link); toast('انسخ الرابط، أرسله لصديقك'); } catch { await promptText('انسخ الرابط: ' + link); }
     });
-    s.querySelector('#avf')?.addEventListener('change', async e => {
-      const file = e.target.files[0]; if (!file) return;
-      try {
-        const img = await createImageBitmap(file), z = 256, c = document.createElement('canvas'); c.width = c.height = z;
-        const k = Math.max(z / img.width, z / img.height), w = img.width * k, hh = img.height * k;
-        c.getContext('2d').drawImage(img, (z - w) / 2, (z - hh) / 2, w, hh);
-        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .85)), path = `${user.id}/avatar.jpg`;
-        const up = await sb.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg' }); if (up.error) throw up.error;
-        await saveP({ avatar: sb.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + now() }); toast('تغيّرت الصورة');
-      } catch { toast('تعذّر رفع الصورة'); }
-    });
-    s.querySelector('#avd')?.addEventListener('click', () => saveP({ avatar: null }));
+    s.querySelector('#avf')?.addEventListener('change', e => { const f = e.target.files[0]; if (f) openSheet(avatarEditor(f), true); });
+    s.querySelector('#avd')?.addEventListener('click', async e => { e.stopPropagation(); if (!(await ask('تحذف صورتك؟', 'حذف'))) return; const { error } = await sb.from('profiles').update({ avatar: null }).eq('id', user.id); if (error) return toast('تعذّر الحذف'); toast('تم الحفظ ✓', true); loadSocial(true); });
+    s.querySelector('#avb')?.addEventListener('click', e => { const pen = $('#avp'); if (!pen || e.target.closest('#avd')) return; if (e.target.closest('#avp')) return openSheet(avatarEditor([p.avatar.replace(/avatar\.jpg.*$/, 'orig.jpg?v=' + now()), p.avatar]), true); pen.hidden = !pen.hidden; });
     const pf = s.querySelector('#pf2');
     if (pf) {
-      let col = p.color || PCOLS[0], mk = p.mark || PMARKS[0];
+      let col = p.color || PCOLS[0];
       pf.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { col = b.dataset.col; pf.querySelectorAll('[data-col]').forEach(x => x.classList.toggle('on', x === b)); });
-      pf.querySelectorAll('[data-mark]').forEach(b => b.onclick = () => { mk = b.dataset.mark; pf.querySelectorAll('[data-mark]').forEach(x => x.classList.toggle('on', x === b)); });
-      pf.onsubmit = async e => { e.preventDefault(); if (await saveP({ username: pf.u.value.trim() || null, display_name: pf.n.value.trim() || null, color: col, mark: mk, privacy: pf.pv.value })) toast('انحفظ'); };
+      pf.onsubmit = async e => { e.preventDefault(); const u = pf.u.value.trim(); if (!UNAME.test(u)) return toast('اسم المستخدم: حروف إنجليزية وأرقام و _ . من 3 إلى 20'); if (await saveP({ username: u, display_name: pf.n.value.trim() || null, color: col, privacy: pf.pv.value })) toast('تم الحفظ ✓', true); };
     }
   };
 }
