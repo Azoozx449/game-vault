@@ -10,12 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Read a few rows
+      - name: Ask the database if it is awake
         env:
-          URL: https://phflzkxzjqooowkybvlc.supabase.co/rest/v1/games?select=id&limit=1
+          URL: https://phflzkxzjqooowkybvlc.supabase.co/rest/v1/rpc/keep_alive
           KEY: sb_publishable_uzodC8RTVsT37Gg5Ju_LfA_Q-zAWvMn # public key, already in the app
         run: |
           for i in 1 2 3; do
-            curl -sS --fail-with-body --retry 3 --retry-delay 20 --retry-all-errors --max-time 30 -w '\nHTTP %{http_code}\n' "$URL&offset=$i" -H "apikey: $KEY"
+            out=$(curl -sS --fail-with-body --retry 3 --retry-delay 20 --retry-all-errors --max-time 30 -X POST "$URL" -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{}')
+            echo "$out"
+            [ "$out" = "true" ]
             sleep 5
           done
