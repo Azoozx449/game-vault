@@ -78,17 +78,16 @@ header.closed .hrest,header.closed .hrow:not(:first-child){display:none}header.c
 .tile b{font-size:18px}.tile span{font-size:12px;opacity:.85}
 .tile.own{background:linear-gradient(135deg,#0d3b66,#1d6fa5)}.tile.own .pad{position:absolute;top:10px;left:10px;width:44px;height:44px;stroke-width:1.8}
 .tile.wish{background:linear-gradient(135deg,#6a1033,#d6336c)}.tile.wish i{position:absolute;top:2px;left:12px;font-style:normal;font-size:46px;opacity:.95}
-.grid.sqs{grid-template-columns:1fr 1fr;gap:12px}
+.grid.sqs{grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:12px}
 .sq{position:relative;aspect-ratio:1;border-radius:18px;border:3px solid #33384d;overflow:hidden;background:var(--panel);text-align:start}
 .sq.add{display:grid;place-items:center;align-content:center;gap:4px;border-style:dashed;color:var(--acc)}.sq.add span{font-size:40px;line-height:1}
 .sq.shared{background:linear-gradient(135deg,#1b2a3a,#22304a);display:flex;align-items:flex-end}
-.sqc{position:absolute;inset:0;background:center/cover no-repeat}.sqc.mini{position:static;display:inline-block;width:56px;height:56px;border-radius:10px}
+.sqc{position:absolute;inset:0;background:center/cover no-repeat;transform-origin:center}.sqc.mini{position:static;display:inline-block;width:56px;height:56px;border-radius:10px}
 .sqt{position:absolute;inset:auto 0 0 0;padding:28px 10px 10px;background:linear-gradient(transparent,#000c);display:flex;flex-direction:column;gap:2px;z-index:2}.sqt b{font-size:15px}.sqt span{font-size:12px;color:#ddd}
 .mq{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;z-index:1}
 .mqt{display:flex;gap:8px;animation:mq 22s linear infinite;padding:0 4px}
 .mqt i{flex:none;width:92px;height:122px;border-radius:10px;background:center/cover no-repeat;box-shadow:0 4px 10px #0007}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
-@media (prefers-reduced-motion:reduce){.mqt{animation:none}}
 .colhd{position:relative;border:3px solid;border-radius:16px;overflow:hidden;padding:10px;margin-top:8px;background:var(--panel)}
 .colhd .sqc{opacity:.35}.colhd .ct,.colhd .row{position:relative;display:flex;gap:8px;align-items:flex-start}.colhd .row{margin-top:8px;flex-wrap:wrap}.colhd b{font-size:18px}.colhd p{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .pdot{display:inline-block;width:10px;height:10px;border-radius:50%}
@@ -320,7 +319,6 @@ a{color:var(--acc2)}
 .wall .r.rev{animation-direction:reverse}
 .wall i{flex:none;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.13);background:var(--panel2) center/cover no-repeat;box-shadow:0 2px 5px #0008;display:grid;place-items:center;font:700 12px/1 system-ui;color:var(--mute)}
 @keyframes wl{from{transform:translateX(calc(-1*var(--p)))}to{transform:none}}
-.wall.over{opacity:.62}
 .w1,.w2{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .w1 i,.w2 i{position:absolute;inset:0;background:var(--panel2) center/cover no-repeat;display:grid;place-items:center;font:700 30px/1 system-ui;color:var(--mute)}
 .w1 i{animation:kb 14s ease-in-out infinite alternate}
@@ -337,6 +335,42 @@ a{color:var(--acc2)}
 .seg button.on:not([data-gst]){background:var(--acc2);border-color:var(--acc2);color:#08131a;font-weight:700}
 .pub{max-width:1000px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px 40px}
 .pubh{position:relative;overflow:hidden;border-radius:18px;border:3px solid;padding:18px;background:var(--panel);margin-bottom:14px}.pubh .sqc{opacity:.35}.pubh>div:last-child{position:relative;z-index:2}.pubh h1{margin:0 0 4px;font-size:24px}
+</style>
+<style>
+/* update 8 */
+.sub2{display:flex;gap:6px;width:calc((100% - 12px)/3);min-width:124px;margin:-9px auto 0 0;margin-inline-start:auto;position:relative;z-index:3}
+.sub2 button{flex:1;height:50px;border-radius:13px;background:var(--panel2);border:1.500px solid #3d4460;color:var(--mute);display:grid;place-items:center;align-content:center;gap:1px;font-size:11px;line-height:1.2;position:relative;box-shadow:0 3px 8px #0008}
+.sub2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sub2 .on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sub2 em{position:absolute;top:-7px;right:-6px;background:#ffc53d;color:#111;font:700 12px/1 system-ui;border-radius:10px;padding:3px 6px}
+.inv{grid-column:1/-1;border:2px solid var(--acc2);border-radius:18px;padding:12px;background:var(--panel)}
+.inv .fr{display:flex;gap:10px;align-items:center;line-height:1.5}
+.inv .pv{position:relative;width:100%;height:120px;border-radius:14px;overflow:hidden;margin:10px 0 8px;display:block;background:var(--panel2);text-align:start}
+.inv .th4{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.inv .th4 i{height:58px;border-radius:9px;background:var(--panel2) center/cover;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--mute)}
+.inv .bt{display:flex;gap:8px;margin-top:10px}.inv .bt .btn{flex:1}.btn.ok{background:#2f9e5b;color:#fff}
+.im.pic{background-position:center}
+.ce{display:block;position:relative;height:0;z-index:3}
+.cadd{position:absolute;left:8px;top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font:700 28px/1 system-ui;box-shadow:0 2px 10px #000a,0 0 0 2px var(--panel)}
+.cadd.on{background:#2f9e5b;font-size:22px}
+.card.hasadd .bd>b{padding-left:46px}
+.qa.r{left:auto;right:6px}
+.mgs{row-gap:36px;padding:16px 0}
+.mg{position:relative;padding:4px;border-radius:18px;display:flex}.mg>.card{flex:1;min-width:0;border:0}
+.mg .avm{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:4;pointer-events:none}.mg .avm.t{top:-14px}.mg .avm.b{bottom:-14px}
+.nob{position:absolute;top:6px;left:6px;width:36px;height:36px;border-radius:50%;background:#0a0c12d9;box-shadow:0 0 0 1.500px #fff9;color:#fff;display:grid;place-items:center;z-index:2}
+.nob svg,.nom svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.nomk{position:absolute;top:8px;right:40px;z-index:2;display:flex;gap:10px}
+.nom{position:relative;border-radius:50%;line-height:0;box-shadow:0 0 0 3px #0a0c12,0 0 0 4px #fff}.nom .av{box-shadow:none!important}
+.nom u{position:absolute;bottom:-7px;left:-9px;width:18px;height:18px;border-radius:50%;background:#0a0c12;box-shadow:0 0 0 1px #fff;display:grid;place-items:center}.nom u svg{width:13px;height:13px;stroke-width:3}
+.sh.stk{position:sticky;top:-16px;background:var(--panel);z-index:6;padding:12px 0 10px;margin-top:-12px}
+.scb{flex-wrap:nowrap;gap:8px;justify-content:space-between}.scb .sci{gap:7px;min-width:0}.scb .mc{min-width:42px;height:38px;font-size:18px}.scb .lb{font-size:12px;white-space:nowrap}
+.sci.our{text-align:start}.sci.our .mc{background:#7c5cff}
+.rate{display:flex;align-items:center;gap:6px;background:var(--panel2);border-radius:12px;padding:8px;margin-top:8px}
+.rate .ns{display:flex;gap:4px;flex:1;min-width:0}.rate .ns button{flex:1;min-width:0;height:40px;border-radius:9px;background:#ffffff12;font:700 14px/1 system-ui;padding:0;color:var(--txt,#eef0f7)}
+.rate .ns button.on{background:#ffc53d;color:#111}.rate .ns.u button{background:#7c5cff33}.rate .ns.u button.on{background:#ffc53d}
+.rate .cm{width:42px;height:40px;border-radius:10px;background:#0003;font-size:18px;flex:none}
+.cmt{display:flex;gap:9px;align-items:flex-start;padding:10px 2px 0;font-size:14px;line-height:1.6}.cmt .tx{flex:1;min-width:0;overflow-wrap:anywhere}.cmt .rsc{background:#7c5cff;border-radius:6px;padding:1px 7px;font:700 12px/1.5 system-ui;color:#fff}
+.cpos{width:150px;height:150px;border-radius:14px;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:#000;flex:none}
 </style>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="ov" id="ov2" hidden><div class="sheet dlg" id="dlg" role="alertdialog"></div></div>
@@ -357,7 +391,7 @@ const LS = 'gv-data';
 const MODES = ['فردي', 'تعاوني محلي', 'تعاوني أونلاين', 'تنافسي محلي', 'تنافسي أونلاين'];
 const PCOUNTS = [2, 3, 4, 8];
 const KINDS = { genres: 'التصنيف', tags: 'الهاشتاقات', developers: 'المطوّر', publishers: 'الناشر' };
-const ORDERS = { '-added': 'الأكثر إضافة', '-rating': 'الأعلى تقييماً', '-released': 'الأحدث', '-metacritic': 'Metacritic' };
+
 
 /* English game title -> Arabic phonetic spelling */
 const AR_DICT = {
@@ -512,11 +546,13 @@ function scores(r) {
   if (!m && !p) return '';
   return `<span class="sc">${m ? `<span class="mc ${mcCls(m)}" title="Metacritic">النقاد <b>${m}</b></span>` : ''}${p ? `<span class="mc ${mcCls(p)}" title="لاعبين RAWG">اللاعبين <b>${p}</b></span><span class="mute" style="font-size:11px">(${nfmt(r.ratings_count)})</span>` : ''}</span>`;
 }
-function scoreBox(r) {
-  const m = r.metacritic, p = pScore(r);
-  if (!m && !p) return '';
-  return `<div class="scb">${m ? `<div class="sci"><span class="mc ${mcCls(m)}">${m}</span><div class="lb">النقاد<br>Metacritic من 100</div></div>` : ''}${p ? `<div class="sci"><span class="mc ${mcCls(p)}">${p}</span><div class="lb">اللاعبين<br>${nfmt(r.ratings_count)} تقييم في RAWG</div></div>` : ''}</div>`;
+function scoreBox(r, gid) {
+  const m = r.metacritic, p = pScore(r), our = gid && user ? ourCell(gid) : '';
+  if (!m && !p && !our) return '';
+  return `<div class="scb">${m ? `<div class="sci"><span class="mc ${mcCls(m)}">${m}</span><div class="lb">النقاد<br>Metacritic</div></div>` : ''}${p ? `<div class="sci"><span class="mc ${mcCls(p)}">${p}</span><div class="lb">اللاعبين<br>${nfmt(r.ratings_count)} تقييم</div></div>` : ''}${our}</div>`;
 }
+const myRev = gid => (S.reviews.get(gid) || []).find(x => x.user_id === user?.id);
+function ourCell(gid) { const a = revAgg(gid), my = myRev(gid)?.score; return `<button class="sci our" id="ourCell"><span class="mc">${a ? a.avg : '–'}</span><div class="lb">ربعنا${a ? ` (${a.n})` : ''}<br>${my != null ? 'تقييمك ' + my : 'قيّمها تحت'}</div></button>`; }
 const SCORE_KEYS = ['rating', 'ratings_count', 'metacritic', 'added'];
 const copyScores = (g, r) => { for (const k of SCORE_KEYS) if (r[k] != null) g[k] = r[k]; };
 let db, user = null;
@@ -638,7 +674,7 @@ function setWish(g, on) { g.wish = !!on; touch(g); save(); }
 function setOwn(g, own) { g.own = own; if (own.length && g.wish) g.wish = false; touch(g); save(); }
 
 /* library view state */
-const F = { q: '', sort: 'new', tab: 'hub', st: '', mine: '', col: '', shared: '', tri: new Map(), own: false, size: 'c', move: null, moved: new Set(), open: true, ownWho: 'me', ownP: '', ownA: '', wishSort: 'most', star: false };
+const F = { q: '', sort: 'new', tab: 'hub', st: '', mine: '', col: '', shared: '', tri: new Map(), own: false, size: 'c', move: null, moved: new Set(), mvc: new Map(), colsTab: 'me', open: true, ownWho: 'me', ownP: '', ownA: '', wishSort: 'most', star: false };
 const TAG_SKIP = new Set(['singleplayer', 'steam-achievements', 'full-controller-support', 'steam-cloud', 'steam-trading-cards', 'partial-controller-support', 'steam-leaderboards', 'steam-workshop', 'controller-support', 'in-app-purchases']);
 const rawgOf = g => [...(g.meta?.genres || []), ...(g.meta?.tags || [])].concat(g.meta?.genres?.length ? [] : (g.genres || []).map(n => ({ n, s: GENRE_BY_NAME[slugify(n)] || slugify(n) })));
 const commOf = g => g.rawg ? [...(S.ctags.get(g.rawg) || new Map()).keys()] : [];
@@ -689,7 +725,7 @@ function countBy(fn) { let n = 0; for (const g of live(db.games)) if (fn(g)) n++
 /* ---------- library header per tab ---------- */
 function renderChips() {
   { const z = P().cardSize; if (z === 't' || z === 'c') F.size = z; }
-  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === F.tab));
+  document.querySelectorAll('#tabs button').forEach(x => { x.classList.toggle('on', x.dataset.tab === F.tab); if (x.dataset.tab === 'cols') x.classList.toggle('dot', invites().length > 0 && F.tab !== 'cols'); });
   const hd = $('#libHead'); hd.classList.toggle('closed', F.tab === 'hub' && !F.open);
   let h = '';
   if (F.tab === 'mine') {
@@ -711,7 +747,7 @@ function renderChips() {
         ${F.move.kind === 'st' ? `<div class="hrow">${Object.keys(STAT).map(k => `<button class="chip st ${F.move.st === k ? 'on' : 'dim'}" data-mst="${k}">${stIcon(k, 20)}${STAT[k][0]}</button>`).join('')}</div>
           <p class="mute">${F.move.st ? `اضغط أي لعبة تاخذ "${STAT[F.move.st][0]}". اضغطها مرة ثانية تنشال.` : 'اختر حالة وحدة.'}</p>`
         : `<div class="pf">${cs.map(c => `<button class="chip ${F.move.cols.has(c.id) ? 'on' : ''}" data-mcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما عندك مجموعات. سوّها من الكولكشنات.</span>'}</div>
-          <p class="mute">${F.move.cols.size ? 'كل لعبة تضغطها تنضاف للمجموعات المشغّلة.' : 'شغّل مجموعة أو أكثر.'}</p>`}
+          <p class="mute">${F.move.cols.size ? 'كل لعبة تضغطها تنضاف للمجموعات المشغّلة. اضغطها مرة ثانية تطلع منها.' : 'شغّل مجموعة أو أكثر.'}</p>`}
         <button class="btn sm" id="moveEnd" style="width:100%">إنهاء النقل</button></div>`;
     } else rest = `<div class="hrow">${Object.keys(STAT).map(k => { const s = F.tri.get('s:' + k); return `<button class="chip st tri ${s || ''}" data-tri="s:${k}" title="${STAT[k][0]}">${stIcon(k, 20)}${s ? `<span class="tl">${TRI_LBL[s]}</span>` : ''}</button>`; }).join('')}<span class="sp"></span>
         <button class="chip hb" data-bub="c">${icon('M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z')} المجموعات ${t('c', 'c:')}</button></div>
@@ -764,7 +800,7 @@ function renderGrid() {
   } else {
     list = hubList();
     setGridSize(F.size);
-    html = list.map(g => card(g, { size: F.size, marked: F.move?.kind === 'st' && F.moved.has(g.id) })).join('');
+    html = list.map(g => card(g, { size: F.size, marked: F.move?.kind === 'st' ? F.moved.has(g.id) : F.move?.kind === 'col' && F.mvc.has(g.id) })).join('');
     $('#count').textContent = list.length === total ? `${total} لعبة` : `${list.length} من ${total} لعبة`;
     if (!total) { e.hidden = false; e.innerHTML = `<p>المركز فاضي. أي لعبة تضيفها تنحط هنا.</p><button class="btn" id="emptyAdd">إضافة لعبة</button>`; }
     else if (!list.length) { e.hidden = false; e.innerHTML = F.move?.kind === 'st' ? '<p>كل الألعاب لها حالة.</p>' : '<p>ما فيه ألعاب تطابق الفلتر.</p>'; }
@@ -789,26 +825,31 @@ function wall(key, look, games, over) {
   l = l.length ? l.slice(0, 24) : pickN(key, games.filter(g => g.img || g.thumb).length ? games.filter(g => g.img || g.thumb) : games, 24);
   const n = l.length; if (!n) return '';
   const im = (g, big) => { const u = thumbS(g, big); return `<i ${u ? `style="background-image:url('${esc(u)}')"` : ''}>${u ? '' : initials(g.name)}</i>`; };
-  if (n === 1) return `<div class="w1">${im(l[0], 1)}</div>`;
-  if (n === 2) return `<div class="w2">${im(l[1], 1)}${im(l[0], 1)}<u></u></div>`;
-  const [, w, h, g] = WALL.find(x => n <= x[0]), rows = Math.ceil(300 / (h + g)), per = n <= 4 ? n : Math.max(Math.ceil(n / rows), Math.ceil(300 / (w + g))), P = per * (w + g), rep = Math.ceil(320 / P) + 1;
+  if (n === 1 && !over) return `<div class="w1">${im(l[0], 1)}</div>`;
+  if (n === 2 && !over) return `<div class="w2">${im(l[1], 1)}${im(l[0], 1)}<u></u></div>`;
+  const [, w, h, g0] = WALL.find(x => n <= x[0]), g = over ? g0 + 9 : g0, rows = Math.ceil(300 / (h + g)), per = n <= 4 ? n : Math.max(Math.ceil(n / rows), Math.ceil(300 / (w + g))), P = per * (w + g), rep = Math.ceil(320 / P) + 1;
   const t = Math.round(P / 14);
   return `<div class="wall ${over ? 'over' : ''}" style="--w:${w}px;--h:${h}px;--g:${g}px;--p:${P}px;--t:${t}s">${Array.from({ length: rows }, (_, r) => {
     const a = Array.from({ length: per }, (_, i) => l[(n <= 4 ? i + r * 2 + (r > 1 ? 1 : 0) : i + r * per) % n]).map(x => im(x, n <= 8)).join('');
     return `<div class="r ${look.dir === 'alt' && r % 2 ? 'rev' : ''}" style="--dl:-${(r * 37) % Math.max(t, 1)}s">${a.repeat(rep)}</div>`; }).join('')}</div>`;
 }
 /* a collection's look; "only me" looks live in my own settings and win over the common one */
-const LOOK = ['cover', 'coverMode', 'color', 'dir', 'pick'];
+const LOOK = ['cover', 'coverMode', 'color', 'dir', 'pick', 'cpos'];
+/* part of the picture that shows: x, y in % and zoom */
+const coverCss = l => { const p = l.cpos; return `background-image:url('${esc(l.cover)}')` + (p ? `;background-position:${+p.x || 0}% ${+p.y || 0}%;transform:scale(${+p.z || 1});transform-origin:${+p.x || 0}% ${+p.y || 0}%` : ''); };
 const myLook = key => (P().looks || {})[key];
 const effLook = (key, base) => { const m = myLook(key); return m?.on ? m : base || {}; };
 function backdrop(key, look, games) {
-  return (look.cover ? `<div class="sqc" style="background-image:url('${esc(look.cover)}')"></div>` : '') + (look.cover && look.coverMode === 'cover' ? '' : wall(key, look, games, !!look.cover));
+  return (look.cover ? `<div class="sqc" style="${coverCss(look)}"></div>` : '') + (look.cover && look.coverMode === 'cover' ? '' : wall(key, look, games, !!look.cover));
 }
-const WEB = '<svg class="web" viewBox="0 0 100 100"><path d="M0 0L96 12M0 0L82 46M0 0L46 82M0 0L12 96"/><path d="M22 3Q19 10 19 11Q12 13 11 19Q8 20 3 22M44 5.500Q38 18 38 21Q25 26 21 38Q15 40 5.500 44M68 8.500Q58 26 58 32Q38 40 32 58Q24 60 8.500 68M92 11.500Q78 34 78 44Q53 53 44 78Q32 80 11.500 92"/><path d="M60 33v18" stroke-width="1"/><circle cx="60" cy="54" r="3.600" fill="#e8ecf7"/><path d="M57 52l-5-3M57 55l-5 2M63 52l5-3M63 55l5 2"/></svg>';
-const lone = c => c.kind === 'shared' && !S.members.some(m => m.col === c.id);
-const shIcon = c => lone(c) ? '👤' : '👥';
-function square(attr, key, look, games, title, sub, web) {
-  return `<button class="sq" ${attr} style="border-color:${esc(look.color || '#33384d')}">${backdrop(key, look, games)}<div class="sh2"></div>${web ? WEB : ''}<div class="sqt"><b>${title}</b><span>${sub}</span></div></button>`;
+
+const memOf = c => S.members.filter(m => m.col === c.id);
+const inMy = c => c.owner === user?.id ? 'owner' : memOf(c).find(m => m.member === user?.id)?.status || 'accepted';
+const invites = () => S.cols.filter(c => inMy(c) === 'pending');
+const noOf = (cid, uid) => S.no.filter(x => x.col === cid && x.user_id === uid).map(x => x.game);
+
+function square(attr, key, look, games, title, sub) {
+  return `<button class="sq" ${attr} style="border-color:${esc(look.color || '#33384d')}">${backdrop(key, look, games)}<div class="sh2"></div><div class="sqt"><b>${title}</b><span>${sub}</span></div></button>`;
 }
 const colGames = id => live(db.games).filter(g => (g.cols || []).includes(id));
 const shGames = id => (S.shared.get(id)?.items || []).map(x => x.row).filter((r, i, a) => a.findIndex(y => y.id === r.id) === i);
@@ -835,39 +876,93 @@ async function newColFrom(name, games, look = {}) {
   for (const gid of await localIds(games)) { const g = db.games[gid]; g.cols = [...new Set([...(g.cols || []), id])]; touch(g); }
   save(); return id;
 }
-async function pasteShared(cid) {
-  const have = new Set(shGames(cid).map(r => r.id)), rows = clip.games.map(normRow).filter(r => typeof r.id === 'number' && !have.has(r.id)), man = clip.games.map(normRow).filter(r => typeof r.id !== 'number').length;
-  if (rows.length) { const { error } = await sb.from('shared_items').insert(rows.map(r => ({ col: cid, game: r.id, added_by: user.id }))); if (error) return toast('تعذّر اللصق'); }
-  toast((rows.length ? `انضافت ${rows.length} لعبة` : 'كلها موجودة من قبل') + (man ? `، و${man} يدوية ما تنفع هنا` : ''), true); clip = null; await loadShared(cid, true);
+const colPeople = c => c.owner === user?.id ? memOf(c).map(m => pName(m.member)).join('، ') : pName(c.owner);
+function colState(c) { // one line under a shared collection: how many games, and whether the friend answered
+  const n = S.shared.has(c.id) ? `${shGames(c.id).length} لعبة · ` : '';
+  if (c.owner === user?.id) {
+    const ms = memOf(c), w = ms.filter(m => m.status === 'pending'), no = ms.filter(m => m.status === 'rejected');
+    if (!ms.length) return n + 'ما فيها أحد الحين';
+    if (w.length) return n + 'بانتظار قبول ' + w.map(m => pName(m.member)).join('، ');
+    if (no.length === ms.length) return no.map(m => pName(m.member)).join('، ') + ' رفضها';
+  }
+  return `${n}${KIND_LBL[c.kind]} · ${colPeople(c)}`;
+}
+function inviteCard(c) {
+  const g = shGames(c.id), look = c.look || {}, ready = S.shared.has(c.id);
+  return `<div class="inv"><div class="fr">${avatar(c.owner, 44)}<div style="flex:1"><b>${esc(pName(c.owner))}</b> أرسل لك مجموعة<br><span class="mute">${c.kind === 'merge' ? 'يبي يدمجها مع وحدة من مجموعاتك' : 'للمشاهدة بس'}</span></div></div>
+    <button class="pv" data-invsee="${esc(c.id)}">${backdrop('s:' + c.id, look, g)}<div class="sh2"></div><div class="sqt"><b>${esc(c.name)}</b><span>${ready ? g.length + ' لعبة' : 'جاري التحميل…'} · ${KIND_LBL[c.kind]}</span></div></button>
+    <div class="th4">${g.slice(0, g.length > 5 ? 4 : 5).map(x => { const u = thumbS(x); return `<i ${u ? `style="background-image:url('${esc(u)}')"` : ''}>${u ? '' : initials(x.name)}</i>`; }).join('')}${g.length > 5 ? `<i>＋${g.length - 4}</i>` : ''}</div>
+    <div class="bt"><button class="btn ok" data-invyes="${esc(c.id)}">قبول</button><button class="btn sec danger" data-invno="${esc(c.id)}">رفض</button></div></div>`;
 }
 function colsView() {
-  $('#count').textContent = `${live(db.cols).length + S.cols.length} مجموعة`;
-  const mine = live(db.cols).sort(sortAr);
+  const mine = live(db.cols).sort(sortAr), inv = invites(), fr = S.cols.filter(c => inMy(c) !== 'pending'), my = F.colsTab !== 'fr';
+  $('#count').textContent = my ? `${mine.length} مجموعة` : `${fr.length} مجموعة مع الأصدقاء`;
   $('#grid').className = 'grid sqs';
-  $('#grid').innerHTML = `<button class="sq add" id="newCol2"><span>＋</span><b>إنشاء مجموعة</b></button>`
-    + S.cols.map(c => { const g = shGames(c.id), l = lone(c); return square(`data-scol="${esc(c.id)}"`, 's:' + c.id, effLook('s:' + c.id, c.look), g, `${shIcon(c)} ${esc(c.name)}`, l ? 'كانت مشتركة' : `${KIND_LBL[c.kind]} · ${esc(c.owner === user?.id ? S.members.filter(m => m.col === c.id).map(m => pName(m.member)).join('، ') : pName(c.owner))}`, l); }).join('')
-    + mine.map(c => { const g = colGames(c.id); return square(`data-col="${esc(c.id)}"`, 'c:' + c.id, effLook('c:' + c.id, c), g, `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, `${g.length} لعبة`); }).join('');
+  $('#grid').innerHTML = my ? `<button class="sq add" id="newCol2"><span>＋</span><b>إنشاء مجموعة</b></button>`
+      + mine.map(c => { const g = colGames(c.id); return square(`data-col="${esc(c.id)}"`, 'c:' + c.id, effLook('c:' + c.id, c), g, `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, `${g.length} لعبة`); }).join('')
+    : inv.map(inviteCard).join('') + fr.map(c => square(`data-scol="${esc(c.id)}"`, 's:' + c.id, effLook('s:' + c.id, c.look), shGames(c.id), `👥 ${esc(c.name)}`, esc(colState(c)))).join('');
+  if (!my && !inv.length && !fr.length) { $('#empty').hidden = false; $('#empty').innerHTML = `<p>${user ? 'ما فيه مجموعات بينك وبين أصدقائك للحين. ادخل أي مجموعة من "لي" واضغط شارك.' : 'سجّل دخولك عشان تطلع مجموعات أصدقائك.'}</p>`; }
   const need = S.cols.filter(c => !S.shared.has(c.id));
   if (need.length && !colsView.busy) { colsView.busy = true; Promise.all(need.map(c => loadShared(c.id))).then(r => { colsView.busy = false; if (r.some(Boolean) && F.tab === 'cols' && !F.col && !F.shared && $('#ov').hidden) renderGrid(); }); }
 }
-function colBox(key, look, games, title, desc, btns, web) {
-  return `<div class="colhd" style="border-color:${esc(look.color || '#33384d')}">${backdrop(key, look, games)}${web ? WEB : ''}
+/* what the friend sent, before accepting */
+function inviteView(cid) {
+  return () => {
+    const c = S.cols.find(x => x.id === cid); if (!c || inMy(c) !== 'pending') return closeSheet(); const g = shGames(cid);
+    $('#sheet').innerHTML = head(esc(c.name)) + `<p class="mute" style="margin-top:0">${esc(pName(c.owner))} · ${g.length} لعبة · ${KIND_LBL[c.kind]}${c.look?.desc ? ' · ' + esc(c.look.desc) : ''}</p>
+      <div class="bt row"><button class="btn ok" id="ivY" style="flex:1">قبول</button><button class="btn sec danger" id="ivN" style="flex:1">رفض</button></div><div class="mini">${g.map(x => catCard(x)).join('') || '<span class="mute">فاضية.</span>'}</div>`;
+    $('#ivY').onclick = () => answerInvite(cid, true); $('#ivN').onclick = () => answerInvite(cid, false);
+    $('#sheet').querySelectorAll('[data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
+  };
+}
+async function answerInvite(cid, yes, src) {
+  const c = S.cols.find(x => x.id === cid); if (!c) return;
+  if (!yes && !(await ask(`ترفض "${c.name}"؟ تختفي من عندك، وصاحبها يعرف إنك رفضت.`, 'رفض'))) return;
+  if (yes && c.kind === 'merge' && !src) return openSheet(mergePick(cid), !$('#ov').hidden);
+  const { data, error } = await sb.rpc('answer_col', { cid, yes, src: src || null });
+  if (error || !data) return toast('تعذّر الحفظ، حاول مرة ثانية');
+  toast(!yes ? 'انرفضت' : c.kind === 'merge' ? 'اندمجت المجموعتين ✓' : 'انضافت عندك ✓', true);
+  S.shared.delete(cid); if (yes) { F.tab = 'cols'; F.colsTab = 'fr'; F.col = ''; F.shared = cid; }
+  await loadSocial(true); if (yes) await loadShared(cid, true); closeSheet();
+}
+/* the server must already know a collection before it can be merged */
+async function syncNow() { await sync(); for (let i = 0; syncing && i < 60; i++) await new Promise(r => setTimeout(r, 200)); }
+function mergePick(cid) {
+  return () => {
+    const c = S.cols.find(x => x.id === cid); if (!c) return closeSheet();
+    const row = (id, look, g, n) => `<button class="own-opt" data-mp="${esc(id)}"><span class="ic" style="width:62px;height:62px;position:relative;overflow:hidden;background:var(--panel)">${look.cover ? `<span class="sqc" style="${coverCss(look)}"></span>` : g[0] && thumbS(g[0]) ? `<span class="sqc" style="background-image:url('${esc(thumbS(g[0], 1))}')"></span>` : '🎮'}</span><span style="flex:1"><b>${esc(n)}</b><br><span class="mute">${g.length} لعبة</span></span><span class="chip on">اختيار</span></button>`;
+    $('#sheet').innerHTML = head(`ادمج "${esc(c.name)}" مع:`) + live(db.cols).sort(sortAr).map(x => row(x.id, x, colGames(x.id), x.name)).join('')
+      + `<button class="own-opt" data-mp="+"><span class="ic" style="width:62px;height:62px;background:var(--panel);color:var(--acc);font-size:30px">＋</span><span style="flex:1"><b>مجموعة جديدة فاضية</b></span><span class="chip on">اختيار</span></button>
+      <p class="mute" style="margin:14px 0 6px">أو ادمجها مع:</p><div class="pf"><button class="chip" data-mp="own">أملكها</button><button class="chip" data-mp="wish">مرغوبة</button><button class="chip" data-mp="all">كل ألعابي</button></div>`;
+    $('#sheet').querySelectorAll('[data-mp]').forEach(b => b.onclick = async () => {
+      let id = b.dataset.mp; $('#sheet').querySelectorAll('[data-mp]').forEach(x => x.disabled = true); b.style.opacity = .6;
+      if (id === '+') id = await newColFrom(c.name, [], { color: c.look?.color });
+      await syncNow(); await answerInvite(cid, true, id); if ($('#sheet').querySelector('[data-mp]')) refresh();
+    });
+  };
+}
+function colBox(key, look, games, title, desc, btns) {
+  return `<div class="colhd" style="border-color:${esc(look.color || '#33384d')}">${backdrop(key, look, games)}
     <div class="ct" style="z-index:3"><button class="ib sm" id="colBack" title="رجوع">${icon('M9 6l6 6-6 6')}</button><div style="flex:1"><b>${title}</b>${desc ? `<p>${esc(desc)}</p>` : ''}</div></div>
     <div class="row" style="z-index:3">${btns}</div></div>`;
 }
 function colHead() {
   if (F.shared) return sharedHead();
-  if (!F.col) return clipBar(false);
+  if (!F.col) {
+    const n = invites().length, t = (k, ic, l, e = '') => `<button data-ctab="${k}" class="${(F.colsTab === 'fr') === (k === 'fr') ? 'on' : ''}">${ic}<span>${l}</span>${e}</button>`;
+    return `<div class="sub2">${t('fr', '<svg viewBox="0 0 24 24"><circle cx="9" cy="7.500" r="3.700"/><path d="M2.500 20v-1.500a4.500 4.500 0 0 1 4.500-4.500h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4a3.700 3.700 0 0 1 0 7M18 14.300a4.500 4.500 0 0 1 3.500 4.200V20"/></svg>', 'الأصدقاء', n ? `<em>${n}</em>` : '')}${t('me', '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M5 20.500v-1.500a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1.500"/></svg>', 'لي')}</div>` + clipBar(false);
+  }
   const c = db.cols[F.col]; if (!c) return '';
-  return colBox('c:' + c.id, effLook('c:' + c.id, c), colGames(c.id), `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, c.desc,
+  return colBox('c:' + c.id, effLook('c:' + c.id, c), colGames(c.id), `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, [colGames(c.id).length + ' لعبة', c.desc].filter(Boolean).join(' · '),
     '<button class="btn sm" id="colAdd">＋ أضف من المركز</button><button class="btn sec sm" id="colShare">شارك</button><button class="btn sec sm" id="colCopy">نسخ</button><button class="btn sec sm" id="colEdit">تعديل</button>') + clipBar(true);
 }
 function sharedHead() {
   const c = S.cols.find(x => x.id === F.shared); if (!c) return '';
-  const people = [c.owner, ...S.members.filter(m => m.col === c.id).map(m => m.member)], l = lone(c), sh = c.kind === 'shared';
-  return colBox('s:' + c.id, effLook('s:' + c.id, c.look), shGames(c.id), `${shIcon(c)} ${esc(c.name)}`, (l ? 'كانت مشتركة، وما بقى فيها إلا أنت.' : KIND_LBL[c.kind] + '.') + (c.look?.desc ? ' ' + c.look.desc : ''),
-    `${sh ? '<button class="btn sm" id="shAdd">＋ أضف من المركز</button>' : ''}${sh && c.owner === user?.id ? `<button class="btn sec sm" id="shInv">${l ? 'شاركها مع أحد' : 'أضف صديق'}</button>` : ''}<button class="btn sec sm" id="shOut">شارك برا</button><button class="btn sec sm" id="shCopy">نسخ</button><button class="btn sec sm" id="shLook">${sh ? 'تعديل' : 'الخلفية'}</button><button class="btn sec sm danger" id="shLeave">${l ? 'حذف' : 'خروج'}</button>`, l)
-    + `<div class="reel">${people.map(id => `<button class="chip ${S.hideBy.has(id) ? '' : 'on'}" data-hideby="${esc(id)}">${avatar(id, 20)} ${esc(pName(id))}</button>`).join('')}<button class="chip" id="shRef">تحديث</button></div>` + (sh ? clipBar(true) : '');
+  const own = c.owner === user?.id, ms = memOf(c), people = [c.owner, ...ms.filter(m => m.status === 'accepted').map(m => m.member)], hid = hiddenIn(c).length, dead = own && !ms.some(m => m.status !== 'rejected'), wait = own && ms.some(m => m.status === 'pending');
+  const cnt = S.shared.has(c.id) ? `${shGames(c.id).length} لعبة${hid ? `، منها ${hid} غير مرغوبة` : ''}` : '';
+  return colBox('s:' + c.id, effLook('s:' + c.id, c.look), shGames(c.id), `👥 ${esc(c.name)}`, [cnt, wait || dead ? colState(c).split(' · ').pop() : KIND_LBL[c.kind], c.look?.desc].filter(Boolean).join(' · '),
+    `<button class="btn sec sm" id="shOut">شارك برا</button><button class="btn sec sm" id="shCopy">نسخ</button><button class="btn sec sm" id="shLook">${c.kind === 'merge' || own ? 'الإعدادات' : 'الخلفية'}</button><button class="btn sec sm danger" id="shLeave">${wait ? 'إلغاء الإرسال' : dead ? 'حذف' : 'خروج'}</button>`)
+    + `<div class="reel">${people.length > 1 ? people.map(id => `<button class="chip ${S.hideBy.has(id) ? '' : 'on'}" data-hideby="${esc(id)}">${avatar(id, 20)} ${esc(pName(id))}</button>`).join('') : ''}<button class="chip" id="shRef">تحديث</button></div>`;
 }
 function colView() {
   const c = db.cols[F.col]; if (!c || c.d) { F.col = ''; return render(); }
@@ -875,6 +970,22 @@ function colView() {
   $('#count').textContent = `${list.length} لعبة`;
   $('#grid').innerHTML = list.map(g => card(g)).join('');
   if (!list.length) { $('#empty').hidden = false; $('#empty').innerHTML = '<p>المجموعة فاضية. اضغط "أضف من المركز".</p>'; }
+}
+/* pictures can come from the device or from my games */
+const picUrl = g => { let u = g.img || ''; const o = g.rawg && rowCache.get(g.rawg); if (u.includes('/storage/') && o?.img) u = o.img; return u.includes('/storage/') ? u : u.replace(/\/media\/(games|screenshots)\//, '/media/resize/640/-/$1/'); };
+function picSource(onFile, onGame, first = []) {
+  return () => {
+    $('#sheet').innerHTML = head('من وين تبي الصورة؟') + `<label class="own-opt"><span class="ic" style="background:#2b5bd7;font-size:24px">📱</span><b>من جهازك</b><input type="file" id="psf" accept="image/*" hidden></label>
+      <button class="own-opt" id="psg"><span class="ic" style="background:#8a3fd1;font-size:24px">🎮</span><b>من مركز ألعابي</b></button>`;
+    $('#psf').onchange = e => { const f = e.target.files[0]; if (!f) return; back(); onFile(f); if (stack.length) redraw(stack.length - 1); } ;
+    $('#psg').onclick = () => { let q = ''; const ids = new Set(first.map(gkey)); openSheet(() => {
+      const all = live(db.games).filter(g => g.img).sort((a, b) => ids.has(gkey(b)) - ids.has(gkey(a)) || sortFns.new(a, b));
+      $('#sheet').innerHTML = head('اختر لعبة') + `<input id="pgq" type="search" placeholder="ابحث في ألعابك…" autocomplete="off" value="${esc(q)}"><div class="grid g-t" id="pgg" style="margin-top:10px"></div>`;
+      const draw = () => { const l = q.trim().toLowerCase(), n = normAr(l); $('#pgg').innerHTML = all.filter(g => !l || (g.name || '').toLowerCase().includes(l) || (n && normAr(g.name_ar).includes(n))).slice(0, 200).map(g => card(g, { size: 't', noQuick: true })).join('') || '<p class="mute" style="grid-column:1/-1">ما لقيت لعبة لها صورة.</p>'; };
+      $('#pgq').oninput = e => { q = e.target.value; draw(); }; draw();
+      $('#pgg').onclick = e => { const b = e.target.closest('[data-game]'); if (!b) return; const g = db.games[b.dataset.game]; back(); back(); onGame(g); if (stack.length) redraw(stack.length - 1); };
+    }, true); };
+  };
 }
 async function uploadPic(file, path, max) {
   const img = await createImageBitmap(file), k = Math.min(1, max / Math.max(img.width, img.height));
@@ -894,21 +1005,21 @@ function lookEditor({ own = '', fresh = false, sh = '' }) {
   const c0 = sh ? S.cols.find(x => x.id === sh) : own ? db.cols[own] : null, key = sh ? 's:' + sh : 'c:' + own;
   const src = sh ? c0.look || {} : c0 || {}, locked = sh && c0.kind === 'view' && c0.owner !== user.id;
   const c = { name: c0?.name || '', desc: src.desc || '', priv: !!c0?.priv, access: c0?.access || [] };
-  const L = o => ({ cover: o.cover || null, coverMode: o.coverMode || 'bg', color: o.color || PCOLS[0], dir: o.dir || 'one', pick: Array.isArray(o.pick) ? o.pick : null });
+  const L = o => ({ cover: o.cover || null, coverMode: o.coverMode || 'bg', color: o.color || PCOLS[0], dir: o.dir || 'one', pick: Array.isArray(o.pick) ? o.pick : null, cpos: o.cover && o.cpos ? { ...o.cpos } : null });
   const base = L(src), old = fresh ? null : myLook(key), mine = L(old || { color: src.color });
   let only = locked || !!old?.on, manual = null;
   const games = sh ? shGames(sh) : own ? colGames(own) : [];
   return () => {
     const draw = () => {
       const k = only ? mine : base, pick = manual ?? !!k.pick, chosen = new Set(Array.isArray(c.access) ? c.access : []), who = c.access === 'all' ? friendIds() : [...chosen], y = $('#sheet').scrollTop;
-      $('#sheet').innerHTML = head(fresh ? 'إنشاء مجموعة' : sh ? 'تعديل المجموعة المشتركة' : 'تعديل المجموعة') + `
+      $('#sheet').innerHTML = head(fresh ? 'إنشاء مجموعة' : sh ? 'إعدادات المجموعة' : 'تعديل المجموعة') + `
         <form id="cef">${locked ? '' : `<input name="n" maxlength="60" placeholder="عنوان المجموعة" value="${esc(c.name)}" required>
         <textarea name="d" rows="2" maxlength="300" placeholder="وصف المجموعة (اختياري)" style="margin-top:8px">${esc(c.desc)}</textarea>`}
         <div class="set"><b>الخلفية</b>
           ${fresh ? '' : `<label class="lbl"><input type="checkbox" id="only" ${only ? 'checked' : ''} ${locked ? 'disabled' : ''}><span><b>خلفية أشوفها أنا بس</b><br><span class="mute">${only ? 'اللي تغيّره تحت يطلع لك أنت بس. البقية يشوفون الأصلية.' : 'اللي تغيّره تحت يطلع لكل من يشوف المجموعة.'}</span></span></label>`}
           <div class="sq" id="prev" style="width:170px;margin:auto;border-color:${k.color}">${backdrop(key, { ...k, pick: pick ? k.pick : null }, games)}<div class="sh2"></div><div class="sqt"><b>${esc(c.name || 'مجموعتي')}</b><span>${games.length} لعبة</span></div></div>
           <div><h4>لون الإطار</h4><div class="pf">${PCOLS.map(x => `<button type="button" class="sw ${k.color === x ? 'on' : ''}" data-cc="${x}" style="background:${x}"></button>`).join('')}</div></div>
-          <div><h4>صورة الغلاف</h4><div class="li" style="margin:0">${k.cover ? `<span class="sqc mini" style="background-image:url('${esc(k.cover)}')"></span><button type="button" class="btn sec sm" id="cvDel">شيل الصورة</button>` : '<label class="btn sec sm">＋ أضف صورة<input type="file" id="cvf" accept="image/*" hidden></label>'}</div>
+          <div><h4>صورة الغلاف</h4>${k.cover ? `<div class="li" style="margin:0;align-items:flex-start"><div class="cpos" id="cpos"><span class="sqc" style="${coverCss(k)}"></span></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="mute">اسحب الصورة تحركها، وكبّرها بالشريط.</span><input type="range" id="cposz" min="1" max="3" step="0.02" value="${k.cpos?.z || 1}" style="padding:0"><div class="row"><button type="button" class="btn sec sm" id="cvAdd">بدّلها</button><button type="button" class="btn sec sm" id="cvDel">شيلها</button></div></div></div>` : '<button type="button" class="btn sec sm" id="cvAdd">＋ أضف صورة</button>'}
             ${k.cover ? `<div class="seg" style="margin-top:8px"><button type="button" data-cm="bg" class="${k.coverMode !== 'cover' ? 'on' : ''}">خلفية والألعاب تتحرك فوقها</button><button type="button" data-cm="cover" class="${k.coverMode === 'cover' ? 'on' : ''}">غطاء كامل</button></div>` : ''}</div>
           ${k.cover && k.coverMode === 'cover' ? '' : `<div><h4>حركة الصفوف</h4><div class="seg"><button type="button" data-dir="one" class="${k.dir !== 'alt' ? 'on' : ''}">اتجاه واحد</button><button type="button" data-dir="alt" class="${k.dir === 'alt' ? 'on' : ''}">متعاكسة</button></div></div>
           <div><h4>الألعاب اللي تتحرك</h4><div class="seg"><button type="button" data-pk="0" class="${pick ? '' : 'on'}">عشوائي</button><button type="button" data-pk="1" class="${pick ? 'on' : ''}">أنا أختار</button></div>
@@ -917,6 +1028,7 @@ function lookEditor({ own = '', fresh = false, sh = '' }) {
         ${sh ? '' : `<div class="set"><label class="lbl"><input type="checkbox" id="cpv" ${c.priv ? 'checked' : ''}><span><b>مجموعة خاصة</b><br><span class="mute">${c.priv ? 'ما يشوفها إلا أنت واللي تشاركها معه.' : 'مطفي: تطلع لأي أحد يقدر يشوف ملفك.'}</span></span></label>
           ${c.priv ? `<div><h4>مين يشوفها (${who.length})</h4>${who.map(f => `<div class="li"><span style="flex:1">${avatar(f, 24)} ${esc(pName(f))}</span><button type="button" class="chip" data-crm="${esc(f)}">حذف</button></div>`).join('') || '<span class="mute">أنت بس.</span>'}</div>
             ${friendIds().some(f => !who.includes(f)) ? `<div><h4>أضف شخص</h4><div class="pf">${friendIds().filter(f => !who.includes(f)).map(f => `<button type="button" class="chip" data-cf="${esc(f)}">＋ ${avatar(f, 20)} ${esc(pName(f))}</button>`).join('')}</div></div>` : ''}` : ''}</div>`}
+        ${sh && c0.kind === 'merge' ? (hid => `<div class="set"><b>ألعاب غير مرغوبة (${hid.length})</b>${hid.length ? `<span class="mute">مخفية عنك في هذي المجموعة بس. اضغط أي لعبة ترجع.</span><div class="grid g-t">${hid.map(({ row: g }) => `<button type="button" class="card tiny" data-unno="${esc(g.id)}"><div class="im" ${g.img || g.thumb ? `style="background-image:url('${esc(thumbS(g))}')"` : ''}>${g.img || g.thumb ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b></div></button>`).join('')}</div>` : '<span class="mute">ما فيه. على ألعاب صديقك زر أسود، اضغطه وتختفي اللعبة عنك.</span>'}</div>`)(hiddenIn(c0)) : ''}
         <button class="btn" id="cesv" style="width:100%;margin-top:12px">${fresh ? 'إنشاء' : 'حفظ'}</button></form>
         ${own ? '<div class="blk"><button class="btn sec danger" id="cdel" style="width:100%">حذف المجموعة</button></div>' : ''}`;
       $('#sheet').scrollTop = y;
@@ -927,22 +1039,30 @@ function lookEditor({ own = '', fresh = false, sh = '' }) {
       on('[data-cf]', d => { c.access = [...new Set([...who, d.cf])]; }); on('[data-crm]', d => { c.access = who.filter(x => x !== d.crm); });
       f.querySelector('#only')?.addEventListener('change', e => { keep(); only = e.target.checked; manual = null; draw(); });
       f.querySelector('#cpv')?.addEventListener('change', e => { keep(); c.priv = e.target.checked; draw(); });
-      f.querySelector('#cvDel')?.addEventListener('click', () => { keep(); k.cover = null; k.file = null; draw(); });
-      /* the picture is only uploaded on save, so a cancelled edit leaves nothing on the server */
-      f.querySelector('#cvf')?.addEventListener('change', e => { keep(); const file = e.target.files[0]; if (!file || !user) return toast(user ? '' : 'سجّل دخولك عشان ترفع صورة'); k.file = file; k.cover = URL.createObjectURL(file); draw(); });
+      f.querySelector('#cvDel')?.addEventListener('click', () => { keep(); k.cover = null; k.file = null; k.cpos = null; draw(); });
+      /* the picture is only uploaded on save, so a cancelled edit leaves nothing on the server; a game's picture is only linked */
+      f.querySelector('#cvAdd')?.addEventListener('click', () => { if (!user) return toast('سجّل دخولك عشان تحط صورة'); keep(); openSheet(picSource(file => { k.file = file; k.cover = URL.createObjectURL(file); k.cpos = null; }, g => { k.file = null; k.cover = picUrl(g); k.cpos = null; }, games), true); });
+      { const box = f.querySelector('#cpos'), im = box?.firstElementChild; if (box) {
+        const p = () => k.cpos ||= { x: 50, y: 50, z: 1 }, put = () => { im.style.cssText = coverCss(k); const b = $('#prev .sqc'); if (b) b.style.cssText = im.style.cssText; }; let d = null;
+        box.onpointerdown = e => { d = [e.clientX, e.clientY]; box.setPointerCapture(e.pointerId); };
+        box.onpointermove = e => { if (!d) return; const c = p(), v = (n, x) => Math.min(100, Math.max(0, Math.round((n - x) * 10) / 10)), s = 90 / box.clientWidth; c.x = v(c.x, (e.clientX - d[0]) * s); c.y = v(c.y, (e.clientY - d[1]) * s); d = [e.clientX, e.clientY]; put(); };
+        box.onpointerup = box.onpointercancel = () => { d = null; };
+        $('#cposz').oninput = e => { p().z = +e.target.value; put(); };
+      } }
+      f.querySelectorAll('[data-unno]').forEach(b => b.onclick = async () => { keep(); b.disabled = true; if (await setNo(sh, b.dataset.unno, false)) toast('رجعت للمجموعة ✓', true); draw(); });
       f.onsubmit = async e => {
         e.preventDefault(); keep(); if (!locked && !c.name.trim()) return;
         const cid = own || 'c' + uid(), btn = $('#cesv'), gone = []; btn.disabled = true;
         try {
           for (const [x, dir, was] of [[base, sh ? `shared/${sh}/` : `${user?.id}/col-${cid}-`, src.cover], [mine, `${user?.id}/col-my-`, old?.cover]]) {
-            if (x.file) { x.cover = await uploadPic(x.file, `${dir}${now()}${Math.random().toString(36).slice(2, 5)}.jpg`, 900); delete x.file; }
+            if (x.file) { x.cover = await uploadPic(x.file, `${dir}${now()}${Math.random().toString(36).slice(2, 5)}.jpg`, 900); } delete x.file;
             if (was && was !== x.cover) gone.push(was);
           }
         } catch { btn.disabled = false; return toast('تعذّر رفع الصورة'); }
         const key2 = sh ? key : 'c:' + cid, touched = only || old;
         if (touched) { const all = { ...(P().looks || {}) }; all[key2] = { ...mine, on: only }; setPref('looks', all); }
         if (sh && !locked) {
-          const { data, error } = await sb.rpc('set_look', { cid: sh, n: c.name.trim(), lk: { ...base, desc: c.desc.trim() } });
+          const { data, error } = await sb.rpc('set_look', { cid: sh, n: c.name.trim(), lk: { ...base, desc: c.desc.trim() } }); // file handle is gone after upload
           if (error || !data) { btn.disabled = false; return toast('تعذّر الحفظ'); }
           Object.assign(c0, { name: c.name.trim(), look: { ...base, desc: c.desc.trim() } });
         } else if (!sh) {
@@ -964,31 +1084,30 @@ function lookEditor({ own = '', fresh = false, sh = '' }) {
 /* merged and view-only shares of my collection show its cover: move them along when it changes */
 async function followCover(cid, old, look) {
   if (!old || !user) return;
-  await Promise.all(S.cols.filter(x => x.owner === user.id && x.src_col === cid && x.look?.cover === old).map(x => { x.look = { ...x.look, cover: look.cover || null, coverMode: look.coverMode || 'bg' }; return sb.rpc('set_look', { cid: x.id, n: null, lk: x.look }); })).catch(() => { });
+  await Promise.all(S.cols.filter(x => x.owner === user.id && x.src_col === cid && x.look?.cover === old).map(x => { x.look = { ...x.look, cover: look.cover || null, coverMode: look.coverMode || 'bg', cpos: look.cpos || null }; return sb.rpc('set_look', { cid: x.id, n: null, lk: x.look }); })).catch(() => { });
 }
 function killCol(id, keepCover) {
   const c = db.cols[id]; if (!keepCover) { followCover(id, c.cover, {}); dropPics(c.cover); } const all = { ...(P().looks || {}) };
   if (all['c:' + id]) { dropPics(all['c:' + id].cover); delete all['c:' + id]; setPref('looks', all); }
   c.cover = null; c.d = 1; touch(c); F.tri.delete('c:' + id); if (F.col === id) F.col = ''; save();
 }
-/* add games from the hub into one collection: each tap saves */
-function addFromHub(cid, sh) {
-  let showIn = false;
+/* add games from the hub into one collection */
+function addFromHub(cid) {
+  let showIn = false; const was = new Set(colGames(cid).map(g => g.id)), done = new Set();
   return () => {
-    const c = sh ? S.cols.find(x => x.id === cid) : db.cols[cid]; if (!c) return closeSheet();
-    const inS = new Set(sh ? shGames(cid).map(r => r.id) : []), has = g => sh ? inS.has(g.rawg) : (g.cols || []).includes(cid);
-    const all = live(db.games).filter(g => !sh || g.rawg), list = all.filter(g => showIn || !has(g)).sort(sortFns.new);
-    $('#sheet').innerHTML = head(`أضف إلى "${esc(c.name)}"`) + `<label class="lbl"><input type="checkbox" id="shIn" ${showIn ? 'checked' : ''}><span>إظهار الألعاب اللي سبق أضفتها</span></label>
-      <div class="grid g-t" id="afh" style="margin-top:10px">${list.map(g => card(g, { size: 't', noQuick: true, marked: has(g) })).join('') || '<p class="mute" style="grid-column:1/-1">كل ألعاب المركز في المجموعة.</p>'}</div>`;
+    const c = db.cols[cid]; if (!c) return closeSheet();
+    const has = g => (g.cols || []).includes(cid), list = live(db.games).filter(g => showIn || !was.has(g.id)).sort(sortFns.new), lbl = () => `تم${done.size ? ` (${done.size})` : ''}`;
+    $('#sheet').innerHTML = `<div class="sh stk"><h2>أضف إلى "${esc(c.name)}"</h2><button class="btn sm" data-done>${lbl()}</button><button class="ib" data-close aria-label="إغلاق">${icon('M18 6 6 18M6 6l12 12')}</button></div><label class="lbl"><input type="checkbox" id="shIn" ${showIn ? 'checked' : ''}><span>إظهار الألعاب اللي سبق أضفتها</span></label>
+      <div class="grid g-t" id="afh" style="margin-top:10px">${list.map(g => card(g, { size: 't', noQuick: true, marked: has(g) })).join('') || '<p class="mute" style="grid-column:1/-1">كل ألعاب المركز في المجموعة.</p>'}</div>
+      <div class="blk"><button class="btn" data-done style="width:100%">${lbl()}</button></div>`;
+    const s = $('#sheet');
+    s.querySelectorAll('[data-done]').forEach(b => b.onclick = () => closeSheet());
     $('#shIn').onchange = e => { showIn = e.target.checked; refresh(); };
-    $('#afh').onclick = async e => {
-      const b = e.target.closest('[data-game]'); if (!b || b.querySelector('.mk')) return; const g = db.games[b.dataset.game];
-      b.insertAdjacentHTML('beforeend', '<span class="mk">✓</span>');
-      if (sh) {
-        const { error } = await sb.from('shared_items').insert({ col: cid, game: g.rawg, added_by: user.id });
-        if (error && !/duplicate/i.test(error.message)) { b.querySelector('.mk')?.remove(); return toast('تعذّر الحفظ'); }
-        inS.add(g.rawg); const d = S.shared.get(cid); if (d && !d.items.some(x => x.row.id === g.rawg)) d.items.push({ by: user.id, row: normRow(g) });
-      } else if (!has(g)) { g.cols = [...(g.cols || []), cid]; touch(g); save(); }
+    $('#afh').onclick = e => { // each tap saves; a second tap takes it out again
+      const b = e.target.closest('[data-game]'); if (!b) return; const g = db.games[b.dataset.game];
+      if (has(g)) { g.cols = g.cols.filter(x => x !== cid); done.delete(g.id); b.querySelector('.mk')?.remove(); }
+      else { g.cols = [...(g.cols || []), cid]; if (!was.has(g.id)) done.add(g.id); b.insertAdjacentHTML('beforeend', '<span class="mk">✓</span>'); }
+      touch(g); save(); s.querySelectorAll('[data-done]').forEach(x => x.textContent = lbl());
     };
   };
 }
@@ -1213,11 +1332,17 @@ async function enrich(g) {
   busy.delete(g.id);
 }
 
+/* states and my collections: the same block before and after adding a game */
+const stateBlock = g => `<div class="blk"><h3>حالتها عندي</h3><div class="seg">${Object.entries(STAT).map(([k, [n, c]]) => `<button data-gst="${k}" class="${g?.st === k ? 'on' : ''}" style="${g?.st === k ? `background:${c};border-color:${c}` : ''}">${stIcon(k, 22)}${n}</button>`).join('')}</div></div>`;
+const colsBlock = g => `<div class="blk"><h3>المجموعات</h3><div class="row">${live(db.cols).sort(sortAr).map(c => `<button class="chip ${(g?.cols || []).includes(c.id) ? 'on' : ''}" data-gcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما فيه مجموعات بعد.</span>'}</div>
+  <form class="li" id="newCol"><input name="n" placeholder="＋ مجموعة جديدة"><button class="btn sm">إضافة</button></form></div>`;
+/* added only by choosing a state or collection: when the last choice is taken off, it leaves the hub too */
+function dropIfEmpty(g) { if (!FRESH.has(g.rawg) || !untouched(g) || g.wish || g.own?.length) return false; dropFresh(g); toast('طلعت من المركز'); return true; }
 /* game sheet */
 function gameSheet(id) {
   return () => {
     const g = db.games[id]; if (!g) return closeSheet();
-    const cs = live(db.cols).sort(sortAr);
+    if (g.d) return g.rawg && rowCache.has(g.rawg) ? (stack[depth] = catSheet(g.rawg))() : closeSheet();
     const all = live(db.tags);
     const mains = all.filter(t => !t.parent || !db.tags[t.parent] || db.tags[t.parent].d).sort(sortAr);
     const has = (arr, v) => (arr || []).includes(v);
@@ -1227,20 +1352,16 @@ function gameSheet(id) {
       `<div class="rk"><span class="mute">${KINDS[k]}:</span>${meta[k].map(x => `<button class="chip rchip" data-kind="${k}" data-slug="${esc(x.s)}" data-label="${esc(trName(x))}">${k === 'tags' ? '#' : ''}${esc(k === 'tags' || k === 'genres' ? trName(x) : x.n)}</button>`).join('')}</div>`).join('');
     $('#sheet').innerHTML = head(esc(g.name)) + `
       ${img ? `<div class="hero" style="background-image:url('${esc(img)}')"></div>` : ''}
+      ${g.name_ar ? `<div style="color:var(--acc2)">${esc(g.name_ar)}</div>` : ''}
       <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
-      ${scoreBox(g)}
+      ${scoreBox(g, g.rawg)}
       <div id="social"></div>
-      <div class="blk"><h3>حالتها عندي</h3><div class="seg">${Object.entries(STAT).map(([k, [n, c]]) => `<button data-gst="${k}" class="${g.st === k ? 'on' : ''}" style="${g.st === k ? `background:${c};border-color:${c}` : ''}">${stIcon(k, 22)}${n}</button>`).join('')}</div></div>
+      ${stateBlock(g)}${colsBlock(g)}
       <div class="blk row"><button class="btn ${g.wish ? '' : 'sec'} sm" id="gWish">${g.wish ? '♥ مرغوبة' : '♡ مرغوبة'}</button><button class="btn ${g.own?.length ? 'ownd' : 'sec'} sm" id="gOwn">${OWN_SVG('#fff', !!g.own?.length)} ${g.own?.length ? 'أملكها' : 'أملكها؟'}</button>${(g.own || []).map(ownBadge).join('')}</div>
       ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="sugAr" title="اقتراح نطق عربي">اقتراح</button><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
       ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
 
       ${g.rawg ? `<div class="blk"><h3>من RAWG — اضغط أي واحد يطلع لك نفس ألعاب موقعهم</h3>${rawgChips || (user ? '<span class="mute">جاري التحميل…</span>' : '<span class="mute">سجّل دخولك عشان تطلع.</span>')}</div>` : ''}
-
-      <div class="blk"><h3>المجموعات</h3>
-        <div class="row">${cs.map(c => `<button class="chip ${has(g.cols, c.id) ? 'on' : ''}" data-gcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما فيه مجموعات بعد.</span>'}</div>
-        <form class="li" id="newCol"><input name="n" placeholder="مجموعة جديدة، مثلاً: ألعاب إكس بوكس"><button class="btn sm">إضافة</button></form>
-      </div>
 
       <div class="blk"><h3>هاشتاقاتي</h3>
         <div class="row">${mains.map(m => `<button class="chip ${has(g.tags, m.id) ? 'on' : ''}" data-gtag="${esc(m.id)}">#${esc(m.name)}</button>` + all.filter(t => t.parent === m.id).sort(sortAr).map(s => `<button class="chip sub ${has(g.tags, s.id) ? 'on' : ''}" data-gtag="${esc(s.id)}">› ${esc(s.name)}</button>`).join('')).join('') || '<span class="mute">ما فيه هاشتاقات بعد.</span>'}</div>
@@ -1264,9 +1385,9 @@ function gameSheet(id) {
       if (user) { const { error } = await sb.rpc('set_game_ar', { gid: g.rawg, ar: v }); toast(error ? 'انحفظ عندك بس، تعذّر مشاركته' : 'انحفظ الاسم العربي للكل'); }
       else toast('انحفظ عندك');
     });
-    const toggle = (key, v) => { g[key] = has(g[key], v) ? g[key].filter(x => x !== v) : [...(g[key] || []), v]; touch(g); save(); refresh(); };
+    const toggle = (key, v) => { g[key] = has(g[key], v) ? g[key].filter(x => x !== v) : [...(g[key] || []), v]; touch(g); save(); dropIfEmpty(g); refresh(); };
     s.querySelectorAll('[data-gcol]').forEach(b => b.onclick = () => toggle('cols', b.dataset.gcol));
-    s.querySelectorAll('[data-gst]').forEach(b => b.onclick = () => { g.st = g.st === b.dataset.gst ? undefined : b.dataset.gst; touch(g); save(); refresh(); });
+    s.querySelectorAll('[data-gst]').forEach(b => b.onclick = () => { g.st = g.st === b.dataset.gst ? undefined : b.dataset.gst; touch(g); save(); dropIfEmpty(g); refresh(); });
     s.querySelector('#gWish').onclick = () => { setWish(g, !g.wish); refresh(); };
     s.querySelector('#gOwn').onclick = () => openSheet(ownSheet(id), true);
     s.querySelectorAll('[data-gtag]').forEach(b => b.onclick = () => toggle('tags', b.dataset.gtag));
@@ -1280,7 +1401,6 @@ function gameSheet(id) {
     s.querySelector('#delGame').onclick = async () => { if (await ask(`تحذف "${g.name}" من مكتبتك؟`, 'حذف')) { g.d = 1; touch(g); save(); back(); toast('انحذفت'); } };
     if (g.rawg && user && (!meta.developers || !g.desc)) enrich(g);
     socialBlock(g.rawg, s.querySelector('#social'));
-    if (g.rawg && S.cols.some(c => c.kind === 'shared')) { s.querySelector('#social').insertAdjacentHTML('afterend', sharedChips(g.rawg)); bindSharedChips(s, g.rawg); }
   };
 }
 
@@ -1354,12 +1474,12 @@ function rawgSheet(o = {}) {
         <button class="chip" data-rb="view" title="طريقة العرض">${cards ? icon('M4 6h16M4 12h16M4 18h16') : icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}</button><button class="chip ${filterChanged() ? 'dot' : ''}" data-rb="filter">${icon('M3 5h18l-7 8v6l-4 2v-8z')} تصفية</button></div>
       ${st.tri.size ? `<div class="rbar" style="margin-top:0">${[...st.tri].map(([k, v]) => `<button class="chip tri ${v}" data-rx="${esc(k)}" style="min-height:28px;font-size:12px"><span class="tl">${TRI_LBL[v]}</span>#${esc(nameOf(k))} ✕</button>`).join('')}</div>` : ''}
       <p class="mute" style="margin:6px 0">${st.count ? `${nfmt(st.count)} لعبة في RAWG · طالع لك ${l.length}` : st.busy ? 'جاري البحث…' : ''}</p>
-      <div id="rows" ${cards ? 'class="grid"' : ''}>${l.map(r => cards ? catCard(r) : resultRow(r)).join('')}</div>
+      <div id="rows" ${cards ? 'class="grid"' : ''}>${l.map(r => cards ? catCard(r, '', true) : resultRow(r)).join('')}</div>
       ${st.err ? `<p class="danger">${esc(st.err)}</p>` : !st.busy && !l.length ? '<p class="mute">ما فيه ألعاب تطابق اللي اخترته.</p>' : ''}
       ${st.busy ? (st.rows.length ? '<p class="mute">جاري التحميل…</p>' : '') : st.next ? '<div class="blk"><button class="btn sec" id="moreRows" style="width:100%">المزيد</button></div>' : ''}`;
     if (foc) { const i = $('#rq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
     bindRows($('#rows'), true);
-    $('#rows').querySelectorAll('[data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
+    $('#rows').onclick = async e => { if (e.target.closest('[data-cadd],[data-cwish],[data-cown]')) return cardQuick(e); const c = e.target.closest('[data-crow]'); if (c) openSheet(catSheet(+c.dataset.crow), true); };
     $('#rf').onsubmit = e => { e.preventDefault(); st.q = $('#rq').value.trim(); $('#rq').blur(); restart(); };
     $('#moreRows')?.addEventListener('click', () => { const y = sh.scrollTop; load().then(() => { sh.scrollTop = y; }); sh.scrollTop = y; });
     sh.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => { st.tri.delete(b.dataset.rx); if (sig() !== st.sig) restart(); else draw(); });
@@ -1672,9 +1792,9 @@ async function fillScores() {
 }
 
 /* ---------- people: profiles, friends, reviews, community tags, shared collections ---------- */
-const S = { gate: false, lshares: [], links: [], profs: new Map(), friends: [], reviews: new Map(), ctags: new Map(), cols: [], members: [], loaded: 0, mod: false, shared: new Map(), hideBy: new Set() };
+const S = { gate: false, lshares: [], links: [], no: [], profs: new Map(), friends: [], reviews: new Map(), ctags: new Map(), cols: [], members: [], loaded: 0, mod: false, shared: new Map(), hideBy: new Set() };
 const PCOLS = ['#4cc9f0', '#ff5d73', '#5fd38d', '#ffc857', '#b388ff', '#ff8a3d', '#00d1b2', '#f15bb5', '#3d7bff', '#e63946', '#2ec4b6', '#ffd60a', '#9d4edd', '#fb8500', '#80ed99', '#ff99c8'];
-const PMARKS = ['★', '♦', '●', '▲', '♥', '⚡', '☾', '♞'];
+
 const me = () => user && S.profs.get(user.id);
 const pName = id => { const p = S.profs.get(id); return p?.display_name || (p?.username ? '@' + p.username : 'مستخدم'); };
 const SIL = '<svg viewBox="0 0 24 24" style="width:78%;height:78%;margin-top:22%;fill:#d7dbe6"><circle cx="12" cy="8" r="4.6"/><path d="M2.8 24c.6-5.3 4.4-8.6 9.2-8.6s8.6 3.3 9.2 8.6z"/></svg>';
@@ -1690,20 +1810,21 @@ async function loadSocial(force) {
   if (!user || (!force && now() - S.loaded < 60000)) return;
   S.loaded = now();
   try {
-    const [p, f, r, t, c, m, mod, ls, lk] = await Promise.all([
+    const [p, f, r, t, c, m, mod, ls, lk, no] = await Promise.all([
       sb.from('profiles').select('id,username,display_name,avatar,color,mark,privacy'),
       sb.from('friends').select('requester,addressee,status'),
       sb.from('reviews').select('game,user_id,score,body,updated_at'),
       sb.from('game_tags').select('game,tag,user_id'),
       sb.from('shared_cols').select('id,owner,name,kind,src_col,look,created_at'),
-      sb.from('shared_members').select('col,member,src_col'),
+      sb.from('shared_members').select('col,member,src_col,status'),
       sb.rpc('is_mod'),
       sb.from('lib_shares').select('requester,addressee,what,status'),
-      sb.from('links').select('id,kind,src')]);
+      sb.from('links').select('id,kind,src'),
+      sb.from('col_no').select('col,user_id,game')]);
     if (p.error) throw p.error;
     S.profs = new Map((p.data || []).map(x => [x.id, x]));
     if (!S.profs.has(user.id)) { await sb.from('profiles').insert({ id: user.id }).then(() => {}, () => {}); S.profs.set(user.id, { id: user.id, color: '#4cc9f0', mark: '★', privacy: 'friends' }); }
-    S.friends = f.data || []; S.cols = c.data || []; S.members = m.data || []; S.mod = !!mod.data; S.lshares = ls.data || []; S.links = lk.data || [];
+    S.friends = f.data || []; S.cols = c.data || []; S.members = m.data || []; S.mod = !!mod.data; S.lshares = ls.data || []; S.links = lk.data || []; S.no = no.data || [];
     S.reviews = new Map(); for (const x of r.data || []) { if (!S.reviews.has(x.game)) S.reviews.set(x.game, []); S.reviews.get(x.game).push(x); }
     S.ctags = new Map(); for (const x of t.data || []) { if (!S.ctags.has(x.game)) S.ctags.set(x.game, new Map()); const g = S.ctags.get(x.game); if (!g.has(x.tag)) g.set(x.tag, new Set()); g.get(x.tag).add(x.user_id); }
   } catch { S.loaded = 0; }
@@ -1714,7 +1835,7 @@ async function loadSocial(force) {
 function meBtn() {
   const b = $('#meBtn'); if (!b) return;
   b.hidden = !user; if (!user) return;
-  const got = S.friends.filter(f => f.addressee === user.id && f.status === 'pending').length + S.members.filter(m => m.member === user.id && !m.src_col && S.cols.find(c => c.id === m.col && c.kind === 'merge')).length;
+  const got = S.friends.filter(f => f.addressee === user.id && f.status === 'pending').length;
   b.innerHTML = avatar(user.id, 40) + (got ? '<span class="dotn"></span>' : '');
 }
 async function invite() {
@@ -1745,8 +1866,8 @@ function gateSheet() {
   setTimeout(() => f.u.focus(), 50);
 }
 /* profile picture: pick, move and zoom inside the circle */
-function avatarEditor(src) {
-  let img = null, zoom = 1, ox = 0, oy = 0, fresh = null;
+function avatarEditor(src, isNew) {
+  let img = null, zoom = 1, ox = 0, oy = 0, fresh = isNew || null;
   const load = async s => {
     if (Array.isArray(s)) { for (const x of s) { try { return await load(x); } catch { } } throw new Error('img'); }
     if (s instanceof Blob) { fresh = s; img = await createImageBitmap(s); }
@@ -1763,13 +1884,13 @@ function avatarEditor(src) {
     $('#sheet').innerHTML = head('تعديل الصورة') + `<p class="mute" style="text-align:center;margin:0">اسحب الصورة عشان تختار الجزء اللي يطلع، وكبّر بالشريط.</p>
       <div class="crop"><canvas id="cropc" width="512" height="512"></canvas></div>
       <div class="li"><span class="mute" style="flex:none">تكبير</span><input type="range" id="cz" min="1" max="4" step="0.01" value="1" style="flex:1;padding:0"></div>
-      <div class="row" style="margin-top:10px"><label class="btn sec" style="flex:1;text-align:center">بدّل الصورة<input type="file" id="cf" accept="image/*" hidden></label><button class="btn" id="cs" style="flex:1">حفظ</button></div>`;
+      <div class="row" style="margin-top:10px"><button class="btn sec" id="cf" style="flex:1">بدّل الصورة</button><button class="btn" id="cs" style="flex:1">حفظ</button></div>`;
     const c = $('#cropc'); let drag = null;
     c.onpointerdown = e => { drag = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
     c.onpointermove = e => { if (!drag) return; const r = 512 / c.clientWidth; ox += (e.clientX - drag[0]) * r; oy += (e.clientY - drag[1]) * r; drag = [e.clientX, e.clientY]; draw(); };
     c.onpointerup = c.onpointercancel = () => drag = null;
     $('#cz').oninput = e => { zoom = +e.target.value; draw(); };
-    $('#cf').onchange = e => { const f = e.target.files[0]; if (f) load(f).catch(() => toast('ما قدرت أفتح الصورة')); };
+    $('#cf').onclick = () => { const go = x => load(x).catch(() => toast('ما قدرت أفتح الصورة')); openSheet(picSource(go, g => { fresh = true; go(picUrl(g)); }), true); };
     $('#cs').onclick = async () => {
       if (!img) return;
       try {
@@ -1790,36 +1911,65 @@ function avatarEditor(src) {
   };
 }
 
-/* reviews and community hashtags block, inside a game page */
-function socialBlock(gid, el) {
-  if (!el || !gid) return;
-  if (!user) { el.innerHTML = ''; return; }
-  const list = (S.reviews.get(gid) || []).slice().sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
-  const mine = list.find(r => r.user_id === user.id), agg = revAgg(gid);
-  const top = ctUsage().filter(([t]) => !S.ctags.get(gid)?.has(t)).slice(0, 10);
-  const tags = [...(S.ctags.get(gid) || new Map())].map(([t, us]) => [t, us]).sort((a, b) => b[1].size - a[1].size);
-  el.innerHTML = `<div class="rv"><h3>تقييم ربعنا</h3>
-      <div class="big">${agg ? `<span class="mc ${mcCls(agg.avg)}">${agg.avg}</span><span>من 100 · ${agg.n} ${agg.n === 1 ? 'تقييم' : 'تقييمات'}</span>` : '<span class="mute" style="color:#cfc4ff">ما أحد قيّمها للحين. كن أول واحد.</span>'}</div>
-      ${list.map(r => `<div class="rvi">${avatar(r.user_id, 30)}<div class="tx"><b>${esc(pName(r.user_id))}</b> ${r.score != null ? `<span class="mc ${mcCls(r.score)}" style="height:20px">${r.score}</span>` : ''}<div dir="auto">${esc(r.body || '')}</div></div>${r.user_id === user.id || S.mod ? `<button class="chip" data-delrev="${esc(r.user_id)}" title="حذف">✕</button>` : ''}</div>`).join('')}
-      <form id="rvf" style="margin-top:12px"><div class="li"><b style="flex:none">تقييمي</b><input type="range" name="s" min="0" max="100" step="1" value="${mine?.score ?? 80}" style="flex:1;padding:0"><b id="rvn" style="flex:none;width:2.5em;text-align:center">${mine?.score ?? 80}</b></div>
-        <textarea name="b" rows="2" placeholder="تعليقك (اختياري)" dir="auto">${esc(mine?.body || '')}</textarea>
-        <div class="row" style="margin-top:8px"><button class="btn sm">${mine ? 'تحديث تقييمي' : 'احفظ تقييمي'}</button></div></form></div>
-    <div class="blk"><h3>هاشتاقات المجتمع</h3>
-      <div class="row">${tags.map(([t, us]) => `<button class="chip ${us.has(user.id) ? 'on' : ''}" data-ct="${esc(t)}">#${esc(t)} <span class="n">${us.size}</span></button>${S.mod ? `<button class="chip" data-modct="${esc(t)}" title="حذف للكل">🚫</button>` : ''}`).join('') || '<span class="mute">ما فيه هاشتاقات للحين</span>'}<button class="chip add" id="ctAdd" aria-label="أضف هاشتاق" style="font-size:20px;padding:2px 14px">＋</button></div>
-      ${top.length ? `<p class="mute" style="margin:10px 0 6px">الأكثر استعمالاً، اضغط أي واحد ينضاف لها:</p><div class="row">${top.map(([t, n]) => `<button class="chip sub" data-ct="${esc(t)}">+ #${esc(t)} <span class="n">${n}</span></button>`).join('')}</div>` : ''}</div>`;
-  const f = el.querySelector('#rvf');
-  f.s.oninput = () => el.querySelector('#rvn').textContent = f.s.value;
-  f.onsubmit = async e => {
-    e.preventDefault();
-    const { error } = await sb.from('reviews').upsert({ game: gid, user_id: user.id, score: +f.s.value, body: f.b.value.trim().slice(0, 1000) || null, updated_at: new Date().toISOString() });
-    if (error) return toast('تعذّر الحفظ');
-    toast('انحفظ تقييمك'); loadSocial(true);
-  };
+/* my rating: tap the tens (saved at once), then the row offers the exact number for a few seconds */
+const RT = { gid: 0, tens: 0, t: 0, all: false };
+async function saveRev(gid, patch) {
+  const old = myRev(gid), row = { game: gid, user_id: user.id, score: old?.score ?? null, body: old?.body ?? null, ...patch, updated_at: new Date().toISOString() }, empty = row.score == null && !row.body;
+  const put = x => { const l = (S.reviews.get(gid) || []).filter(v => v.user_id !== user.id); if (x) l.push(x); S.reviews.set(gid, l); drawRate(gid); };
+  put(empty ? null : row);
+  const { error } = empty ? await sb.from('reviews').delete().eq('game', gid).eq('user_id', user.id) : await sb.from('reviews').upsert(row);
+  if (error) { put(old); toast('تعذّر الحفظ'); return false; }
+  return true;
+}
+function drawRate(gid, el) {
+  if (!el) { el = document.getElementById('rateBox'); if (el?.dataset.gid !== String(gid)) return; } // another game's page is open now
+  el.dataset.gid = gid;
+  const my = myRev(gid), sc = my?.score, open = RT.gid === gid && RT.tens > 0, slot = sc == null ? 0 : Math.max(10, Math.floor(sc / 10) * 10);
+  const cell = document.getElementById('ourCell'); if (cell) { cell.outerHTML = ourCell(gid); document.getElementById('ourCell').onclick = () => openSheet(ratesSheet(gid), true); }
+  const said = (S.reviews.get(gid) || []).filter(r => r.body).sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || '')), show = RT.all === gid ? said : said.slice(0, 3);
+  el.innerHTML = `<div class="rate"><div class="ns ${open ? 'u' : ''}" role="group" aria-label="تقييمي">${open ? Array.from({ length: 10 }, (_, i) => RT.tens + i).map(v => `<button data-ru="${v}" class="${v === sc ? 'on' : ''}">${v}</button>`).join('') : Array.from({ length: 10 }, (_, i) => (i + 1) * 10).map(v => `<button data-rt="${v}" class="${v === slot ? 'on' : ''}">${v === slot ? sc : v}</button>`).join('')}</div><button class="cm" id="cmB" aria-label="تعليق">💬</button></div>
+    ${show.map(r => revRow(r)).join('')}${said.length > show.length ? `<button class="chip" id="cmAll" style="margin-top:8px">عرض الكل (${said.length})</button>` : ''}`;
+  const close = () => { clearTimeout(RT.t); RT.gid = RT.tens = 0; drawRate(gid); };
+  el.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => {
+    const v = +b.dataset.rt; if (v === slot) { saveRev(gid, { score: null }); return toast('انمسح تقييمك'); }
+    clearTimeout(RT.t); if (v < 100) { RT.gid = gid; RT.tens = v; RT.t = setTimeout(() => { if (RT.gid === gid) close(); }, 5000); }
+    saveRev(gid, { score: v });
+  });
+  el.querySelectorAll('[data-ru]').forEach(b => b.onclick = () => { const v = +b.dataset.ru; close(); if (v !== sc) saveRev(gid, { score: v }); });
+  el.querySelector('#cmB').onclick = () => openSheet(commentSheet(gid), true);
+  el.querySelector('#cmAll')?.addEventListener('click', () => { RT.all = gid; drawRate(gid); });
+  bindRev(el, gid);
+}
+const revRow = r => `<div class="cmt">${avatar(r.user_id, 30)}<div class="tx"><b>${esc(pName(r.user_id))}</b> ${r.score != null ? `<span class="rsc">${r.score}</span>` : ''}${r.body ? `<div dir="auto">${esc(r.body)}</div>` : ''}</div>${r.user_id === user.id || S.mod ? `<button class="chip" data-delrev="${esc(r.user_id)}" title="حذف">✕</button>` : ''}</div>`;
+function bindRev(el, gid) {
   el.querySelectorAll('[data-delrev]').forEach(b => b.onclick = async () => {
-    if (!(await ask('تحذف هذا التقييم؟', 'حذف'))) return;
+    if (!(await ask('تحذف هذا التقييم وتعليقه؟', 'حذف'))) return;
     const { error } = await sb.from('reviews').delete().eq('game', gid).eq('user_id', b.dataset.delrev);
     toast(error ? 'تعذّر الحذف' : 'انحذف'); loadSocial(true);
   });
+}
+function ratesSheet(gid) {
+  return () => { const l = (S.reviews.get(gid) || []).slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1)); $('#sheet').innerHTML = head('تقييم ربعنا') + (l.map(revRow).join('') || '<p class="mute">ما أحد قيّمها للحين. كن أول واحد.</p>'); bindRev($('#sheet'), gid); };
+}
+function commentSheet(gid) {
+  return () => {
+    const my = myRev(gid);
+    $('#sheet').innerHTML = head('تعليقي') + `<form id="cmf"><textarea name="b" rows="4" maxlength="1000" placeholder="وش رأيك فيها؟" dir="auto">${esc(my?.body || '')}</textarea><div class="li"><label class="mute" for="cmn" style="flex:1">تقييمي من 100 (اختياري)</label><input id="cmn" name="s" type="number" min="1" max="100" inputmode="numeric" value="${my?.score ?? ''}" style="width:6em;flex:none"></div><button class="btn" style="width:100%;margin-top:12px">حفظ</button></form>`;
+    $('#cmf').onsubmit = async e => { e.preventDefault(); const f = e.target, n = f.s.value === '' ? null : Math.min(100, Math.max(1, Math.round(+f.s.value) || 1)); if (await saveRev(gid, { body: f.b.value.trim() || null, score: n })) { toast('تم الحفظ ✓', true); back(); } };
+  };
+}
+
+/* rating and community hashtags block, inside a game page */
+function socialBlock(gid, el) {
+  if (!el || !gid) return;
+  if (!user) { el.innerHTML = ''; return; }
+  const top = ctUsage().filter(([t]) => !S.ctags.get(gid)?.has(t)).slice(0, 10);
+  const tags = [...(S.ctags.get(gid) || new Map())].map(([t, us]) => [t, us]).sort((a, b) => b[1].size - a[1].size);
+  el.innerHTML = `<div id="rateBox"></div>
+    <div class="blk"><h3>هاشتاقات المجتمع</h3>
+      <div class="row">${tags.map(([t, us]) => `<button class="chip ${us.has(user.id) ? 'on' : ''}" data-ct="${esc(t)}">#${esc(t)} <span class="n">${us.size}</span></button>${S.mod ? `<button class="chip" data-modct="${esc(t)}" title="حذف للكل">🚫</button>` : ''}`).join('') || '<span class="mute">ما فيه هاشتاقات للحين</span>'}<button class="chip add" id="ctAdd" aria-label="أضف هاشتاق" style="font-size:20px;padding:2px 14px">＋</button></div>
+      ${top.length ? `<p class="mute" style="margin:10px 0 6px">الأكثر استعمالاً، اضغط أي واحد ينضاف لها:</p><div class="row">${top.map(([t, n]) => `<button class="chip sub" data-ct="${esc(t)}">+ #${esc(t)} <span class="n">${n}</span></button>`).join('')}</div>` : ''}</div>`;
+  drawRate(gid, el.querySelector('#rateBox'));
   el.querySelectorAll('[data-ct]').forEach(b => b.onclick = async () => {
     const t = b.dataset.ct, on = b.classList.contains('on');
     const q = on ? sb.from('game_tags').delete().eq('game', gid).eq('tag', t).eq('user_id', user.id) : sb.from('game_tags').insert({ game: gid, tag: t, user_id: user.id });
@@ -1860,19 +2010,6 @@ function ctSheet(gid) {
   };
 }
 
-/* shared collections chips for a game page (kind 'shared' only) */
-function sharedChips(gid) {
-  const cs = S.cols.filter(c => c.kind === 'shared'); if (!cs.length || !gid) return '';
-  return `<div class="blk"><h3>المجموعات المشتركة</h3><div class="row">${cs.map(c => { const on = (S.shared.get(c.id)?.items || []).some(x => x.row.id === gid); return `<button class="chip ${on ? 'on' : ''}" data-shc="${esc(c.id)}">👥 ${esc(c.name)}</button>`; }).join('')}</div></div>`;
-}
-function bindSharedChips(root, gid) {
-  root.querySelectorAll('[data-shc]').forEach(b => b.onclick = async () => {
-    const cid = b.dataset.shc, on = b.classList.contains('on');
-    const { error } = on ? await sb.from('shared_items').delete().eq('col', cid).eq('game', gid) : await sb.from('shared_items').insert({ col: cid, game: gid, added_by: user.id });
-    if (error) return toast('تعذّر الحفظ');
-    S.shared.delete(cid); await loadShared(cid); refresh();
-  });
-}
 const normRow = g => g.rawg ? { id: g.rawg, name: g.name, name_ar: g.name_ar, img: g.img, thumb: g.img, year: g.year, plats: g.plats, genres: g.genres, meta: g.meta, slug: g.slug, rating: g.rating, ratings_count: g.ratings_count, metacritic: g.metacritic, _own: g.own } : g;
 async function loadShared(cid, force) {
   const c = S.shared.get(cid); if (c && !force && now() - c.at < 30000) return c;
@@ -1882,103 +2019,57 @@ async function loadShared(cid, force) {
   remember(items.map(x => x.row));
   const v = { at: now(), items }; S.shared.set(cid, v); return v;
 }
-const KIND_LBL = { shared: 'مشتركة', merge: 'مدموجة', view: 'للمشاهدة' };
+const KIND_LBL = { merge: 'مدموجة', view: 'للمشاهدة' };
 
 /* share a collection: with a friend inside the app, or outside it */
 function shareMenu(cid) {
   return () => {
     const c = db.cols[cid]; if (!c) return closeSheet();
-    $('#sheet').innerHTML = head(`شارك "${esc(c.name)}"`) + `<button class="own-opt" id="smF"><span class="ic" style="background:#2b5bd7;font-size:24px">👥</span><span style="flex:1"><b>مع صديق في التطبيق</b><br><span class="mute">مشتركة، أو مدموجة، أو للمشاهدة</span></span></button>${outBlock('col', cid)}`;
+    $('#sheet').innerHTML = head(`شارك "${esc(c.name)}"`) + `<button class="own-opt" id="smF"><span class="ic" style="background:#2b5bd7;font-size:24px">👥</span><span style="flex:1"><b>مع صديق في التطبيق</b><br><span class="mute">مدموجة، أو للمشاهدة</span></span></button>${outBlock('col', cid)}`;
     $('#smF').onclick = () => openSheet(shareFlow({ col: cid }), true);
     bindOut('col', cid, c.name, () => colGames(cid), effLook('c:' + cid, c));
   };
 }
 const optBtn = (k, bg, ic, t, d) => `<button class="own-opt" data-sk="${k}"><span class="ic" style="background:${bg};font-size:24px">${ic}</span><span style="flex:1"><b>${t}</b><br><span class="mute">${d}</span></span></button>`;
 function shareFlow(o) {
-  const st = { friend: o.friend || '', col: o.col || '', kind: '' };
+  const st = { friend: o.friend || '', col: o.col || '' };
   return () => {
     let h = head('شارك مجموعة'); const sub = t => `<p class="mute" style="margin-top:0">${t}</p>`;
     const cols = () => live(db.cols).sort(sortAr).map(c => `<button class="li" data-sf="${esc(c.id)}" style="width:100%;text-align:start"><i class="pdot" style="background:${esc(c.color || '#888')}"></i><span style="flex:1">${esc(c.name)}</span><span class="mute">${colGames(c.id).length}</span></button>`).join('') || '<p class="mute">ما عندك مجموعات للحين.</p>';
     if (!st.friend) h += sub(`"${esc(colName(st.col))}" · مع مين؟`) + (friendIds().map(f => `<button class="li" data-sfr="${esc(f)}" style="width:100%;text-align:start">${avatar(f, 28)}<span style="flex:1">${esc(pName(f))}</span>›</button>`).join('') || '<p class="mute">لازم يكون عندك أصدقاء. أضفهم من ملفك.</p>');
     else if (st.col) h += sub(`"${esc(colName(st.col))}" مع ${esc(pName(st.friend))} · وش نوعها؟`)
-      + optBtn('conv', '#2b5bd7', '👥', 'تحويلها لمشتركة', 'تتحول هي نفسها، وتعدّلون عليها أنتم الاثنين. ما يبقى لها نسخة ثانية.')
       + optBtn('merge', '#8a3fd1', '🔗', 'مدموجة', 'كل واحد يحتفظ بمجموعته وتنعرض مع بعض. تطلعون وقت ما تبون بدون ما يروح شي.')
       + optBtn('view', '#2f8f5b', '👁', 'للمشاهدة', 'يشوفها بس وما يعدّل.');
-    else if (!st.kind) h += sub(`مع ${esc(pName(st.friend))}`)
-      + optBtn('new', '#2b5bd7', '＋', 'مشتركة: إنشاء جديدة', 'تبدأ فاضية، وتعدّلون عليها أنتم الاثنين.')
-      + optBtn('conv', '#2f6fb0', '👥', 'مشتركة: تحويل مجموعة موجودة', 'مجموعتك نفسها تصير مشتركة. ما يبقى لها نسخة ثانية.')
-      + optBtn('merge', '#8a3fd1', '🔗', 'مدموجة', 'كل واحد يحتفظ بمجموعته وتنعرض مع بعض.');
-    else h += sub(st.kind === 'conv' ? 'أي مجموعة تتحول لمشتركة؟' : 'أي مجموعة من عندك تدمجها؟') + cols();
+    else h += sub(`مدموجة مع ${esc(pName(st.friend))} · أي مجموعة من عندك تدمجها؟`) + cols();
     $('#sheet').innerHTML = h; const sh = $('#sheet');
     const go = async (kind, cid) => {
       sh.querySelectorAll('button:not([data-close])').forEach(x => x.disabled = true);
-      const id = kind === 'new' ? await makeShared(st.friend) : kind === 'conv' ? await convertCol(cid, st.friend) : await makeLinked(kind, cid, st.friend);
+      const id = await makeLinked(kind, cid, st.friend);
       if (!id) return refresh();
-      await loadSocial(true); closeSheet(); if (view !== 'lib') setView('lib'); F.tab = 'cols'; F.col = ''; F.shared = id; render(); loadShared(id, true).then(() => render());
+      await loadSocial(true); closeSheet(); if (view !== 'lib') setView('lib'); F.tab = 'cols'; F.colsTab = 'fr'; F.col = ''; F.shared = id; render(); loadShared(id, true).then(() => render());
     };
     sh.querySelectorAll('[data-sfr]').forEach(b => b.onclick = () => { st.friend = b.dataset.sfr; refresh(); });
-    sh.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => go(st.kind, b.dataset.sf));
-    sh.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => { const k = b.dataset.sk; if (k === 'new' || st.col) return go(k, st.col); st.kind = k; refresh(); });
+    sh.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => go('merge', b.dataset.sf));
+    sh.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => go(b.dataset.sk, st.col));
   };
 }
-async function makeShared(friend) {
-  const n = (await promptText('اسم المجموعة الجديدة')).trim(); if (!n) return null;
-  const { data, error } = await sb.rpc('make_shared', { n: n.slice(0, 60), lk: { color: PCOLS[0], dir: 'one' }, gids: [], other: friend });
-  if (error) { toast('تعذّر الإنشاء'); return null; }
-  toast('تمت المشاركة ✓', true); return data;
-}
-/* my collection becomes the shared one; games that are not on RAWG cannot move and stay in my hub */
-async function convertCol(cid, friend) {
-  const c = db.cols[cid], gs = colGames(cid), ids = gs.filter(g => g.rawg).map(g => g.rawg), known = new Set();
-  for (let i = 0; i < ids.length; i += 200) { const { data, error } = await sb.from('games').select('id').in('id', ids.slice(i, i + 200)); if (error) { toast('تعذّر الاتصال'); return null; } data.forEach(r => known.add(r.id)); }
-  const out = gs.filter(g => !g.rawg || !known.has(g.rawg));
-  if (!(await ask(`"${c.name}" تتحول لمجموعة مشتركة مع ${pName(friend)}، وما يبقى لها نسخة ثانية عندك.` + (out.length ? ` هذي ما تقدر تدخلها لأنها مو في RAWG، وتبقى في المركز: ${out.map(g => g.name).join('، ')}.` : ''), 'تحويل'))) return null;
-  const look = Object.fromEntries([...LOOK, 'desc'].filter(k => c[k] != null).map(k => [k, c[k]]));
-  const { data: id, error } = await sb.rpc('make_shared', { n: c.name.slice(0, 60), lk: look, gids: [...known], other: friend });
-  if (error || !id) { toast('تعذّر التحويل، ومجموعتك زي ما هي'); return null; }
-  if (c.cover) { // move the cover to the collection's own folder so both can change it later
-    try {
-      const r = await fetch(c.cover); if (!r.ok) throw 0; const path = `shared/${id}/${now()}.jpg`, up = await sb.storage.from('avatars').upload(path, await r.blob(), { contentType: 'image/jpeg' }); if (up.error) throw up.error;
-      const { data: ok } = await sb.rpc('set_look', { cid: id, n: null, lk: { ...look, cover: sb.storage.from('avatars').getPublicUrl(path).data.publicUrl } }); if (ok) dropPics(c.cover);
-    } catch { }
-  }
-  const my = myLook('c:' + cid); if (my) { const all = { ...P().looks, ['s:' + id]: my }; delete all['c:' + cid]; setPref('looks', all); }
-  for (const g of gs) { g.cols = g.cols.filter(x => x !== cid); touch(g); }
-  killCol(cid, true); toast('صارت مشتركة ✓', true); return id;
-}
 async function makeLinked(kind, cid, friend) {
-  const c = db.cols[cid], { cover, coverMode, color, dir, pick, desc } = c;
-  const { data, error } = await sb.from('shared_cols').insert({ owner: user.id, name: c.name.slice(0, 60), kind, src_col: cid, look: { cover, coverMode, color, dir, pick, desc } }).select('id').single();
+  await syncNow(); // the server reads the games from my saved library
+  const c = db.cols[cid], { cover, coverMode, color, dir, pick, desc, cpos } = c;
+  const { data, error } = await sb.from('shared_cols').insert({ owner: user.id, name: c.name.slice(0, 60), kind, src_col: cid, look: { cover, coverMode, color, dir, pick, desc, cpos } }).select('id').single();
   if (error) { toast('تعذّر الإنشاء'); return null; }
   const m = await sb.from('shared_members').insert({ col: data.id, member: friend });
   if (m.error) { await sb.from('shared_cols').delete().eq('id', data.id); toast('لازم تكونون أصدقاء'); return null; }
   if (c.priv && Array.isArray(c.access) && !c.access.includes(friend)) { c.access = [...c.access, friend]; touch(c); save(); }
-  toast(kind === 'merge' ? 'انرسلت، ينتظر صديقك يختار مجموعته' : 'تمت المشاركة ✓', true); return data.id;
-}
-function inviteSheet(cid) {
-  return () => {
-    const c = S.cols.find(x => x.id === cid); if (!c) return closeSheet();
-    const l = friendIds().filter(f => !S.members.some(m => m.col === cid && m.member === f));
-    $('#sheet').innerHTML = head(`أضف صديق إلى "${esc(c.name)}"`) + (l.map(f => `<button class="li" data-iv="${esc(f)}" style="width:100%;text-align:start">${avatar(f, 28)}<span style="flex:1">${esc(pName(f))}</span><span class="chip">أضفه</span></button>`).join('') || '<p class="mute">كل أصدقائك موجودين فيها، أو ما عندك أصدقاء.</p>');
-    $('#sheet').querySelectorAll('[data-iv]').forEach(b => b.onclick = async () => { b.disabled = true; const { error } = await sb.from('shared_members').insert({ col: cid, member: b.dataset.iv }); toast(error ? 'تعذّرت الإضافة' : 'انضاف ✓', !error); await loadSocial(true); closeSheet(); });
-  };
-}
-function choose(msg, opts) {
-  return new Promise(res => {
-    $('#dlg').innerHTML = `<p>${esc(msg)}</p><div style="display:flex;flex-direction:column;gap:8px">${opts.map(([k, t, cls]) => `<button class="btn ${cls || 'sec'}" data-a="${k}">${esc(t)}</button>`).join('')}<button class="btn sec" data-a="">إلغاء</button></div>`;
-    $('#ov2').hidden = false; $('#dlg').onclick = e => { const a = e.target.closest('[data-a]'); if (!a) return; $('#ov2').hidden = true; res(a.dataset.a); };
-  });
+  toast(`انرسلت ✓ بانتظار قبول ${pName(friend)}`, true); return data.id;
 }
 async function leaveCol(c) {
-  const l = lone(c), sh = c.kind === 'shared', own = c.owner === user.id;
-  const a = await choose(l ? `ما فيها غيرك، فلو حذفتها تروح نهائي. تبي تاخذ نسخة قبل؟` : sh ? `تطلع من "${c.name}"؟ تبقى كاملة عند الباقي. تبي تاخذ نسخة معك؟` : own ? `توقف مشاركة "${c.name}"؟ مجموعتك الأصلية تبقى عندك.` : `تطلع من "${c.name}"؟ ما يروح عليك شي من ألعابك.`,
-    sh ? [['copy', l ? 'خذ نسخة واحذفها' : 'اطلع وخذ نسخة', ' '], ['go', l ? 'احذفها نهائي' : 'اطلع بدون نسخة']] : [['go', own ? 'أوقف المشاركة' : 'خروج', ' ']]);
-  if (!a) return;
-  if (a === 'copy') { const d = await loadShared(c.id, true); if (!d) return toast('تعذّر أخذ النسخة، ما طلعت منها'); await newColFrom(c.name, shGames(c.id), c.look || {}); }
-  if (c.look?.cover && (l || (own && !sh && c.look.cover.includes('/shared/')))) await dropPics(c.look.cover);
+  const own = c.owner === user.id, ms = memOf(c), wait = own && ms.some(m => m.status === 'pending'), dead = own && !ms.some(m => m.status !== 'rejected');
+  if (!(await ask(wait ? `تلغي إرسال "${c.name}"؟ مجموعتك الأصلية ما يصير لها شي.` : dead ? `تحذف "${c.name}" من هنا؟ مجموعتك الأصلية تبقى عندك.` : own ? `توقف مشاركة "${c.name}"؟ مجموعتك الأصلية تبقى عندك.` : `تطلع من "${c.name}"؟ ما يروح عليك شي من ألعابك.`, wait ? 'إلغاء الإرسال' : dead ? 'حذف' : own ? 'أوقف المشاركة' : 'خروج'))) return;
+  if (own && c.look?.cover?.includes('/shared/')) await dropPics(c.look.cover);
   const { data, error } = await sb.rpc('leave_shared', { cid: c.id }); if (error || !data) return toast('تعذّر الخروج');
   const all = { ...(P().looks || {}) }; if (all['s:' + c.id]) { dropPics(all['s:' + c.id].cover?.includes('/shared/') ? '' : all['s:' + c.id].cover); delete all['s:' + c.id]; setPref('looks', all); }
-  S.shared.delete(c.id); F.shared = ''; toast(a === 'copy' ? 'طلعت، ونسختك في كولكشنات ✓' : 'تم ✓', true); await loadSocial(true); render();
+  S.shared.delete(c.id); F.shared = ''; toast('تم ✓', true); await loadSocial(true); render();
 }
 
 /* ---- share outside the app: a link anyone can open, or a picture ---- */
@@ -2033,25 +2124,47 @@ async function publicPage(tok) {
   if (error || !d) { el.innerHTML = `<div class="empty"><p>${error ? 'تعذّر التحميل، تأكد من النت وحدّث الصفحة.' : 'الرابط هذا انوقف أو ما هو صحيح.'}</p></div>${app}`; return; }
   const look = d.look || {}, title = d.title || (d.kind === 'own' ? 'الألعاب اللي أملكها' : 'مرغوباتي'), gs = (d.games || []).map(g => ({ id: g.id, name: g.n, name_ar: g.a, year: g.y, img: g.i, plats: g.p, own: g.o })); document.title = title;
   let q = '';
-  el.innerHTML = `<div class="pubh" style="border-color:${esc(look.color || d.who?.color || '#4cc9f0')}">${look.cover ? `<div class="sqc" style="background-image:url('${esc(look.cover)}')"></div>` : ''}<div><h1>${esc(title)}</h1>${look.desc ? `<p style="margin:0 0 6px">${esc(look.desc)}</p>` : ''}<span class="mute">${esc(d.who?.name || '')} · ${gs.length} لعبة</span></div></div>
+  el.innerHTML = `<div class="pubh" style="border-color:${esc(look.color || d.who?.color || '#4cc9f0')}">${look.cover ? `<div class="sqc" style="${coverCss(look)}"></div>` : ''}<div><h1>${esc(title)}</h1>${look.desc ? `<p style="margin:0 0 6px">${esc(look.desc)}</p>` : ''}<span class="mute">${esc(d.who?.name || '')} · ${gs.length} لعبة</span></div></div>
     <input type="search" id="pq" placeholder="ابحث…" autocomplete="off" style="margin-bottom:12px"><div class="grid" id="pgr"></div>${app}`;
   const draw = () => { const l = gs.filter(g => !q || g.name.toLowerCase().includes(q) || normAr(g.name_ar).includes(normAr(q) || '\u0000')); $('#pgr').innerHTML = l.map(g => { const im = crop(g.img), c = `<div class="card"><div class="im" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b>${g.name_ar ? `<span class="ar">${esc(g.name_ar)}</span>` : ''}${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}${g.own?.length ? `<div class="tg">${g.own.map(ownBadge).join('')}</div>` : ''}</div></div>`; return g.own?.length ? `<div class="frame" style="${frameStyle(g)}">${c}</div>` : c; }).join('') || '<p class="mute">ما فيه ألعاب.</p>'; };
   $('#pq').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); }; draw();
 }
+const BAN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></svg>';
+function sharedRows(c) { // one entry per game, with everyone who has it
+  const seen = new Map(), order = [c.owner, ...memOf(c).map(m => m.member)];
+  for (const it of S.shared.get(c.id)?.items || []) { const k = it.row.id; if (!seen.has(k)) seen.set(k, { row: it.row, by: new Set() }); seen.get(k).by.add(it.by); }
+  return [...seen.values()].map(x => ({ row: x.row, by: [...x.by].sort((a, b) => order.indexOf(a) - order.indexOf(b)) }));
+}
+/* games I marked "not wanted"; a game I later add myself counts as wanted again */
+const hiddenIn = c => { if (c.kind !== 'merge' || !user) return []; const no = new Set(noOf(c.id, user.id)); return sharedRows(c).filter(x => no.has(String(x.row.id)) && !x.by.includes(user.id)); };
+async function setNo(cid, gid, on) {
+  const q = on ? sb.from('col_no').insert({ col: cid, game: String(gid) }) : sb.from('col_no').delete().eq('col', cid).eq('user_id', user.id).eq('game', String(gid));
+  const { error } = await q; if (error && !/duplicate/i.test(error.message)) { toast('تعذّر الحفظ'); return false; }
+  S.no = S.no.filter(x => !(x.col === cid && x.user_id === user.id && x.game === String(gid))); if (on) S.no.push({ col: cid, user_id: user.id, game: String(gid) });
+  return true;
+}
+const colorOf = id => S.profs.get(id)?.color || '#4cc9f0';
+const rgb = h => [1, 3, 5].map(i => parseInt(String(h).slice(i, i + 2), 16) || 0);
+function splitFrame(ids) { // equal bands from top to bottom; a white line between colours that look alike
+  const n = ids.length, st = [];
+  ids.forEach((id, i) => { const c = colorOf(id), a = i * 100 / n, b = (i + 1) * 100 / n; const near = i && Math.hypot(...rgb(c).map((v, j) => v - rgb(colorOf(ids[i - 1]))[j])) < 70; if (near) st.push(`#fff ${a - 1}% ${a + 1}%`); st.push(`${esc(c)} ${near ? a + 1 : a}% ${b}%`); });
+  return `linear-gradient(${st.join(',')})`;
+}
 function sharedView() {
-  const c = S.cols.find(x => x.id === F.shared); if (!c) { F.shared = ''; return render(); }
-  const data = S.shared.get(c.id);
-  if (!data) { $('#grid').innerHTML = ''; $('#empty').hidden = false; $('#empty').innerHTML = '<p>جاري التحميل…</p>'; loadShared(c.id).then(v => { if (F.shared !== c.id) return; if (v) render(); else $('#empty').innerHTML = '<p>تعذّر التحميل.</p>'; }); return; }
-  const seen = new Map();
-  for (const it of data.items) if (!S.hideBy.has(it.by)) { const k = it.row.id; if (!seen.has(k)) seen.set(k, { row: it.row, by: new Set() }); seen.get(k).by.add(it.by); }
-  const list = [...seen.values()].filter(x => matchQ(x.row));
-  $('#count').textContent = `${list.length} لعبة · ${KIND_LBL[c.kind]}`;
-  $('#grid').innerHTML = list.map(({ row, by }) => {
-    const card = catCard(row).replace('<button class="card"', `<button class="card" style="outline:2px solid ${esc((S.profs.get([...by][0]) || {}).color || '#4cc9f0')};outline-offset:-2px"`);
-    const marks = [...by].map(id => `<span class="orig ${id === c.owner ? '' : 'b'}">${avatar(id, 26)}</span>`).join('');
-    return card.replace(/<\/button>$/, marks + '</button>');
+  const c = S.cols.find(x => x.id === F.shared); if (!c || inMy(c) === 'pending') { F.shared = ''; F.colsTab = 'fr'; return render(); }
+  if (!S.shared.has(c.id)) { $('#grid').innerHTML = ''; $('#empty').hidden = false; $('#empty').innerHTML = '<p>جاري التحميل…</p>'; loadShared(c.id).then(v => { if (F.shared !== c.id) return; if (v) render(); else $('#empty').innerHTML = '<p>تعذّر التحميل.</p>'; }); return; }
+  const hid = new Set(hiddenIn(c).map(x => x.row.id)), all = sharedRows(c), merged = c.kind === 'merge';
+  const list = all.map(x => ({ ...x, by: x.by.filter(id => !S.hideBy.has(id)), mine: x.by.includes(user?.id) })).filter(x => x.by.length && !hid.has(x.row.id) && matchQ(x.row));
+  $('#count').textContent = `${all.length} لعبة · ${KIND_LBL[c.kind]}`;
+  $('#grid').className = 'grid' + (list.some(x => x.by.length > 1) ? ' mgs' : '');
+  $('#grid').innerHTML = list.map(({ row, by, mine }) => {
+    const k = String(row.id), nos = merged ? S.no.filter(x => x.col === c.id && x.game === k && x.user_id !== user?.id && !by.includes(x.user_id) && memOf(c).concat({ member: c.owner }).some(m => m.member === x.user_id)) : [];
+    const extra = (merged && !mine ? `<span class="nob" data-no="${esc(k)}" title="غير مرغوبة" aria-label="غير مرغوبة">${BAN}</span>` : '')
+      + (nos.length ? `<span class="nomk">${nos.map(x => `<span class="nom" title="${esc(pName(x.user_id))} ما يبيها">${avatar(x.user_id, 26)}<u>${BAN}</u></span>`).join('')}</span>` : '');
+    if (by.length > 1) return `<div class="mg" style="background:${splitFrame(by)}"><div class="avm t">${avatar(by[0], 32)}</div>${catCard(row).replace(/<\/button>$/, extra + '</button>')}<div class="avm b">${by.slice(1).map(id => avatar(id, 32)).join('')}</div></div>`;
+    return catCard(row).replace('<button class="card"', `<button class="card" style="outline:2px solid ${esc(colorOf(by[0]))};outline-offset:-2px"`).replace(/<\/button>$/, `<span class="orig">${avatar(by[0], 26)}</span>${extra}</button>`);
   }).join('');
-  $('#empty').hidden = !!list.length; if (!list.length) $('#empty').innerHTML = '<p>المجموعة فاضية.</p>';
+  $('#empty').hidden = !!list.length; if (!list.length) $('#empty').innerHTML = all.length ? '<p>ما فيه ألعاب تطابق.</p>' : '<p>المجموعة فاضية.</p>';
 }
 /* a friend's collection, opened from their profile */
 function friendColSheet(uid, col, games) {
@@ -2059,20 +2172,12 @@ function friendColSheet(uid, col, games) {
     $('#sheet').innerHTML = head(esc(col.name)) + `<div class="sq" style="width:170px;margin:0 auto 12px;border-color:${esc(col.color || '#33384d')}">${backdrop('f:' + col.id, col, games)}<div class="sh2"></div><div class="sqt"><b>${esc(col.name)}</b><span>${games.length} لعبة · ${esc(pName(uid))}</span></div></div>
       ${col.desc ? `<p class="mute">${esc(col.desc)}</p>` : ''}<button class="btn" id="fcC" style="width:100%">نسخ المجموعة</button><div class="mini">${games.map(g => catCard(normRow(g))).join('') || '<span class="mute">فاضية.</span>'}</div>`;
     remember(games.map(normRow).filter(r => typeof r.id === 'number' && !rowCache.has(r.id)));
-    $('#fcC').onclick = () => { setClip(col.name, games); closeSheet(); setView('lib'); F.tab = 'cols'; F.col = F.shared = ''; render(); };
+    $('#fcC').onclick = () => { setClip(col.name, games); closeSheet(); setView('lib'); F.tab = 'cols'; F.colsTab = 'me'; F.col = F.shared = ''; render(); };
     $('#sheet').querySelectorAll('[data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
   };
 }
 
 /* profile pages */
-function colSrcOptions() { return [['own', 'أملكها'], ['wish', 'مرغوبة'], ['all', 'كل ألعابي'], ...live(db.cols).sort(sortAr).map(c => [c.id, c.name])]; }
-async function pickSrc(title) {
-  return new Promise(res => {
-    $('#dlg').innerHTML = `<p>${esc(title)}</p><div class="pf">${colSrcOptions().map(([k, n]) => `<button class="chip" data-src="${esc(k)}">${esc(n)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sec" data-a="n">إلغاء</button></div>`;
-    $('#ov2').hidden = false;
-    $('#dlg').onclick = e => { const b = e.target.closest('[data-src],[data-a]'); if (!b) return; $('#ov2').hidden = true; res(b.dataset.src || ''); };
-  });
-}
 const PRIV = { all: 'الكل', friends: 'الأصدقاء بس', me: 'أنا بس' };
 function profileSheet(uid) {
   let lib = null, tab = 'all', loading = false;
@@ -2087,9 +2192,9 @@ function profileSheet(uid) {
     const incoming = S.friends.filter(f => f.addressee === user.id && f.status === 'pending').map(f => f.requester);
     const lsIn = S.lshares.filter(x => x.addressee === user?.id && x.status === 'pending');
     const outgoing = S.friends.filter(f => f.requester === user.id && f.status === 'pending').map(f => f.addressee);
-    const mergeInv = S.members.filter(m => m.member === user.id && !m.src_col).map(m => S.cols.find(c => c.id === m.col && c.kind === 'merge')).filter(Boolean);
+    const inv = invites().length;
     $('#sheet').innerHTML = head(mine ? 'ملفي' : esc(pName(uid))) + `
-      <div class="li" style="gap:14px">${mine ? `<div class="avbig" id="avb">${avatar(uid, 96)}${p.avatar ? `<span class="trash" id="avd" title="حذف الصورة"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>${'<span class="pen" id="avp" hidden title="تعديل"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>'}` : '<label class="plus" title="أضف صورة">＋<input type="file" id="avf" accept="image/*" hidden></label>'}</div>` : avatar(uid, 64)}<div style="flex:1"><b style="font-size:18px">${esc(pName(uid))}</b><div class="mute" dir="ltr" style="text-align:end">${p.username ? '@' + esc(p.username) : ''}</div></div></div>
+      <div class="li" style="gap:14px">${mine ? `<div class="avbig" id="avb">${avatar(uid, 96)}${p.avatar ? `<span class="trash" id="avd" title="حذف الصورة"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>${'<span class="pen" id="avp" hidden title="تعديل"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>'}` : '<button class="plus" id="avf" title="أضف صورة">＋</button>'}</div>` : avatar(uid, 64)}<div style="flex:1"><b style="font-size:18px">${esc(pName(uid))}</b><div class="mute" dir="ltr" style="text-align:end">${p.username ? '@' + esc(p.username) : ''}</div></div></div>
       ${!mine && lib?.hidden ? '<p class="mute">ملفه خاص، أو لازم تكونون أصدقاء عشان تشوفه.</p>' : `
       <div class="stats"><div><b>${cnt(g => g.st === 'done')}</b><span>أنهاها</span></div><div><b>${cnt(g => g.st === 'drop')}</b><span>سحب عليها</span></div><div><b>${cnt(g => g.st === 'play')}</b><span>باقي ما خلصها</span></div><div><b>${cnt(() => true)}</b><span>كل ألعابه</span></div><div><b>${cnt(g => g.wish)}</b><span>المرغوبة</span></div><div><b>${cnt(g => g.own?.length)}</b><span>المملوكة</span></div></div>
       ${mine ? '' : `<div class="blk"><div class="pf">${TABS.map(([k, n]) => `<button class="chip ${tab === k ? 'on' : ''}" data-ptab="${k}">${n}</button>`).join('')}</div>
@@ -2101,7 +2206,7 @@ function profileSheet(uid) {
         : rel === 'got' ? '<button class="btn sm" id="acc">قبول الصداقة</button><button class="btn sec sm" id="unf">رفض</button>'
         : '<button class="btn sm" id="addf">إضافة صديق</button>'}</div>`}
       ${mine ? `
-      ${mergeInv.length ? `<div class="blk rv"><h3>دعوات دمج</h3>${mergeInv.map(c => `<div class="li"><span style="flex:1">${avatar(c.owner, 22)} ${esc(pName(c.owner))} يبي يدمج "${esc(c.name)}"</span><button class="btn sm" data-joinm="${esc(c.id)}">اختر مجموعتي</button><button class="btn sec sm" data-leavem="${esc(c.id)}">رفض</button></div>`).join('')}</div>` : ''}
+      ${inv ? `<button class="own-opt" id="goInv"><span class="ic" style="background:#ffc53d;font-size:24px">👥</span><span style="flex:1"><b>عندك ${inv === 1 ? 'مجموعة مرسلة' : inv + ' مجموعات مرسلة'} لك</b><br><span class="mute">شوفها واقبل أو ارفض</span></span></button>` : ''}
       ${lsIn.length ? `<div class="blk rv"><h3>طلبات مشاركة</h3>${lsIn.map(x => `<div class="li" style="flex-wrap:wrap"><span style="flex:1;min-width:60%">${avatar(x.requester, 24)} ${esc(pName(x.requester))} يبي يشاركك ${x.what === 'own' ? 'ألعابه المملوكة' : 'مرغوباته'}${relation(x.requester) === 'friend' ? '' : '، وأرسل لك طلب صداقة عشانها'}</span><button class="btn sm" data-lsin="all|${esc(x.requester)}|${x.what}">قبول${relation(x.requester) === 'friend' ? '' : ' الكل'}</button>${relation(x.requester) === 'got' ? `<button class="btn sec sm" data-lsin="fr|${esc(x.requester)}|${x.what}">صداقة بس</button>` : ''}<button class="btn sec sm" data-lsin="no|${esc(x.requester)}|${x.what}">رفض</button></div>`).join('')}</div>` : ''}
       ${incoming.filter(id => !lsIn.some(x => x.requester === id)).length ? `<div class="blk rv"><h3>طلبات صداقة</h3>${incoming.filter(id => !lsIn.some(x => x.requester === id)).map(id => `<div class="li"><span style="flex:1">${avatar(id, 24)} ${esc(pName(id))}</span><button class="btn sm" data-accf="${esc(id)}">قبول</button><button class="btn sec sm" data-decf="${esc(id)}">رفض</button></div>`).join('')}</div>` : ''}
       <div class="blk"><h3>أصدقائي</h3>${friendIds().map(id => `<button class="li" data-openp="${esc(id)}" style="width:100%;text-align:start">${avatar(id, 30)}<span style="flex:1">${esc(pName(id))}</span>›</button>`).join('') || '<span class="mute">ما عندك أصدقاء للحين.</span>'}
@@ -2140,8 +2245,7 @@ function profileSheet(uid) {
     s.querySelector('#acc')?.addEventListener('click', () => accept(uid));
     s.querySelectorAll('[data-accf]').forEach(b => b.onclick = () => accept(b.dataset.accf));
     s.querySelectorAll('[data-decf]').forEach(b => b.onclick = () => unfriend(b.dataset.decf));
-    s.querySelectorAll('[data-joinm]').forEach(b => b.onclick = async () => { const src = await pickSrc('أي مجموعة من عندك تندمج معها؟'); if (!src) return; const { error } = await sb.from('shared_members').update({ src_col: src }).eq('col', b.dataset.joinm).eq('member', user.id); toast(error ? 'تعذّر الحفظ' : 'اندمجت المجموعتين'); S.shared.delete(b.dataset.joinm); loadSocial(true); });
-    s.querySelectorAll('[data-leavem]').forEach(b => b.onclick = async () => { await sb.from('shared_members').delete().eq('col', b.dataset.leavem).eq('member', user.id); loadSocial(true); });
+    s.querySelector('#goInv')?.addEventListener('click', () => { closeSheet(); if (view !== 'lib') setView('lib'); F.tab = 'cols'; F.colsTab = 'fr'; F.col = F.shared = ''; render(); });
     const usf = s.querySelector('#usf');
     if (usf) usf.onsubmit = async e => {
       e.preventDefault(); const q = e.target.q.value.trim().replace(/[^A-Za-z0-9_.\u0600-\u06FF ]/g, ''); if (!q) return;
@@ -2155,7 +2259,7 @@ function profileSheet(uid) {
       const link = location.origin + location.pathname + '?invite=' + data;
       try { await navigator.clipboard.writeText(link); toast('انسخ الرابط، أرسله لصديقك'); } catch { await promptText('انسخ الرابط: ' + link); }
     });
-    s.querySelector('#avf')?.addEventListener('change', e => { const f = e.target.files[0]; if (f) openSheet(avatarEditor(f), true); });
+    s.querySelector('#avf')?.addEventListener('click', e => { e.stopPropagation(); openSheet(picSource(f => setTimeout(() => openSheet(avatarEditor(f), true)), g => setTimeout(() => openSheet(avatarEditor(picUrl(g), true), true))), true); });
     s.querySelector('#avd')?.addEventListener('click', async e => { e.stopPropagation(); if (!(await ask('تحذف صورتك؟', 'حذف'))) return; const { error } = await sb.from('profiles').update({ avatar: null }).eq('id', user.id); if (error) return toast('تعذّر الحذف'); dropPics(`/avatars/${user.id}/avatar.jpg`, `/avatars/${user.id}/orig.jpg`); toast('تم الحفظ ✓', true); loadSocial(true); });
     s.querySelector('#avb')?.addEventListener('click', e => { const pen = $('#avp'); if (!pen || e.target.closest('#avd')) return; if (e.target.closest('#avp')) return openSheet(avatarEditor([p.avatar.replace(/avatar\.jpg.*$/, 'orig.jpg?v=' + now()), p.avatar]), true); pen.hidden = !pen.hidden; });
     const pf = s.querySelector('#pf2');
@@ -2174,7 +2278,7 @@ $('#meBtn').onclick = () => openSheet(profileSheet(user?.id));
 $('#acct').onclick = () => openSheet(settingsSheet);
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ov2').hidden) $('#ov2').hidden = true; else if (!$('#ov').hidden) back(); } });
 $('#q').oninput = e => { F.q = e.target.value; renderGrid(); };
-$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; F.tab = b.dataset.tab; F.move = null; F.mine = ''; F.col = ''; F.shared = ''; F.open = true; render(); scrollTo(0, 0); };
+$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; F.tab = b.dataset.tab; F.move = null; F.mine = ''; F.col = ''; F.shared = ''; F.open = true; if (F.tab === 'cols') loadSocial(); render(); scrollTo(0, 0); };
 const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
 $('#chips').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -2185,11 +2289,11 @@ $('#chips').onclick = e => {
   if (b.id === 'sizeBtn') { F.size = F.size === 'c' ? 't' : 'c'; setPref('cardSize', F.size); return render(); }
   if (b.id === 'clearF') { F.tri.clear(); return render(); }
   if (b.id === 'openF') { F.open = true; openedAt = now(); return renderChips(); }
-  if (b.id === 'moveGo') { F.move = { kind: 'st', st: '', cols: new Set() }; F.moved.clear(); return render(); }
-  if (b.id === 'moveEnd') { F.move = null; F.moved.clear(); return render(); }
-  if (d.mk) { F.move.kind = d.mk; F.moved.clear(); return render(); }
-  if (d.mst) { F.move.st = F.move.st === d.mst ? '' : d.mst; F.moved.clear(); return render(); }
-  if (d.mcol) { tog(F.move.cols, d.mcol); return renderChips(); }
+  if (b.id === 'moveGo') { F.move = { kind: 'st', st: '', cols: new Set() }; F.moved.clear(); F.mvc.clear(); return render(); }
+  if (b.id === 'moveEnd') { F.move = null; F.moved.clear(); F.mvc.clear(); return render(); }
+  if (d.mk) { F.move.kind = d.mk; F.moved.clear(); F.mvc.clear(); return render(); }
+  if (d.mst) { F.move.st = F.move.st === d.mst ? '' : d.mst; F.moved.clear(); F.mvc.clear(); return render(); }
+  if (d.mcol) { tog(F.move.cols, d.mcol); F.mvc.clear(); return render(); }
   if (d.tile) { F.mine = d.tile; F.ownWho = 'me'; F.ownP = ''; F.ownA = ''; return render(); }
   if (d.st !== undefined) { F.st = F.st === d.st ? '' : d.st; return render(); }
   if (b.id === 'mineBack') { F.mine = ''; return render(); }
@@ -2199,18 +2303,17 @@ $('#chips').onclick = e => {
   if (d.ws) { F.wishSort = d.ws; return render(); }
   if (b.id === 'lsManage') { if (!user) return toast('سجّل دخولك أول'); return openSheet(lsManageSheet(F.mine)); }
   if (b.id === 'colBack') { F.col = F.shared = ''; return render(); }
+  if (d.ctab) { F.colsTab = d.ctab; render(); return scrollTo(0, 0); }
   if (b.id === 'colAdd') return openSheet(addFromHub(F.col));
   if (b.id === 'colEdit') return openSheet(colEditor(F.col));
   if (b.id === 'colShare') { if (!user) return toast('سجّل دخولك أول'); return openSheet(shareMenu(F.col)); }
   if (b.id === 'colCopy') { setClip(db.cols[F.col].name, colGames(F.col)); return renderChips(); }
   if (b.id === 'clipX') { clip = null; return renderChips(); }
-  if (b.id === 'clipGo') { b.disabled = true; const c = F.shared; (async () => { if (c) await pasteShared(c); else if (F.col) await pasteInto(F.col); else { const k = clip; F.col = await newColFrom(k.name, k.games); clip = null; toast('انسوت المجموعة ✓', true); } render(); })(); return; }
+  if (b.id === 'clipGo') { b.disabled = true; (async () => { if (F.col) await pasteInto(F.col); else { const k = clip; F.col = await newColFrom(k.name, k.games); clip = null; toast('انسوت المجموعة ✓', true); } render(); })(); return; }
   if (F.shared) {
     const c = S.cols.find(x => x.id === F.shared); if (!c) return;
     if (d.hideby) { tog(S.hideBy, d.hideby); return render(); }
     if (b.id === 'shRef') return loadShared(c.id, true).then(() => render());
-    if (b.id === 'shAdd') return openSheet(addFromHub(c.id, true));
-    if (b.id === 'shInv') return openSheet(inviteSheet(c.id));
     if (b.id === 'shOut') return openSheet(outSheet('shared', c.id, c.name, () => shGames(c.id), c.look || {}));
     if (b.id === 'shCopy') { setClip(c.name, shGames(c.id)); return renderChips(); }
     if (b.id === 'shLook') return openSheet(lookEditor({ sh: c.id }));
@@ -2230,7 +2333,9 @@ $('#grid').onclick = async e => {
   if (e.target.closest('#newCol2')) return openSheet(colEditor(''));
   const sq = e.target.closest('[data-col]'); if (sq && sq.classList.contains('sq')) { F.col = sq.dataset.col; render(); return scrollTo(0, 0); }
   const sc = e.target.closest('[data-scol]'); if (sc) { F.shared = sc.dataset.scol; loadShared(F.shared, true).then(() => F.shared && render()); render(); return scrollTo(0, 0); }
-  const cr = e.target.closest('[data-crow]'); if (cr) return openSheet(catSheet(+cr.dataset.crow));
+  { const y = e.target.closest('[data-invyes],[data-invno],[data-invsee]'); if (y) { const x = y.dataset; if (x.invsee) return openSheet(inviteView(x.invsee)); return answerInvite(x.invyes || x.invno, !!x.invyes); } }
+  { const n = e.target.closest('[data-no]'); if (n) { const cid = F.shared; if (await setNo(cid, n.dataset.no, true)) { toast('غير مرغوبة. تلقاها في إعدادات المجموعة'); render(); } return; } }
+  const cr = e.target.closest('[data-crow]'); if (cr) return typeof rowCache.get(+cr.dataset.crow)?.id === 'number' ? openSheet(catSheet(+cr.dataset.crow)) : toast('لعبة مضافة يدوي، ما لها صفحة');
   if (F.move && F.tab === 'hub') {
     const c = e.target.closest('[data-game]'); if (!c) return; const g = db.games[c.dataset.game];
     if (F.move.kind === 'st') {
@@ -2239,8 +2344,9 @@ $('#grid').onclick = async e => {
       touch(g); save(); return renderGrid();
     }
     if (!F.move.cols.size) return toast('شغّل مجموعة أول');
-    g.cols = [...new Set([...(g.cols || []), ...F.move.cols])]; touch(g); save();
-    const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = '✓'; c.append(mk); setTimeout(() => mk.remove(), 700);
+    if (F.mvc.has(g.id)) { const x = F.mvc.get(g.id); g.cols = (g.cols || []).filter(v => !x.includes(v)); F.mvc.delete(g.id); }
+    else { const x = [...F.move.cols].filter(v => !(g.cols || []).includes(v)); if (!x.length) return toast('موجودة فيها من قبل'); g.cols = [...(g.cols || []), ...x]; F.mvc.set(g.id, x); }
+    touch(g); save(); renderGrid();
     return;
   }
   const w = e.target.closest('[data-qwish]'); if (w) { const g = db.games[w.dataset.qwish]; setWish(g, !g.wish); toast(g.wish ? 'انضافت لمرغوبة' : 'انشالت من مرغوبة'); return render(); }
@@ -2326,17 +2432,35 @@ function catPrefSheet() {
   s.querySelector('#cxReset')?.addEventListener('click', () => { setPref('catObs', false); put([]); });
 }
 
-function catCard(r, why) {
-  const img = crop(r.thumb || r.img);
-  return `<button class="card" data-crow="${r.id}">
+/* games added in this visit: a tap on the green mark takes them back out */
+const FRESH = new Set();
+const untouched = g => !g.st && !g.cols?.length && !g.tags?.length && !g.note;
+function dropFresh(g) { FRESH.delete(g.rawg); g.d = 1; g.wish = false; g.own = []; g.st = undefined; touch(g); save(); }
+function catCard(r, why, quick) {
+  const img = crop(r.thumb || r.img), g = inLib(r) && db.games['r' + r.id];
+  return `<button class="card${quick ? ' hasadd' : ''}" data-crow="${esc(r.id)}">
     <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(r.name)}</div>
+    ${quick ? `<span class="ce"><span class="cadd ${g ? 'on' : ''}" data-cadd="${esc(r.id)}" role="button" aria-label="${g ? 'في المركز' : 'أضف للمركز'}">${g ? '✓' : '＋'}</span></span>` : ''}
+    ${quick && g ? `<span class="qa r"><span class="${g.wish ? 'wish' : ''}" data-cwish="${esc(r.id)}" title="مرغوبة">${g.wish ? '♥' : '♡'}</span><span data-cown="${esc(r.id)}" title="أملكها">${OWN_SVG(g.own?.length ? '#4cc9f0' : '#fff', !!g.own?.length)}</span></span>` : ''}
     <div class="bd"><b>${esc(r.name)}</b>${r.name_ar ? `<span class="ar">${esc(r.name_ar)}</span>` : ''}${ourBadge(r.id)}${scores(r)}
-    ${why ? `<span class="why">${esc(why)}</span>` : ''}${inLib(r) ? '<span class="inlib">✓ في مكتبتك</span>' : r.year ? `<span class="mute">${esc(r.year)}</span>` : ''}</div></button>`;
+    ${why ? `<span class="why">${esc(why)}</span>` : ''}${g ? '<span class="inlib">✓ في مكتبتك</span>' : r.year ? `<span class="mute">${esc(r.year)}</span>` : ''}</div></button>`;
 }
-const gridOf = (list, whyFn) => list.length ? `<div class="grid">${list.slice(0, C.lim).map(r => catCard(r, whyFn && whyFn(r))).join('')}</div>${list.length > C.lim ? `<div class="blk"><button class="btn sec" id="catMore" style="width:100%">عرض المزيد (${list.length - C.lim})</button></div>` : ''}` : '<div class="empty"><p>ما فيه ألعاب هنا.</p></div>';
+/* taps on the small buttons of a catalog card; only that card is redrawn so the list stays in place */
+async function cardQuick(e) {
+  const b = e.target.closest('[data-cadd],[data-cwish],[data-cown]'); if (!b) return false;
+  const id = +(b.dataset.cadd || b.dataset.cwish || b.dataset.cown), r = rowCache.get(id), el = b.closest('.card'), g = db.games['r' + id]; if (!r || !el) return true;
+  const redo = () => { el.outerHTML = catCard(r, el.querySelector('.why')?.textContent, true); };
+  if (b.dataset.cown) { openSheet(ownSheet('r' + id), !$('#ov').hidden); return true; }
+  if (b.dataset.cwish) { setWish(g, !g.wish); toast(g.wish ? 'انضافت لمرغوبة' : 'انشالت من مرغوبة'); redo(); return true; }
+  if (!inLib(r)) { FRESH.add(id); await addGame(r); toast('انضافت للمركز ✓', true); redo(); }
+  else if (FRESH.has(id) && untouched(g)) { dropFresh(g); toast('طلعت من المركز'); redo(); }
+  else openSheet(gameSheet('r' + id), !$('#ov').hidden);
+  return true;
+}
+const gridOf = (list, whyFn) => list.length ? `<div class="grid">${list.slice(0, C.lim).map(r => catCard(r, whyFn && whyFn(r), true)).join('')}</div>${list.length > C.lim ? `<div class="blk"><button class="btn sec" id="catMore" style="width:100%">عرض المزيد (${list.length - C.lim})</button></div>` : ''}` : '<div class="empty"><p>ما فيه ألعاب هنا.</p></div>';
 
 function suggestions() {
-  const mine = live(db.games).filter(g => g.rawg);
+  const mine = live(db.games).filter(g => g.rawg && !FRESH.has(g.rawg)); // games added right now keep their place in the list
   if (!mine.length) return { list: [], names: {} };
   const w = new Map(), names = {};
   for (const g of mine) for (const k of gSlugs(g)) w.set(k, (w.get(k) || 0) + 1);
@@ -2345,7 +2469,7 @@ function suggestions() {
   const skip = new Set(['t:singleplayer', 't:steam-achievements', 't:full-controller-support', 't:steam-cloud', 't:steam-trading-cards', 't:partial-controller-support', 't:steam-leaderboards', 't:steam-workshop', 't:controller-support']);
   const scored = [];
   for (const r of vis()) {
-    if (inLib(r)) continue;
+    if (inLib(r) && !FRESH.has(r.id)) continue;
     const s = gSlugs(r); if (!s.size) continue;
     let sc = 0; const hits = [];
     for (const k of s) { if (skip.has(k)) continue; const v = w.get(k); if (v) { const x = v * (k[0] === 'g' ? 2 : 1); sc += x; hits.push([k, x]); } }
@@ -2475,8 +2599,9 @@ function catSheet(id) {
       ${img ? `<div class="hero" style="background-image:url('${esc(crop(img))}')"></div>` : ''}
       ${r.name_ar ? `<div style="color:var(--acc2)">${esc(r.name_ar)}</div>` : ''}
       <div class="mute">${[r.year, (r.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
-      ${scoreBox(r)}
-      <div id="social"></div>${sharedChips(r.id)}
+      ${scoreBox(r, r.id)}
+      <div id="social"></div>
+      ${stateBlock()}${colsBlock()}
       <div class="blk row"><button class="btn" data-add="${r.id}" style="flex:1">أضف لمكتبتي</button><button class="btn sec" id="cWish">♡</button><button class="btn sec" id="cOwn" title="أملكها">${OWN_SVG('#fff', false)}</button><button class="btn sec" id="hideG">إخفاء</button></div>
       ${r.descr ? `<div class="blk"><div class="desc" dir="auto">${esc(r.descr)}</div></div>` : asked ? '' : '<p class="mute">جاري تحميل التفاصيل…</p>'}
       ${gens.length ? `<div class="blk"><h3>التصنيف</h3><div class="row">${gens.map(g => `<button class="chip" data-sg="${esc(g.s)}" data-l="${esc(trName(g))}">${esc(trName(g))}</button>`).join('')}</div></div>` : ''}
@@ -2485,8 +2610,12 @@ function catSheet(id) {
       ${r.slug ? `<div class="blk"><a href="https://rawg.io/games/${esc(r.slug)}" target="_blank" rel="noopener">صفحة اللعبة في RAWG</a></div>` : ''}`;
     bindRows($('#sheet'), false);
     $('#hideG').onclick = () => { hideGame(r.id, r.name); back(); };
-    socialBlock(r.id, $('#social')); bindSharedChips($('#sheet'), r.id);
-    $('#cWish').onclick = async () => { const gid = await addGame(r); setWish(db.games[gid], true); toast('انضافت لمرغوبة'); refresh(); };
+    socialBlock(r.id, $('#social'));
+    const put = async (label, f) => { FRESH.add(r.id); const g = db.games[await addGame(r)]; if (f(g) === false) return; touch(g); save(); toast(`انضافت للمركز و${label} ✓`, true); refresh(); };
+    $('#sheet').querySelectorAll('[data-gst]').forEach(b => b.onclick = () => put(`صارت "${STAT[b.dataset.gst][0]}"`, g => { g.st = b.dataset.gst; }));
+    $('#sheet').querySelectorAll('[data-gcol]').forEach(b => b.onclick = () => put(`لمجموعة ${colName(b.dataset.gcol)}`, g => { g.cols = [...new Set([...(g.cols || []), b.dataset.gcol])]; }));
+    $('#newCol').onsubmit = e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; put(`لمجموعة ${n}`, g => { const c = ensureCol(n); g.cols = [...new Set([...(g.cols || []), c])]; }); };
+    $('#cWish').onclick = async () => { FRESH.add(r.id); const gid = await addGame(r); setWish(db.games[gid], true); toast('انضافت لمرغوبة'); refresh(); };
     $('#cOwn').onclick = () => openSheet(ownSheet(null, r), true);
     $('#sheet').querySelectorAll('[data-sg],[data-st]').forEach(b => b.onclick = () => openSheet(browseSheet(b.dataset.sg ? 'genres' : 'tags', b.dataset.sg || b.dataset.st, b.dataset.l), true));
     if (!asked && user && (!r.descr || !r.meta?.developers || !r.scored)) {
@@ -2501,7 +2630,7 @@ function setView(v) {
   $('#libView').hidden = v !== 'lib'; $('#catView').hidden = v !== 'cat';
   document.querySelectorAll('#bnav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
   scrollTo(0, 0);
-  if (v === 'cat') loadCatalog(); else render();
+  FRESH.clear(); if (v === 'cat') loadCatalog(); else render();
 }
 $('#bnav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); };
 $('#ctabs').onclick = e => { const b = e.target.closest('[data-ct]'); if (!b) return; C.tab = b.dataset.ct; C.pick = null; C.q = ''; $('#cq').value = ''; C.lim = 60; drawCat(); };
@@ -2512,6 +2641,7 @@ $('#cqBtn').onclick = () => openSheet(rawgSheet({ q: $('#cq').value.trim() }));
 $('#cq').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 $('#catMain').onclick = e => {
   const t = e.target, b = t.closest('button'); if (!b) return;
+  if (t.closest('[data-cadd],[data-cwish],[data-cown]')) return cardQuick(e);
   const d = b.dataset;
   if (d.crow) return openSheet(catSheet(+d.crow));
   if (b.id === 'catMore') { C.lim += 60; return drawCat(); }
