@@ -64,7 +64,7 @@ end $$;
 -- moderators can remove anyone's review or community hashtag
 create table if not exists public.mods (user_id uuid primary key references auth.users(id) on delete cascade);
 alter table public.mods enable row level security;
-insert into public.mods values ('fcc72642-11ff-4edc-90b4-5481e6b64000') on conflict do nothing;
+insert into public.mods select id from auth.users where id = 'fcc72642-11ff-4edc-90b4-5481e6b64000' on conflict do nothing;
 create or replace function public.is_mod() returns boolean language sql stable security definer set search_path = public as $$
   select exists (select 1 from mods where user_id = auth.uid());
 $$;

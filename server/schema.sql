@@ -13,6 +13,7 @@ create table if not exists public.games (
   descr text,
   created_at timestamptz default now()
 );
+alter table public.games add column if not exists slug text, add column if not exists meta jsonb default '{}'::jsonb;
 create index if not exists games_name_trgm on public.games using gin (name gin_trgm_ops);
 create index if not exists games_name_ar_trgm on public.games using gin (name_ar gin_trgm_ops);
 alter table public.games enable row level security;

@@ -254,9 +254,10 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
 <header>
   <div class="top">
     <h1>القاعدة<small id="catCount">ألعاب كل المستخدمين</small></h1>
+    <button class="ib" id="catPref" aria-label="وش يظهر لي" title="وش يظهر لي"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></button>
     <button class="ib" id="catReload" aria-label="تحديث"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
   </div>
-  <div class="sbar"><input id="cq" type="search" placeholder="ابحث في القاعدة بالعربي أو الإنجليزي…" autocomplete="off"></div>
+  <div class="sbar"><input id="cq" type="search" placeholder="ابحث في القاعدة بالعربي أو الإنجليزي…" autocomplete="off"><div class="gos" id="cqGo" hidden><small>ما لقيتها؟</small><button id="cqBtn">ابحث</button></div></div>
   <div class="tabs" id="ctabs">
     <button data-ct="sug" class="on">اقتراحات</button>
     <button data-ct="gen">التصنيفات</button>
@@ -266,6 +267,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
 </header>
 <main id="catMain"></main>
 </section>
+<div class="pub" id="pubView" hidden></div>
 <nav class="bnav" id="bnav">
   <button data-view="cat"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>القاعدة</button>
   <button data-view="lib" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15 12h.01M18 14h.01"/></svg>مكتبتي</button>
@@ -296,6 +298,45 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
 .toast[hidden]{display:none}
 .dlg p{margin:0 0 14px}
 a{color:var(--acc2)}
+</style>
+<style>
+/* update 7 */
+.card{padding:0}
+.stb{border:0;border-radius:0;box-shadow:none;width:auto;height:auto}
+.btn .pad{width:21px;height:21px}
+.btn.ownd{background:linear-gradient(135deg,#0d3b66,#1d6fa5);color:#fff;border:1px solid #2f8fce}
+.ov.lay{background:#000a}
+.sheet.full{min-height:92dvh}
+.lbl{display:flex;gap:10px;align-items:flex-start;font-size:15px}.lbl input{width:20px;height:20px;flex:none;margin-top:2px}
+.dot{position:relative}.dot::after{content:"";position:absolute;top:-2px;left:-2px;width:10px;height:10px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 2px var(--panel)}
+.gos{display:flex;align-items:center;gap:8px;flex:none}.gos[hidden]{display:none}.gos small{color:var(--mute);font-size:12px;white-space:nowrap}
+.gos button{border:2px solid var(--acc2);color:var(--acc2);background:color-mix(in srgb,var(--acc2) 14%,transparent);border-radius:12px;font-weight:700;padding:0 14px;min-height:44px}
+.card .mk{width:auto;height:auto;border-radius:0}
+.ov#ov2{z-index:60}.toast{z-index:70}
+.rbar{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px;margin-top:8px}.rbar>*{flex:none}
+.sq{padding:0;content-visibility:auto;contain-intrinsic-size:180px}
+.wall{position:absolute;inset:-22%;transform:rotate(-9deg);display:flex;flex-direction:column;justify-content:center;gap:var(--g);direction:ltr;pointer-events:none}
+.wall .r{display:flex;gap:var(--g);width:max-content;animation:wl var(--t) linear infinite;animation-delay:var(--dl)}
+.wall .r.rev{animation-direction:reverse}
+.wall i{flex:none;width:var(--w);height:var(--h);border-radius:calc(var(--w)*.13);background:var(--panel2) center/cover no-repeat;box-shadow:0 2px 5px #0008;display:grid;place-items:center;font:700 12px/1 system-ui;color:var(--mute)}
+@keyframes wl{from{transform:translateX(calc(-1*var(--p)))}to{transform:none}}
+.wall.over{opacity:.62}
+.w1,.w2{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.w1 i,.w2 i{position:absolute;inset:0;background:var(--panel2) center/cover no-repeat;display:grid;place-items:center;font:700 30px/1 system-ui;color:var(--mute)}
+.w1 i{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.22) translate(3%,-4%)}}
+.w2 i:nth-child(2){animation:tl 7s ease-in-out infinite alternate}
+.w2 u{position:absolute;inset:0;background:#fff;animation:tn 7s ease-in-out infinite alternate}
+@keyframes tl{from{clip-path:polygon(0 0,82% 0,42% 100%,0 100%)}to{clip-path:polygon(0 0,24% 0,54% 100%,0 100%)}}
+@keyframes tn{from{clip-path:polygon(81.3% 0,82.7% 0,42.7% 100%,41.3% 100%)}to{clip-path:polygon(23.3% 0,24.7% 0,54.7% 100%,53.3% 100%)}}
+.sh2{position:absolute;inset:0;background:linear-gradient(#0002 35%,#000d);z-index:1;pointer-events:none}
+.web{position:absolute;top:0;left:0;width:46%;height:46%;z-index:2;fill:none;stroke:#e8ecf7;stroke-width:1.1;opacity:.8;pointer-events:none}
+.colhd .wall,.colhd .w1,.colhd .w2{opacity:.3}.colhd .web{width:84px;height:84px;opacity:.5}
+.clipb{display:flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--acc2) 14%,var(--panel));border:1px dashed var(--acc2);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:14px;flex-wrap:wrap}.clipb span{flex:1;min-width:8em}
+.set{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;display:flex;flex-direction:column;gap:12px}.set h4{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:500}
+.seg button.on:not([data-gst]){background:var(--acc2);border-color:var(--acc2);color:#08131a;font-weight:700}
+.pub{max-width:1000px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px 40px}
+.pubh{position:relative;overflow:hidden;border-radius:18px;border:3px solid;padding:18px;background:var(--panel);margin-bottom:14px}.pubh .sqc{opacity:.35}.pubh>div:last-child{position:relative;z-index:2}.pubh h1{margin:0 0 4px;font-size:24px}
 </style>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="ov" id="ov2" hidden><div class="sheet dlg" id="dlg" role="alertdialog"></div></div>
@@ -434,7 +475,8 @@ const normAr = s => (s || '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').re
 /* ---------- storage ---------- */
 const blank = () => ({ v: 2, games: {}, cols: {}, tags: {} });
 /* per-account RAWG filter, defaults for everyone */
-const DEF_PREFS = { pp: [1, 2, 3, 7], noDlc: true, obscure: true, hideG: [], hideT: [], hidden: {} };
+const OBSCURE = 30; // fewer people than this on RAWG = little known
+const DEF_PREFS = { pp: [1, 2, 3, 7], noDlc: true, obscure: true, hideG: [], hideT: [], hidden: {}, catX: [], catObs: false };
 const PPLATS = [[1, 'PC'], [2, 'PlayStation'], [3, 'Xbox'], [7, 'Nintendo'], [4, 'iPhone'], [8, 'Android'], [5, 'Mac'], [6, 'Linux'], [14, 'المتصفح'], [11, 'SEGA'], [9, 'Atari']];
 const P = () => ({ ...DEF_PREFS, ...(db.prefs || {}) });
 function setPref(k, v) { db.prefs = touch({ ...P(), [k]: v }); save(); }
@@ -443,15 +485,17 @@ const isHidden = r => !!P().hidden[r.id];
 function rawgOk(r) {
   const p = P();
   if (p.hidden[r.id]) return false;
-  if (p.obscure && r.added != null && r.added < 50) return false;
+  if (p.obscure && r.added != null && r.added < OBSCURE) return false;
   if (p.hideG.length && genresOf(r).some(g => p.hideG.includes(g.s))) return false;
-  if (p.hideT.length && (r.meta?.tags || []).some(t => p.hideT.includes(t.s))) return false;
+  if (p.hideT.length && (r.meta?.tags || []).some(t => p.hideT.some(h => canon(h) === canon(t.s)))) return false;
   return true;
 }
 function hideGame(id, name) { const h = { ...P().hidden, [id]: name || 1 }; setPref('hidden', h); toast('انخفت، وترجعها من الإعدادات'); }
 /* Arabic names for RAWG genres and common tags */
 const GENRE_AR = { action: 'أكشن', indie: 'مستقلة', adventure: 'مغامرة', 'role-playing-games-rpg': 'تقمص أدوار', strategy: 'استراتيجية', shooter: 'تصويب', casual: 'كاجوال', simulation: 'محاكاة', puzzle: 'ألغاز', arcade: 'أركيد', platformer: 'منصات', 'massively-multiplayer': 'أونلاين جماعي', racing: 'سباق', sports: 'رياضة', fighting: 'قتال', family: 'عائلية', 'board-games': 'ألعاب لوحية', educational: 'تعليمية', card: 'ورق' };
 const TAG_AR = { singleplayer: 'فردي', multiplayer: 'متعدد اللاعبين', atmospheric: 'أجواء', 'great-soundtrack': 'موسيقى رائعة', rpg: 'تقمص أدوار', 'co-op': 'تعاوني', 'story-rich': 'قصة غنية', 'open-world': 'عالم مفتوح', cooperative: 'تعاوني', 'first-person': 'منظور أول', 'third-person': 'منظور ثالث', '2d': 'ثنائي الأبعاد', '3d': 'ثلاثي الأبعاد', fantasy: 'فانتازيا', 'sci-fi': 'خيال علمي', horror: 'رعب', fps: 'تصويب منظور أول', exploration: 'استكشاف', funny: 'مضحكة', sandbox: 'ساندبوكس', survival: 'نجاة', difficult: 'صعبة', comedy: 'كوميديا', pvp: 'لاعب ضد لاعب', 'online-co-op': 'تعاوني أونلاين', 'online-multiplayer': 'أونلاين', 'online-pvp': 'لاعب ضد لاعب أونلاين', 'local-co-op': 'تعاوني محلي', 'local-multiplayer': 'متعدد محلي', 'split-screen': 'شاشة مقسومة', mmo: 'أونلاين جماعي', 'female-protagonist': 'بطلة', violent: 'عنيفة', gore: 'دموية', blood: 'دم', 'action-rpg': 'أكشن تقمص أدوار', platformer: 'منصات', retro: 'ريترو', 'pixel-graphics': 'بكسل آرت', '3d-platformer': 'منصات ثلاثية الأبعاد', '2d-platformer': 'منصات ثنائية الأبعاد', metroidvania: 'مترويدفانيا', 'souls-like': 'سولز لايك', roguelike: 'روغ لايك', 'rogue-lite': 'روغ لايت', roguelite: 'روغ لايت', 'action-roguelike': 'أكشن روغ لايك', 'turn-based': 'أدوار', 'turn-based-strategy': 'استراتيجية أدوار', 'turn-based-combat': 'قتال بالأدوار', 'turn-based-tactics': 'تكتيك بالأدوار', 'real-time': 'وقت حقيقي', rts: 'استراتيجية وقت حقيقي', 'real-time-strategy': 'استراتيجية وقت حقيقي', strategy: 'استراتيجية', tactical: 'تكتيكية', stealth: 'تسلل', 'hack-and-slash': 'هاك آند سلاش', 'beat-em-up': 'بيت إم أب', 'shoot-em-up': 'شوت إم أب', 'bullet-hell': 'بوليت هيل', racing: 'سباق', sports: 'رياضة', fighting: 'قتال', music: 'موسيقى', rhythm: 'إيقاع', 'visual-novel': 'رواية مرئية', anime: 'أنمي', cute: 'لطيفة', colorful: 'ملونة', relaxing: 'مريحة', casual: 'كاجوال', cartoon: 'كرتونية', 'family-friendly': 'للعائلة', kids: 'للأطفال', building: 'بناء', crafting: 'صناعة', 'base-building': 'بناء قواعد', 'city-builder': 'بناء مدن', management: 'إدارة', economy: 'اقتصاد', trading: 'تجارة', space: 'فضاء', 'post-apocalyptic': 'ما بعد نهاية العالم', zombies: 'زومبي', 'survival-horror': 'رعب ونجاة', 'psychological-horror': 'رعب نفسي', dark: 'مظلمة', 'dark-fantasy': 'فانتازيا مظلمة', medieval: 'قروسطية', historical: 'تاريخية', war: 'حرب', 'world-war-ii': 'الحرب العالمية الثانية', military: 'عسكرية', cyberpunk: 'سايبربنك', steampunk: 'ستيمبنك', futuristic: 'مستقبلية', mystery: 'غموض', detective: 'تحقيق', 'point-click': 'تأشير ونقر', 'point-and-click': 'تأشير ونقر', adventure: 'مغامرة', 'action-adventure': 'أكشن ومغامرة', narrative: 'سردية', 'choices-matter': 'قراراتك تفرق', 'multiple-endings': 'نهايات متعددة', 'character-customization': 'تخصيص الشخصية', loot: 'غنائم', 'looter-shooter': 'تصويب وغنائم', crpg: 'تقمص أدوار كلاسيكي', jrpg: 'تقمص أدوار ياباني', 'party-based-rpg': 'تقمص أدوار بفريق', 'dungeon-crawler': 'استكشاف زنزانات', 'procedural-generation': 'توليد عشوائي', physics: 'فيزياء', destruction: 'تدمير', driving: 'قيادة', flight: 'طيران', simulation: 'محاكاة', 'battle-royale': 'باتل رويال', moba: 'موبا', 'card-game': 'لعبة ورق', deckbuilding: 'بناء مجموعة ورق', 'deck-building': 'بناء مجموعة ورق', 'board-game': 'لعبة لوحية', 'tower-defense': 'دفاع الأبراج', wargame: 'محاكاة حرب', hunting: 'صيد', fishing: 'صيد سمك', 'farming-sim': 'محاكاة مزرعة', farming: 'زراعة', 'life-sim': 'محاكاة حياة', 'dating-sim': 'محاكاة مواعدة', romance: 'رومانسية', magic: 'سحر', dragons: 'تنانين', robots: 'روبوتات', aliens: 'فضائيين', vampire: 'مصاصي دماء', ninja: 'نينجا', pirates: 'قراصنة', superhero: 'أبطال خارقين', mechs: 'روبوتات عملاقة', 'time-travel': 'سفر عبر الزمن', nonlinear: 'غير خطية', linear: 'خطية', short: 'قصيرة', 'replay-value': 'تنعاد', classic: 'كلاسيكية', 'cult-classic': 'كلاسيكية محبوبة', remake: 'ريميك', remastered: 'ريماستر', 'early-access': 'وصول مبكر', 'free-to-play': 'مجانية', vr: 'واقع افتراضي', '4-player-local': '4 لاعبين محلي', competitive: 'تنافسية', 'team-based': 'فرق', 'class-based': 'أصناف', 'hero-shooter': 'تصويب أبطال', 'third-person-shooter': 'تصويب منظور ثالث', 'top-down': 'منظور علوي', 'top-down-shooter': 'تصويب منظور علوي', isometric: 'منظور مائل', 'side-scroller': 'تمرير جانبي', 'open-world-survival-craft': 'نجاة وصناعة في عالم مفتوح', 'immersive-sim': 'محاكاة غامرة', parkour: 'باركور', swordplay: 'قتال سيوف', 'martial-arts': 'فنون قتالية', 'boss-rush': 'زعماء متتالين', emotional: 'مؤثرة', philosophical: 'فلسفية', 'lore-rich': 'عالم غني بالتفاصيل', beautiful: 'جميلة', stylized: 'بأسلوب فني', 'hand-drawn': 'مرسومة يدويًا', minimalist: 'بسيطة', surreal: 'سريالية', cinematic: 'سينمائية', realistic: 'واقعية', 'quick-time-events': 'أحداث سريعة', investigation: 'تحقيق', 'puzzle-platformer': 'منصات وألغاز', puzzle: 'ألغاز', 'hidden-object': 'أشياء مخفية', logic: 'منطق', 'match-3': 'مطابقة ثلاثية', clicker: 'نقر', idle: 'ألعاب انتظار', automation: 'أتمتة', 'colony-sim': 'محاكاة مستعمرة', 'god-game': 'لعبة إله', '4x': 'استراتيجية 4X', 'grand-strategy': 'استراتيجية كبرى', 'massively-multiplayer': 'أونلاين جماعي', 'steam-achievements': 'إنجازات ستيم', 'full-controller-support': 'دعم كامل لليد', 'partial-controller-support': 'دعم جزئي لليد', 'steam-cloud': 'حفظ سحابي', 'steam-trading-cards': 'بطاقات ستيم', 'steam-leaderboards': 'لوحة صدارة', 'steam-workshop': 'ورشة ستيم', 'controller-support': 'دعم اليد', 'in-app-purchases': 'مشتريات داخلية', 'online': 'أونلاين', 'first-person-shooter': 'تصويب منظور أول', 'shooter': 'تصويب', 'arcade': 'أركيد', 'mystery-dungeon': 'زنزانات غامضة', 'family': 'عائلية', 'education': 'تعليمية', 'educational': 'تعليمية', 'great-story': 'قصة رائعة', 'masterpiece': 'تحفة', 'dark-humor': 'كوميديا سوداء', 'psychological': 'نفسية', 'thriller': 'إثارة', 'crime': 'جريمة', 'mafia': 'مافيا', 'western': 'غرب أمريكي', 'ninja-gaiden': 'نينجا', 'samurai': 'ساموراي', 'japan': 'يابان', 'mythology': 'أساطير', 'lovecraftian': 'لافكرافتية', 'cosmic-horror': 'رعب كوني', 'demons': 'شياطين', 'gothic': 'قوطية', 'underwater': 'تحت الماء', 'naval': 'بحرية', 'tanks': 'دبابات', 'cars': 'سيارات', 'motorbike': 'دراجات نارية', 'football': 'كرة قدم', 'soccer': 'كرة قدم', 'basketball': 'كرة سلة', 'golf': 'غولف', 'skateboarding': 'تزلج', 'boxing': 'ملاكمة', 'wrestling': 'مصارعة', 'party-game': 'لعبة جماعة', 'party': 'جماعة', 'trivia': 'معلومات عامة', 'word-game': 'كلمات', 'drawing': 'رسم', 'cooking': 'طبخ', 'pets': 'حيوانات أليفة', 'cats': 'قطط', 'dogs': 'كلاب', 'animals': 'حيوانات', 'nature': 'طبيعة', 'relaxing-game': 'مريحة', 'wholesome': 'لطيفة', 'cozy': 'دافئة' };
+const ALIAS = {}; { const seen = Object.fromEntries(Object.entries(GENRE_AR).map(([s, n]) => [n, s])); for (const [s, n] of Object.entries(TAG_AR)) { if (seen[n] && seen[n] !== s) ALIAS[s] = seen[n]; else seen[n] = s; } }
+const canon = s => ALIAS[s] || s;
 const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const GENRE_BY_NAME = { rpg: 'role-playing-games-rpg', 'role-playing-games-rpg': 'role-playing-games-rpg', 'board-games': 'board-games', 'massively-multiplayer': 'massively-multiplayer' };
 function trName(x) {
@@ -576,7 +620,7 @@ const ST_ICON = {
 };
 const STAT = { done: ['أنهيتها', '#3aa55d'], play: ['باقي ما خلصتها', '#f39c32'], drop: ['ما راح أنهيها', '#d64545'] };
 const stIcon = (k, size = 22) => !STAT[k] ? '' : `<span class="sti" style="width:${size}px;height:${size}px;background:${STAT[k][1]}"><svg viewBox="0 0 24 24">${ST_ICON[k]}</svg></span>`;
-const OWN_SVG = c => `<svg class="pad" viewBox="0 0 24 24" style="stroke:${c}"><path d="M3 9h18l-2 11H5z"/><path d="M7 9l4-6M17 9l-4-6"/><path d="M12 11.5v6M14 12.7c-.4-.6-1.1-.9-2-.9-1.2 0-2 .6-2 1.4 0 1.9 4 1 4 2.9 0 .8-.9 1.4-2 1.4-.9 0-1.7-.4-2-1"/><circle cx="19" cy="5" r="3.6" fill="#3aa55d" stroke="#3aa55d"/><path d="M17.4 5l1.1 1.1 2-2" stroke="#fff"/></svg>`;
+const OWN_SVG = (c, on = true) => `<svg class="pad" viewBox="0 0 24 24" style="stroke:${c}"><path d="M3 9h18l-2 11H5z"/><path d="M7 9l4-6M17 9l-4-6"/><path d="M12 11.5v6M14 12.7c-.4-.6-1.1-.9-2-.9-1.2 0-2 .6-2 1.4 0 1.9 4 1 4 2.9 0 .8-.9 1.4-2 1.4-.9 0-1.7-.4-2-1"/><circle cx="19" cy="5" r="3.6" ${on ? 'fill="#3aa55d" stroke="#3aa55d"' : 'fill="#0008" stroke="#fff" stroke-width="1.3"'}/><path d="M17.4 5l1.1 1.1 2-2" stroke="#fff"/></svg>`;
 const PLAT = { ps: ['PlayStation', '#1f4fd6', '#ffffff'], xb: ['Xbox', '#111111', '#2fd15a'], ns: ['Switch', '#e4002b', '#ffffff'], pc: ['PC', '#111111', '#c9ccd4'] };
 const FRAME = { ps: ['#1f4fd6'], ns: ['#e4002b'], xb: ['#1f9e3a'], pc: ['#111111', '#8a8f9c'] };
 const PLAT_BORDER = { xb: '#1f9e3a', pc: '#8a8f9c' };
@@ -602,7 +646,7 @@ function libKeys(g) {
   const k = new Set();
   for (const c of g.cols || []) k.add('c:' + c);
   for (const t of g.tags || []) { let x = t; const seen = new Set(); while (x && !seen.has(x)) { seen.add(x); k.add('t:' + x); x = db.tags[x]?.parent; } }
-  for (const x of rawgOf(g)) k.add('r:' + x.s);
+  for (const x of rawgOf(g)) k.add('r:' + canon(x.s));
   for (const t of commOf(g)) k.add('m:' + t);
   for (const n of g.plats || []) k.add('pl:' + n);
   if (g.st) k.add('s:' + g.st);
@@ -659,7 +703,7 @@ function renderChips() {
   } else if (F.tab === 'hub') {
     const t = (k, p) => triCount(F.tri, x => x.startsWith(p));
     const row1 = `<div class="hrow"><button class="chip hb" data-bub="r"># هاشتاقات RAWG ${t('r', 'r:')}</button><button class="chip hb" data-bub="u"># هاشتاقاتي ${triCount(F.tri, x => x.startsWith('t:') || x.startsWith('m:'))}</button><span class="sp"></span>
-      <button class="chip hb" data-bub="p">${padSvg('currentColor')} المنصة ${t('p', 'pl:')}</button><button class="ib sm" data-bub="sort" title="الفرز">${icon('M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4')}</button></div>`;
+      <button class="chip hb" data-bub="p">${padSvg('currentColor')} المنصة ${t('p', 'pl:')}</button><button class="ib sm ${F.sort !== 'new' ? 'dot' : ''}" data-bub="sort" title="الفرز">${icon('M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4')}</button></div>`;
     let rest;
     if (F.move) {
       const cs = live(db.cols).sort(sortAr);
@@ -678,7 +722,7 @@ function renderChips() {
     h = row1 + `<div class="hrest">${rest}${sum && !F.move ? `<div class="hrow"><div class="reel" style="margin:0;flex:1">${sum}</div><button class="chip" id="clearF">مسح</button></div>` : ''}</div>
       <button class="openf" id="openF" title="إظهار الفلتر">▾</button>`;
   } else {
-    h = F.col ? colHead() : '';
+    h = colHead();
   }
   $('#chips').innerHTML = h;
   $('#active').innerHTML = '';
@@ -690,7 +734,7 @@ function card(g, opt = {}) {
   const c = `<button class="card ${opt.cls || ''} ${tiny ? 'tiny' : comp ? 'comp' : ''}" data-game="${esc(g.id)}">
     <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(g.name)}</div>
     ${opt.marked ? '<span class="mk">✓</span>' : ''}
-    ${!tiny && !opt.noQuick ? `<span class="qa"><span class="${g.wish ? 'wish' : ''}" data-qwish="${esc(g.id)}" title="مرغوبة">${g.wish ? '♥' : '♡'}</span><span data-qown="${esc(g.id)}" title="أملكها">${OWN_SVG(g.own?.length ? '#4cc9f0' : '#fff')}</span></span>` : ''}
+    ${!tiny && !opt.noQuick ? `<span class="qa"><span class="${g.wish ? 'wish' : ''}" data-qwish="${esc(g.id)}" title="مرغوبة">${g.wish ? '♥' : '♡'}</span><span data-qown="${esc(g.id)}" title="أملكها">${OWN_SVG(g.own?.length ? '#4cc9f0' : '#fff', !!g.own?.length)}</span></span>` : ''}
     ${STAT[g.st] ? `<span class="stb">${stIcon(g.st, tiny ? 18 : 24)}</span>` : ''}
     ${opt.extra || ''}
     <div class="bd"><b>${esc(g.name)}</b>${!tiny && g.name_ar ? `<span class="ar">${esc(g.name_ar)}</span>` : ''}${!tiny && !comp && g.rawg ? ourBadge(g.rawg) : ''}${!tiny && !comp && g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
@@ -730,37 +774,104 @@ function renderGrid() {
 function render() { renderChips(); renderGrid(); }
 
 /* ---------- كولكشنات ---------- */
-function marquee(games) {
-  const th = games.map(g => crop(g.img)).filter(Boolean);
-  if (!th.length) return '';
-  const items = th.map(u => `<i style="background-image:url('${esc(u)}')"></i>`).join('');
-  return `<div class="mq"><div class="mqt">${items}${items}</div></div>`;
+/* cover small enough for the moving wall; RAWG makes the small sizes itself */
+function thumbS(g, big) {
+  let u = g.img || g.thumb || ''; const id = g.rawg || (typeof g.id === 'number' ? g.id : 0), o = id && rowCache.get(id);
+  if (u.includes('/storage/') && o?.img && !o.img.includes('/storage/')) u = o.img;
+  return u.includes('/storage/') ? u : u.replace(/\/media\/(games|screenshots)\//, `/media/resize/${big ? 420 : 200}/-/$1/`);
 }
-function pick8(id, games) { let s = [...id].reduce((a, c) => a + c.charCodeAt(0), 0); const a = games.slice(); for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 8); }
-function square(c, games) {
-  const bg = c.cover ? `<div class="sqc" style="background-image:url('${esc(c.cover)}')"></div>` : '';
-  const mq = c.cover && c.coverMode === 'cover' ? '' : marquee(pick8(c.id, games));
-  return `<button class="sq" data-col="${esc(c.id)}" style="border-color:${esc(c.color || '#33384d')}">${bg}${mq}
-    <div class="sqt"><b>${c.priv ? '🔒 ' : ''}${esc(c.name)}</b><span>${games.length} لعبة</span></div></button>`;
+function pickN(id, games, n) { let s = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 233280, 7); const a = games.slice(); for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
+const gkey = g => g.rawg ? 'r' + g.rawg : typeof g.id === 'number' ? 'r' + g.id : g.id;
+/* cover size follows how many games move: up to 4 big, 8 medium, 16 normal, more small */
+const WALL = [[4, 76, 105, 6], [8, 58, 80, 6], [16, 43, 59, 5], [1e9, 31, 43, 4]];
+function wall(key, look, games, over) {
+  let l = Array.isArray(look.pick) ? games.filter(g => look.pick.includes(gkey(g))) : [];
+  l = l.length ? l.slice(0, 24) : pickN(key, games.filter(g => g.img || g.thumb).length ? games.filter(g => g.img || g.thumb) : games, 24);
+  const n = l.length; if (!n) return '';
+  const im = (g, big) => { const u = thumbS(g, big); return `<i ${u ? `style="background-image:url('${esc(u)}')"` : ''}>${u ? '' : initials(g.name)}</i>`; };
+  if (n === 1) return `<div class="w1">${im(l[0], 1)}</div>`;
+  if (n === 2) return `<div class="w2">${im(l[1], 1)}${im(l[0], 1)}<u></u></div>`;
+  const [, w, h, g] = WALL.find(x => n <= x[0]), rows = Math.ceil(300 / (h + g)), per = n <= 4 ? n : Math.max(Math.ceil(n / rows), Math.ceil(300 / (w + g))), P = per * (w + g), rep = Math.ceil(320 / P) + 1;
+  const t = Math.round(P / 14);
+  return `<div class="wall ${over ? 'over' : ''}" style="--w:${w}px;--h:${h}px;--g:${g}px;--p:${P}px;--t:${t}s">${Array.from({ length: rows }, (_, r) => {
+    const a = Array.from({ length: per }, (_, i) => l[(n <= 4 ? i + r * 2 + (r > 1 ? 1 : 0) : i + r * per) % n]).map(x => im(x, n <= 8)).join('');
+    return `<div class="r ${look.dir === 'alt' && r % 2 ? 'rev' : ''}" style="--dl:-${(r * 37) % Math.max(t, 1)}s">${a.repeat(rep)}</div>`; }).join('')}</div>`;
+}
+/* a collection's look; "only me" looks live in my own settings and win over the common one */
+const LOOK = ['cover', 'coverMode', 'color', 'dir', 'pick'];
+const myLook = key => (P().looks || {})[key];
+const effLook = (key, base) => { const m = myLook(key); return m?.on ? m : base || {}; };
+function backdrop(key, look, games) {
+  return (look.cover ? `<div class="sqc" style="background-image:url('${esc(look.cover)}')"></div>` : '') + (look.cover && look.coverMode === 'cover' ? '' : wall(key, look, games, !!look.cover));
+}
+const WEB = '<svg class="web" viewBox="0 0 100 100"><path d="M0 0L96 12M0 0L82 46M0 0L46 82M0 0L12 96"/><path d="M22 3Q19 10 19 11Q12 13 11 19Q8 20 3 22M44 5.500Q38 18 38 21Q25 26 21 38Q15 40 5.500 44M68 8.500Q58 26 58 32Q38 40 32 58Q24 60 8.500 68M92 11.500Q78 34 78 44Q53 53 44 78Q32 80 11.500 92"/><path d="M60 33v18" stroke-width="1"/><circle cx="60" cy="54" r="3.600" fill="#e8ecf7"/><path d="M57 52l-5-3M57 55l-5 2M63 52l5-3M63 55l5 2"/></svg>';
+const lone = c => c.kind === 'shared' && !S.members.some(m => m.col === c.id);
+const shIcon = c => lone(c) ? '👤' : '👥';
+function square(attr, key, look, games, title, sub, web) {
+  return `<button class="sq" ${attr} style="border-color:${esc(look.color || '#33384d')}">${backdrop(key, look, games)}<div class="sh2"></div>${web ? WEB : ''}<div class="sqt"><b>${title}</b><span>${sub}</span></div></button>`;
+}
+const colGames = id => live(db.games).filter(g => (g.cols || []).includes(id));
+const shGames = id => (S.shared.get(id)?.items || []).map(x => x.row).filter((r, i, a) => a.findIndex(y => y.id === r.id) === i);
+/* ---- copy a collection, paste its games into another one ---- */
+let clip = null;
+function setClip(name, games) { clip = { name, games }; toast(`تم نسخ "${name}" (${games.length} لعبة). ادخل أي مجموعة والصقها`, true); }
+const clipBar = into => clip ? `<div class="clipb"><span>📋 منسوخ: <b>${esc(clip.name)}</b> (${clip.games.length} لعبة)</span><button class="btn sm" id="clipGo">${into ? 'لصق هنا' : 'لصق في مجموعة جديدة'}</button><button class="chip" id="clipX" aria-label="إلغاء النسخ">✕</button></div>` : '';
+async function localIds(games) { // make sure every game is in my hub, return my ids
+  const ids = [];
+  for (const g of games) {
+    if (db.games[g.id] && !db.games[g.id].d) { ids.push(g.id); continue; }
+    const row = normRow(g); if (typeof row.id !== 'number') continue;
+    ids.push(await addGame(row, false, true));
+  }
+  return ids;
+}
+async function pasteInto(cid) {
+  const ids = await localIds(clip.games); let n = 0;
+  for (const id of ids) { const g = db.games[id]; if (!(g.cols || []).includes(cid)) { g.cols = [...(g.cols || []), cid]; touch(g); n++; } }
+  const man = clip.games.length - ids.length; save(); toast((n ? `انضافت ${n} لعبة` : 'كلها موجودة من قبل') + (man ? `، و${man} يدوية عند صاحبها ما تنسخ` : ''), true); clip = null;
+}
+async function newColFrom(name, games, look = {}) {
+  const id = 'c' + uid(); db.cols[id] = touch({ id, name, desc: look.desc || '', color: look.color || PCOLS[0], dir: look.dir || 'one', coverMode: 'bg', cover: null });
+  for (const gid of await localIds(games)) { const g = db.games[gid]; g.cols = [...new Set([...(g.cols || []), id])]; touch(g); }
+  save(); return id;
+}
+async function pasteShared(cid) {
+  const have = new Set(shGames(cid).map(r => r.id)), rows = clip.games.map(normRow).filter(r => typeof r.id === 'number' && !have.has(r.id)), man = clip.games.map(normRow).filter(r => typeof r.id !== 'number').length;
+  if (rows.length) { const { error } = await sb.from('shared_items').insert(rows.map(r => ({ col: cid, game: r.id, added_by: user.id }))); if (error) return toast('تعذّر اللصق'); }
+  toast((rows.length ? `انضافت ${rows.length} لعبة` : 'كلها موجودة من قبل') + (man ? `، و${man} يدوية ما تنفع هنا` : ''), true); clip = null; await loadShared(cid, true);
 }
 function colsView() {
   $('#count').textContent = `${live(db.cols).length + S.cols.length} مجموعة`;
   const mine = live(db.cols).sort(sortAr);
-  const html = `<button class="sq add" id="newCol2"><span>＋</span><b>إنشاء مجموعة</b></button>`
-    + S.cols.map(c => `<button class="sq shared" data-scol="${esc(c.id)}" style="border-color:${esc((S.profs.get(c.owner) || {}).color || '#4cc9f0')}"><div class="sqt"><b>👥 ${esc(c.name)}</b><span>${KIND_LBL[c.kind]} · ${esc(pName(c.owner))}</span></div></button>`).join('')
-    + mine.map(c => square(c, live(db.games).filter(g => (g.cols || []).includes(c.id)))).join('');
   $('#grid').className = 'grid sqs';
-  $('#grid').innerHTML = html;
+  $('#grid').innerHTML = `<button class="sq add" id="newCol2"><span>＋</span><b>إنشاء مجموعة</b></button>`
+    + S.cols.map(c => { const g = shGames(c.id), l = lone(c); return square(`data-scol="${esc(c.id)}"`, 's:' + c.id, effLook('s:' + c.id, c.look), g, `${shIcon(c)} ${esc(c.name)}`, l ? 'كانت مشتركة' : `${KIND_LBL[c.kind]} · ${esc(c.owner === user?.id ? S.members.filter(m => m.col === c.id).map(m => pName(m.member)).join('، ') : pName(c.owner))}`, l); }).join('')
+    + mine.map(c => { const g = colGames(c.id); return square(`data-col="${esc(c.id)}"`, 'c:' + c.id, effLook('c:' + c.id, c), g, `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, `${g.length} لعبة`); }).join('');
+  const need = S.cols.filter(c => !S.shared.has(c.id));
+  if (need.length && !colsView.busy) { colsView.busy = true; Promise.all(need.map(c => loadShared(c.id))).then(r => { colsView.busy = false; if (r.some(Boolean) && F.tab === 'cols' && !F.col && !F.shared && $('#ov').hidden) renderGrid(); }); }
+}
+function colBox(key, look, games, title, desc, btns, web) {
+  return `<div class="colhd" style="border-color:${esc(look.color || '#33384d')}">${backdrop(key, look, games)}${web ? WEB : ''}
+    <div class="ct" style="z-index:3"><button class="ib sm" id="colBack" title="رجوع">${icon('M9 6l6 6-6 6')}</button><div style="flex:1"><b>${title}</b>${desc ? `<p>${esc(desc)}</p>` : ''}</div></div>
+    <div class="row" style="z-index:3">${btns}</div></div>`;
 }
 function colHead() {
+  if (F.shared) return sharedHead();
+  if (!F.col) return clipBar(false);
   const c = db.cols[F.col]; if (!c) return '';
-  return `<div class="colhd" style="border-color:${esc(c.color || '#33384d')}">${c.cover ? `<div class="sqc" style="background-image:url('${esc(c.cover)}')"></div>` : ''}
-    <div class="ct"><button class="ib sm" id="colBack" title="رجوع">${icon('M9 6l6 6-6 6')}</button><div style="flex:1"><b>${c.priv ? '🔒 ' : ''}${esc(c.name)}</b>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}</div></div>
-    <div class="row"><button class="btn sm" id="colAdd">＋ أضف من المركز</button><button class="btn sec sm" id="colShare">شارك</button><button class="btn sec sm" id="colEdit">تعديل</button></div></div>`;
+  return colBox('c:' + c.id, effLook('c:' + c.id, c), colGames(c.id), `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, c.desc,
+    '<button class="btn sm" id="colAdd">＋ أضف من المركز</button><button class="btn sec sm" id="colShare">شارك</button><button class="btn sec sm" id="colCopy">نسخ</button><button class="btn sec sm" id="colEdit">تعديل</button>') + clipBar(true);
+}
+function sharedHead() {
+  const c = S.cols.find(x => x.id === F.shared); if (!c) return '';
+  const people = [c.owner, ...S.members.filter(m => m.col === c.id).map(m => m.member)], l = lone(c), sh = c.kind === 'shared';
+  return colBox('s:' + c.id, effLook('s:' + c.id, c.look), shGames(c.id), `${shIcon(c)} ${esc(c.name)}`, (l ? 'كانت مشتركة، وما بقى فيها إلا أنت.' : KIND_LBL[c.kind] + '.') + (c.look?.desc ? ' ' + c.look.desc : ''),
+    `${sh ? '<button class="btn sm" id="shAdd">＋ أضف من المركز</button>' : ''}${sh && c.owner === user?.id ? `<button class="btn sec sm" id="shInv">${l ? 'شاركها مع أحد' : 'أضف صديق'}</button>` : ''}<button class="btn sec sm" id="shOut">شارك برا</button><button class="btn sec sm" id="shCopy">نسخ</button><button class="btn sec sm" id="shLook">${sh ? 'تعديل' : 'الخلفية'}</button><button class="btn sec sm danger" id="shLeave">${l ? 'حذف' : 'خروج'}</button>`, l)
+    + `<div class="reel">${people.map(id => `<button class="chip ${S.hideBy.has(id) ? '' : 'on'}" data-hideby="${esc(id)}">${avatar(id, 20)} ${esc(pName(id))}</button>`).join('')}<button class="chip" id="shRef">تحديث</button></div>` + (sh ? clipBar(true) : '');
 }
 function colView() {
   const c = db.cols[F.col]; if (!c || c.d) { F.col = ''; return render(); }
-  const list = live(db.games).filter(g => (g.cols || []).includes(c.id) && matchQ(g)).sort(sortFns[F.sort] || sortFns.new);
+  const list = colGames(c.id).filter(matchQ).sort(sortFns[F.sort] || sortFns.new);
   $('#count').textContent = `${list.length} لعبة`;
   $('#grid').innerHTML = list.map(g => card(g)).join('');
   if (!list.length) { $('#empty').hidden = false; $('#empty').innerHTML = '<p>المجموعة فاضية. اضغط "أضف من المركز".</p>'; }
@@ -774,69 +885,110 @@ async function uploadPic(file, path, max) {
 }
 /* delete own stored pictures that nothing uses any more (a failure only leaves the file behind) */
 async function dropPics(...urls) {
-  const paths = urls.map(u => decodeURIComponent(((u || '').split('/avatars/')[1] || '').split('?')[0])).filter(x => user && x.startsWith(user.id + '/'));
+  const paths = urls.map(u => decodeURIComponent(((u || '').split('/avatars/')[1] || '').split('?')[0])).filter(x => user && (x.startsWith(user.id + '/') || x.startsWith('shared/')));
   if (paths.length) try { await sb.storage.from('avatars').remove(paths); } catch {}
 }
-function colEditor(id) {
+function colEditor(id) { return lookEditor({ own: id && db.cols[id] ? id : '', fresh: !id }); }
+/* one editor for my collections and for the common / personal look of shared ones */
+function lookEditor({ own = '', fresh = false, sh = '' }) {
+  const c0 = sh ? S.cols.find(x => x.id === sh) : own ? db.cols[own] : null, key = sh ? 's:' + sh : 'c:' + own;
+  const src = sh ? c0.look || {} : c0 || {}, locked = sh && c0.kind === 'view' && c0.owner !== user.id;
+  const c = { name: c0?.name || '', desc: src.desc || '', priv: !!c0?.priv, access: c0?.access || [] };
+  const L = o => ({ cover: o.cover || null, coverMode: o.coverMode || 'bg', color: o.color || PCOLS[0], dir: o.dir || 'one', pick: Array.isArray(o.pick) ? o.pick : null });
+  const base = L(src), old = fresh ? null : myLook(key), mine = L(old || { color: src.color });
+  let only = locked || !!old?.on, manual = null;
+  const games = sh ? shGames(sh) : own ? colGames(own) : [];
   return () => {
-    const isNew = !id || !db.cols[id];
-    const c = isNew ? { name: '', desc: '', priv: false, access: 'all', color: PCOLS[0], coverMode: 'bg' } : { ...db.cols[id] };
     const draw = () => {
-      const acc = c.access === 'all' ? 'all' : 'some', chosen = new Set(Array.isArray(c.access) ? c.access : []);
-      const who = c.access === 'all' ? friendIds() : [...chosen];
-      $('#sheet').innerHTML = head(isNew ? 'إنشاء مجموعة' : 'تعديل المجموعة') + `
-        <form id="cef"><input name="n" maxlength="60" placeholder="عنوان المجموعة" value="${esc(c.name)}" required>
-        <textarea name="d" rows="2" maxlength="300" placeholder="وصف المجموعة (اختياري)" style="margin-top:8px">${esc(c.desc || '')}</textarea>
-        <div class="blk"><h3>لون الإطار</h3><div class="pf">${PCOLS.map(x => `<button type="button" class="sw ${c.color === x ? 'on' : ''}" data-cc="${x}" style="background:${x}"></button>`).join('')}</div></div>
-        <div class="blk"><h3>صورة الغلاف</h3><div class="li">${c.cover ? `<span class="sqc mini" style="background-image:url('${esc(c.cover)}')"></span><button type="button" class="btn sec sm" id="cvDel">شيل الصورة</button>` : `<label class="btn sec sm">＋ أضف صورة<input type="file" id="cvf" accept="image/*" hidden></label>`}</div>
-          ${c.cover ? `<div class="seg" style="margin-top:8px"><button type="button" data-cm="bg" class="${c.coverMode !== 'cover' ? 'on' : ''}">خلفية والألعاب تتحرك فوقها</button><button type="button" data-cm="cover" class="${c.coverMode === 'cover' ? 'on' : ''}">غطاء كامل</button></div>` : '<p class="mute">بدون صورة: تطلع 8 ألعاب من المجموعة تتحرك.</p>'}</div>
-        <div class="blk"><label class="row"><input type="checkbox" id="cpv" style="width:auto" ${c.priv ? 'checked' : ''}> مجموعة خاصة</label>
-          ${c.priv ? `<div class="seg" style="margin-top:8px"><button type="button" data-ca="all" class="${acc === 'all' ? 'on' : ''}">كل الأصدقاء</button><button type="button" data-ca="some" class="${acc === 'some' ? 'on' : ''}">أصدقاء معينين</button></div>
-            ${acc === 'some' ? `<div class="pf" style="margin-top:8px">${friendIds().map(f => `<button type="button" class="chip ${chosen.has(f) ? 'on' : ''}" data-cf="${esc(f)}">${avatar(f, 20)} ${esc(pName(f))}</button>`).join('') || '<span class="mute">ما عندك أصدقاء.</span>'}</div>` : ''}
-            <h3 style="margin-top:12px">مين يوصل لها (${who.length})</h3>${who.map(f => `<div class="li"><span style="flex:1">${avatar(f, 24)} ${esc(pName(f))}</span><button type="button" class="chip" data-crm="${esc(f)}">حذف</button></div>`).join('') || '<span class="mute">أنت بس.</span>'}`
-          : '<p class="mute">تطلع لأي أحد يقدر يشوف ملفك.</p>'}</div>
-        <button class="btn" style="width:100%;margin-top:10px">${isNew ? 'إنشاء' : 'حفظ'}</button></form>
-        ${isNew ? '' : '<div class="blk"><button class="btn sec danger" id="cdel" style="width:100%">حذف المجموعة</button></div>'}`;
-      const f = $('#cef'), keep = () => { c.name = f.n.value; c.desc = f.d.value; };
-      f.querySelectorAll('[data-cc]').forEach(b => b.onclick = () => { keep(); c.color = b.dataset.cc; draw(); });
-      f.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { keep(); c.coverMode = b.dataset.cm; draw(); });
-      f.querySelectorAll('[data-ca]').forEach(b => b.onclick = () => { keep(); c.access = b.dataset.ca === 'all' ? 'all' : [...chosen]; draw(); });
-      f.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { keep(); tog(chosen, b.dataset.cf); c.access = [...chosen]; draw(); });
-      f.querySelectorAll('[data-crm]').forEach(b => b.onclick = () => { keep(); const l = c.access === 'all' ? friendIds() : [...chosen]; c.access = l.filter(x => x !== b.dataset.crm); draw(); });
-      f.querySelector('#cpv').onchange = e => { keep(); c.priv = e.target.checked; draw(); };
-      f.querySelector('#cvDel')?.addEventListener('click', () => { keep(); c.cover = null; c.file = null; draw(); });
+      const k = only ? mine : base, pick = manual ?? !!k.pick, chosen = new Set(Array.isArray(c.access) ? c.access : []), who = c.access === 'all' ? friendIds() : [...chosen], y = $('#sheet').scrollTop;
+      $('#sheet').innerHTML = head(fresh ? 'إنشاء مجموعة' : sh ? 'تعديل المجموعة المشتركة' : 'تعديل المجموعة') + `
+        <form id="cef">${locked ? '' : `<input name="n" maxlength="60" placeholder="عنوان المجموعة" value="${esc(c.name)}" required>
+        <textarea name="d" rows="2" maxlength="300" placeholder="وصف المجموعة (اختياري)" style="margin-top:8px">${esc(c.desc)}</textarea>`}
+        <div class="set"><b>الخلفية</b>
+          ${fresh ? '' : `<label class="lbl"><input type="checkbox" id="only" ${only ? 'checked' : ''} ${locked ? 'disabled' : ''}><span><b>خلفية أشوفها أنا بس</b><br><span class="mute">${only ? 'اللي تغيّره تحت يطلع لك أنت بس. البقية يشوفون الأصلية.' : 'اللي تغيّره تحت يطلع لكل من يشوف المجموعة.'}</span></span></label>`}
+          <div class="sq" id="prev" style="width:170px;margin:auto;border-color:${k.color}">${backdrop(key, { ...k, pick: pick ? k.pick : null }, games)}<div class="sh2"></div><div class="sqt"><b>${esc(c.name || 'مجموعتي')}</b><span>${games.length} لعبة</span></div></div>
+          <div><h4>لون الإطار</h4><div class="pf">${PCOLS.map(x => `<button type="button" class="sw ${k.color === x ? 'on' : ''}" data-cc="${x}" style="background:${x}"></button>`).join('')}</div></div>
+          <div><h4>صورة الغلاف</h4><div class="li" style="margin:0">${k.cover ? `<span class="sqc mini" style="background-image:url('${esc(k.cover)}')"></span><button type="button" class="btn sec sm" id="cvDel">شيل الصورة</button>` : '<label class="btn sec sm">＋ أضف صورة<input type="file" id="cvf" accept="image/*" hidden></label>'}</div>
+            ${k.cover ? `<div class="seg" style="margin-top:8px"><button type="button" data-cm="bg" class="${k.coverMode !== 'cover' ? 'on' : ''}">خلفية والألعاب تتحرك فوقها</button><button type="button" data-cm="cover" class="${k.coverMode === 'cover' ? 'on' : ''}">غطاء كامل</button></div>` : ''}</div>
+          ${k.cover && k.coverMode === 'cover' ? '' : `<div><h4>حركة الصفوف</h4><div class="seg"><button type="button" data-dir="one" class="${k.dir !== 'alt' ? 'on' : ''}">اتجاه واحد</button><button type="button" data-dir="alt" class="${k.dir === 'alt' ? 'on' : ''}">متعاكسة</button></div></div>
+          <div><h4>الألعاب اللي تتحرك</h4><div class="seg"><button type="button" data-pk="0" class="${pick ? '' : 'on'}">عشوائي</button><button type="button" data-pk="1" class="${pick ? 'on' : ''}">أنا أختار</button></div>
+            ${pick ? (games.length ? `<p class="mute" style="margin:8px 0 6px">${k.pick?.length ? `اخترت ${k.pick.length} من ${games.length}${k.pick.length > 24 ? '، ويتحرك أول 24' : ''}` : 'اضغط الألعاب اللي تبيها تتحرك'}</p><div class="grid g-t" id="pkg" style="max-height:300px;overflow:auto">${games.map(g => `<button type="button" class="card tiny" data-pg2="${esc(gkey(g))}"><div class="im" ${g.img || g.thumb ? `style="background-image:url('${esc(thumbS(g))}')"` : ''}>${g.img || g.thumb ? '' : initials(g.name)}</div>${k.pick?.includes(gkey(g)) ? '<span class="mk">✓</span>' : ''}<div class="bd"><b>${esc(g.name)}</b></div></button>`).join('')}</div>` : '<p class="mute">أضف ألعاب للمجموعة أول.</p>') : ''}</div>`}
+        </div>
+        ${sh ? '' : `<div class="set"><label class="lbl"><input type="checkbox" id="cpv" ${c.priv ? 'checked' : ''}><span><b>مجموعة خاصة</b><br><span class="mute">${c.priv ? 'ما يشوفها إلا أنت واللي تشاركها معه.' : 'مطفي: تطلع لأي أحد يقدر يشوف ملفك.'}</span></span></label>
+          ${c.priv ? `<div><h4>مين يشوفها (${who.length})</h4>${who.map(f => `<div class="li"><span style="flex:1">${avatar(f, 24)} ${esc(pName(f))}</span><button type="button" class="chip" data-crm="${esc(f)}">حذف</button></div>`).join('') || '<span class="mute">أنت بس.</span>'}</div>
+            ${friendIds().some(f => !who.includes(f)) ? `<div><h4>أضف شخص</h4><div class="pf">${friendIds().filter(f => !who.includes(f)).map(f => `<button type="button" class="chip" data-cf="${esc(f)}">＋ ${avatar(f, 20)} ${esc(pName(f))}</button>`).join('')}</div></div>` : ''}` : ''}</div>`}
+        <button class="btn" id="cesv" style="width:100%;margin-top:12px">${fresh ? 'إنشاء' : 'حفظ'}</button></form>
+        ${own ? '<div class="blk"><button class="btn sec danger" id="cdel" style="width:100%">حذف المجموعة</button></div>' : ''}`;
+      $('#sheet').scrollTop = y;
+      const f = $('#cef'), keep = () => { if (f.n) { c.name = f.n.value; c.desc = f.d.value; } }, on = (sel, fn2) => f.querySelectorAll(sel).forEach(b => b.onclick = () => { keep(); fn2(b.dataset); draw(); });
+      on('[data-cc]', d => { k.color = d.cc; }); on('[data-cm]', d => { k.coverMode = d.cm; }); on('[data-dir]', d => { k.dir = d.dir; });
+      on('[data-pk]', d => { manual = d.pk === '1'; if (!manual) k.pick = null; });
+      on('[data-pg2]', d => { const s = new Set(k.pick || []); tog(s, d.pg2); k.pick = [...s]; const g = $('#pkg').scrollTop; setTimeout(() => { if ($('#pkg')) $('#pkg').scrollTop = g; }); });
+      on('[data-cf]', d => { c.access = [...new Set([...who, d.cf])]; }); on('[data-crm]', d => { c.access = who.filter(x => x !== d.crm); });
+      f.querySelector('#only')?.addEventListener('change', e => { keep(); only = e.target.checked; manual = null; draw(); });
+      f.querySelector('#cpv')?.addEventListener('change', e => { keep(); c.priv = e.target.checked; draw(); });
+      f.querySelector('#cvDel')?.addEventListener('click', () => { keep(); k.cover = null; k.file = null; draw(); });
       /* the picture is only uploaded on save, so a cancelled edit leaves nothing on the server */
-      f.querySelector('#cvf')?.addEventListener('change', e => { keep(); const file = e.target.files[0]; if (!file || !user) return toast(user ? '' : 'سجّل دخولك عشان ترفع صورة'); c.file = file; c.cover = URL.createObjectURL(file); draw(); });
+      f.querySelector('#cvf')?.addEventListener('change', e => { keep(); const file = e.target.files[0]; if (!file || !user) return toast(user ? '' : 'سجّل دخولك عشان ترفع صورة'); k.file = file; k.cover = URL.createObjectURL(file); draw(); });
       f.onsubmit = async e => {
-        e.preventDefault(); keep(); if (!c.name.trim()) return;
-        const cid = isNew ? 'c' + uid() : id, old = db.cols[cid]?.cover, btn = f.querySelector('button.btn:not([type])');
-        if (c.file) {
-          btn.disabled = true;
-          try { c.cover = await uploadPic(c.file, `${user.id}/col-${cid}-${now()}.jpg`, 900); c.file = null; }
-          catch { btn.disabled = false; return toast('تعذّر رفع الصورة'); }
+        e.preventDefault(); keep(); if (!locked && !c.name.trim()) return;
+        const cid = own || 'c' + uid(), btn = $('#cesv'), gone = []; btn.disabled = true;
+        try {
+          for (const [x, dir, was] of [[base, sh ? `shared/${sh}/` : `${user?.id}/col-${cid}-`, src.cover], [mine, `${user?.id}/col-my-`, old?.cover]]) {
+            if (x.file) { x.cover = await uploadPic(x.file, `${dir}${now()}${Math.random().toString(36).slice(2, 5)}.jpg`, 900); delete x.file; }
+            if (was && was !== x.cover) gone.push(was);
+          }
+        } catch { btn.disabled = false; return toast('تعذّر رفع الصورة'); }
+        const key2 = sh ? key : 'c:' + cid, touched = only || old;
+        if (touched) { const all = { ...(P().looks || {}) }; all[key2] = { ...mine, on: only }; setPref('looks', all); }
+        if (sh && !locked) {
+          const { data, error } = await sb.rpc('set_look', { cid: sh, n: c.name.trim(), lk: { ...base, desc: c.desc.trim() } });
+          if (error || !data) { btn.disabled = false; return toast('تعذّر الحفظ'); }
+          Object.assign(c0, { name: c.name.trim(), look: { ...base, desc: c.desc.trim() } });
+        } else if (!sh) {
+          db.cols[cid] = touch({ ...(db.cols[cid] || {}), id: cid, name: c.name.trim(), desc: c.desc.trim(), priv: c.priv, access: c.access, ...base });
+          if (src.cover !== base.cover) await followCover(cid, src.cover, base);
+          F.tab = 'cols'; F.col = cid; save();
         }
-        db.cols[cid] = touch({ ...(db.cols[cid] || {}), id: cid, name: c.name.trim(), desc: c.desc.trim(), priv: !!c.priv, access: c.access, color: c.color, cover: c.cover || null, coverMode: c.coverMode || 'bg' });
-        save(); if (old && old !== c.cover) dropPics(old);
-        toast('تم الحفظ ✓', true); closeSheet(); F.tab = 'cols'; F.col = cid; render();
+        if (gone.length) dropPics(...gone);
+        toast('تم الحفظ ✓', true); closeSheet();
       };
-      $('#cdel')?.addEventListener('click', async () => { if (!(await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف'))) return; dropPics(db.cols[id].cover); db.cols[id].cover = null; db.cols[id].d = 1; touch(db.cols[id]); F.tri.delete('c:' + id); F.col = ''; save(); closeSheet(); });
+      $('#cdel')?.addEventListener('click', async () => {
+        if (!(await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف'))) return;
+        killCol(own); closeSheet();
+      });
     };
     draw();
   };
 }
+/* merged and view-only shares of my collection show its cover: move them along when it changes */
+async function followCover(cid, old, look) {
+  if (!old || !user) return;
+  await Promise.all(S.cols.filter(x => x.owner === user.id && x.src_col === cid && x.look?.cover === old).map(x => { x.look = { ...x.look, cover: look.cover || null, coverMode: look.coverMode || 'bg' }; return sb.rpc('set_look', { cid: x.id, n: null, lk: x.look }); })).catch(() => { });
+}
+function killCol(id, keepCover) {
+  const c = db.cols[id]; if (!keepCover) { followCover(id, c.cover, {}); dropPics(c.cover); } const all = { ...(P().looks || {}) };
+  if (all['c:' + id]) { dropPics(all['c:' + id].cover); delete all['c:' + id]; setPref('looks', all); }
+  c.cover = null; c.d = 1; touch(c); F.tri.delete('c:' + id); if (F.col === id) F.col = ''; save();
+}
 /* add games from the hub into one collection: each tap saves */
-function addFromHub(cid) {
+function addFromHub(cid, sh) {
   let showIn = false;
   return () => {
-    const c = db.cols[cid]; if (!c) return closeSheet();
-    const list = live(db.games).filter(g => showIn || !(g.cols || []).includes(cid)).sort(sortFns.new);
-    $('#sheet').innerHTML = head(`أضف إلى "${esc(c.name)}"`) + `<label class="row"><input type="checkbox" id="shIn" style="width:auto" ${showIn ? 'checked' : ''}> إظهار الألعاب اللي سبق أضفتها</label>
-      <div class="grid g-t" id="afh" style="margin-top:10px">${list.map(g => card(g, { size: 't', noQuick: true, marked: (g.cols || []).includes(cid) })).join('') || '<p class="mute">كل ألعاب المركز في المجموعة.</p>'}</div>`;
+    const c = sh ? S.cols.find(x => x.id === cid) : db.cols[cid]; if (!c) return closeSheet();
+    const inS = new Set(sh ? shGames(cid).map(r => r.id) : []), has = g => sh ? inS.has(g.rawg) : (g.cols || []).includes(cid);
+    const all = live(db.games).filter(g => !sh || g.rawg), list = all.filter(g => showIn || !has(g)).sort(sortFns.new);
+    $('#sheet').innerHTML = head(`أضف إلى "${esc(c.name)}"`) + `<label class="lbl"><input type="checkbox" id="shIn" ${showIn ? 'checked' : ''}><span>إظهار الألعاب اللي سبق أضفتها</span></label>
+      <div class="grid g-t" id="afh" style="margin-top:10px">${list.map(g => card(g, { size: 't', noQuick: true, marked: has(g) })).join('') || '<p class="mute" style="grid-column:1/-1">كل ألعاب المركز في المجموعة.</p>'}</div>`;
     $('#shIn').onchange = e => { showIn = e.target.checked; refresh(); };
-    $('#afh').onclick = e => {
-      const b = e.target.closest('[data-game]'); if (!b) return; const g = db.games[b.dataset.game];
-      if (!(g.cols || []).includes(cid)) { g.cols = [...(g.cols || []), cid]; touch(g); save(); }
-      if (!b.querySelector('.mk')) b.insertAdjacentHTML('beforeend', '<span class="mk">✓</span>');
+    $('#afh').onclick = async e => {
+      const b = e.target.closest('[data-game]'); if (!b || b.querySelector('.mk')) return; const g = db.games[b.dataset.game];
+      b.insertAdjacentHTML('beforeend', '<span class="mk">✓</span>');
+      if (sh) {
+        const { error } = await sb.from('shared_items').insert({ col: cid, game: g.rawg, added_by: user.id });
+        if (error && !/duplicate/i.test(error.message)) { b.querySelector('.mk')?.remove(); return toast('تعذّر الحفظ'); }
+        inS.add(g.rawg); const d = S.shared.get(cid); if (d && !d.items.some(x => x.row.id === g.rawg)) d.items.push({ by: user.id, row: normRow(g) });
+      } else if (!has(g)) { g.cols = [...(g.cols || []), cid]; touch(g); save(); }
     };
   };
 }
@@ -899,10 +1051,10 @@ function lsManageSheet(w) {
   return () => {
     const rows = S.lshares.filter(x => x.what === w);
     const lbl = w === 'own' ? 'المملوكة' : 'المرغوبة';
-    $('#sheet').innerHTML = head(`مشاركة ${lbl}`) + `<p class="mute" style="margin-top:0">المشاركة متبادلة: تشوفون ألعاب بعض، وأي واحد يقدر يوقفها.</p>
+    $('#sheet').innerHTML = head(`مشاركة ${lbl}`) + `${outBlock(w, '')}<div class="sect">مع أصدقائك في التطبيق</div><p class="mute" style="margin-top:0">المشاركة متبادلة: تشوفون ألعاب بعض، وأي واحد يقدر يوقفها.</p>
       ${rows.map(x => { const o = x.requester === user.id ? x.addressee : x.requester; return `<div class="li"><span style="flex:1">${avatar(o, 26)} ${esc(pName(o))} <span class="mute">${x.status === 'accepted' ? '' : x.requester === user.id ? '· بانتظار قبوله' : '· يبي يتشارك معك'}</span></span>${x.status !== 'accepted' && x.addressee === user.id ? `<button class="btn sm" data-lsok="${esc(o)}">قبول</button>` : ''}<button class="btn sec sm" data-lsstop="${esc(o)}">${x.status === 'accepted' ? 'إيقاف' : 'إلغاء'}</button></div>`; }).join('') || '<p class="mute">ما تشارك مع أحد للحين.</p>'}
       <div class="blk"><h3>شارك مع صديق</h3>${friendIds().filter(f => !rows.some(x => x.requester === f || x.addressee === f)).map(f => `<button class="li" data-lsask="${esc(f)}" style="width:100%;text-align:start">${avatar(f, 26)}<span style="flex:1">${esc(pName(f))}</span><span class="chip">شارك</span></button>`).join('') || '<span class="mute">كل أصدقائك متشاركين معك، أو ما عندك أصدقاء. تقدر تشارك مع أي أحد من ملفه.</span>'}</div>`;
-    const s = $('#sheet');
+    const s = $('#sheet'); bindOut(w, '', w === 'own' ? 'الألعاب اللي أملكها' : 'مرغوباتي', () => live(db.games).filter(g => w === 'own' ? g.own?.length : g.wish));
     s.querySelectorAll('[data-lsask]').forEach(b => b.onclick = async () => { await askLibShare(w, b.dataset.lsask); refresh(); });
     s.querySelectorAll('[data-lsok]').forEach(b => b.onclick = async () => { await sb.from('lib_shares').update({ status: 'accepted' }).eq('requester', b.dataset.lsok).eq('addressee', user.id).eq('what', w); LSH[w] = null; await loadSocial(true); toast('تم ✓', true); });
     s.querySelectorAll('[data-lsstop]').forEach(b => b.onclick = async () => { if (!(await ask('توقف المشاركة؟ تنخفي عنكم الاثنين.', 'إيقاف'))) return; const o = b.dataset.lsstop; await sb.from('lib_shares').delete().eq('what', w).or(`and(requester.eq.${o},addressee.eq.${user.id}),and(requester.eq.${user.id},addressee.eq.${o})`); LSH[w] = null; if (F.ownWho === o) F.ownWho = 'me'; await loadSocial(true); });
@@ -923,7 +1075,7 @@ function ownSheet(gid, row) {
       if (!g && row) { const id = 'r' + row.id; if (!inLib(row)) { addGame(row); } g = db.games[id]; gid = id; }
       if (!g) return;
       setOwn(g, [...own].map(([p, a]) => ({ p, a: a || null })));
-      refresh();
+      refreshAll();
     };
     $('#sheet').querySelectorAll('[data-op]').forEach(b => b.onclick = () => { const p = b.dataset.op; own.has(p) ? own.delete(p) : own.set(p, ''); commit(); });
     $('#sheet').querySelectorAll('[data-oa]').forEach(b => b.onclick = () => { own.set(b.dataset.oa, b.dataset.a); commit(); });
@@ -948,12 +1100,12 @@ function promptText(msg) {
 function bubbleSheet(kind) {
   let q = '';
   return () => {
-    const p = P(), starKey = kind === 'r' ? 'starR' : 'starU', stars = new Set(p[starKey] || []);
+    const p = P(), starKey = kind === 'r' ? 'starR' : 'starU', stars = new Set((p[starKey] || []).map(k => k.startsWith('r:') ? 'r:' + canon(k.slice(2)) : k));
     const libGames = live(db.games);
     const count = test => libGames.filter(test).length;
     let sections = [];
     if (kind === 'r') {
-      const m = new Map(); for (const g of libGames) for (const x of rawgOf(g)) { if (TAG_SKIP.has(x.s)) continue; const o = m.get(x.s) || { s: x.s, n: x.n, c: 0 }; o.c++; m.set(x.s, o); }
+      const m = new Map(); for (const g of libGames) for (const [s, x] of new Map(rawgOf(g).map(x => [canon(x.s), x]))) { if (TAG_SKIP.has(s)) continue; const o = m.get(s) || { s, n: x.n, c: 0 }; o.c++; m.set(s, o); }
       sections.push(['', [...m.values()].map(x => ({ key: 'r:' + x.s, label: '#' + trName(x), c: x.c, find: trName(x) + ' ' + x.s }))]);
     } else if (kind === 'u') {
       const mine = live(db.tags).sort(sortAr).map(t => { const d = descendants(t.id); return { key: 't:' + t.id, label: (db.tags[t.parent] ? '› ' : '#') + t.name, c: count(g => (g.tags || []).some(x => d.has(x))), find: t.name }; });
@@ -981,21 +1133,51 @@ function bubbleSheet(kind) {
   };
 }
 function sortSheet() {
-  $('#sheet').innerHTML = head('الفرز') + SORTS.map(([k, n]) => `<button class="li" data-sortk="${k}" style="width:100%;text-align:start"><span style="flex:1">${n}</span>${F.sort === k ? '✓' : ''}</button>`).join('');
+  $('#sheet').innerHTML = head('الفرز') + SORTS.map(([k, n]) => `<button class="li" data-sortk="${k}" style="width:100%;text-align:start"><span style="flex:1">${n}</span>${F.sort === k ? '✓' : ''}</button>`).join('') + (F.sort !== 'new' ? '<div class="blk"><button class="btn sec sm" data-sortk="new">رجّع الأصل</button></div>' : '');
   $('#sheet').querySelectorAll('[data-sortk]').forEach(b => b.onclick = () => { F.sort = b.dataset.sortk; closeSheet(); });
 }
 
 /* ---------- sheets (with back stack) ---------- */
-const stack = [];
-function openSheet(fnc, push = false) { if (!push) stack.length = 0; stack.push(fnc); fnc(); $('#ov').hidden = false; $('#sheet').scrollTop = 0; }
-function back() { stack.pop(); const f = stack[stack.length - 1]; if (f) { f(); $('#sheet').scrollTop = 0; } else closeSheet(); }
-function closeSheet() { if (S.gate) return; $('#ov').hidden = true; stack.length = 0; $('#sheet').innerHTML = ''; render(); if (view === 'cat') drawCat(); }
-const refresh = () => { const f = stack[stack.length - 1]; if (f) { const y = $('#sheet').scrollTop; f(); $('#sheet').scrollTop = y; } };
-const head = t => `<div class="sh">${stack.length > 1 ? `<button class="ib" data-back aria-label="رجوع">${icon('M9 6l6 6-6 6')}</button>` : ''}<h2>${t}</h2><button class="ib" data-close aria-label="إغلاق">${icon('M18 6 6 18M6 6l12 12')}</button></div>`;
+/* every sheet opened from another one is a layer above it; closing a layer returns to the same spot below */
+const stack = [], lays = []; // lays[i] = { ov, sh } of layer i
+let depth = 0;
+function setTop() { lays.forEach((l, i) => { const top = i === lays.length - 1; l.ov.id = top ? 'ov' : ''; l.sh.id = top ? 'sheet' : ''; }); depth = lays.length - 1; }
+{ const ov = $('#ov'); lays.push({ ov, sh: $('#sheet') }); }
+const layClick = e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) back(); };
+lays[0].ov.onclick = layClick;
+function dropLayers() { while (lays.length > 1) lays.pop().ov.remove(); setTop(); }
+function openSheet(fnc, push = false) {
+  if (!push || !stack.length) { stack.length = 0; dropLayers(); lays[0].sh.innerHTML = ''; }
+  else {
+    const low = lays[lays.length - 1], ov = document.createElement('div'); ov.className = 'ov lay'; ov.style.zIndex = 20 + lays.length; ov.onclick = layClick;
+    const sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); ov.append(sh);
+    low.ov.before(ov); lays.push({ ov, sh }); setTop(); // placed first in the page so ids inside it win over the layer below
+  }
+  $('#sheet').className = 'sheet'; stack.push(fnc); $('#ov').hidden = false; fnc(); if ($('#sheet')) $('#sheet').scrollTop = 0;
+}
+/* redraw a layer that is not on top, keeping its scroll and anything typed in it */
+function redraw(i) {
+  if (i < 0 || !stack[i]) return;
+  const l = lays[i], y = l.sh.scrollTop, typed = [...l.sh.querySelectorAll('input:not([type=checkbox]):not([type=file]),textarea')].filter(x => x.value !== x.defaultValue).map(x => [x.id || x.name, x.value]);
+  lays.forEach(x => { x.ov.id = x.sh.id = ''; }); l.ov.id = 'ov'; l.sh.id = 'sheet'; depth = i;
+  const mark = document.createComment(''); l.ov.before(mark); document.body.prepend(l.ov); // first in the page while drawing
+  try { stack[i](); } finally { mark.replaceWith(l.ov); if (lays.includes(l)) setTop(); }
+  for (const [k, v] of typed) { const x = k && [...l.sh.querySelectorAll('input,textarea')].find(e => (e.id || e.name) === k); if (x) { x.value = v; if (x.type === 'range') x.dispatchEvent(new Event('input')); } }
+  l.sh.scrollTop = y;
+}
+function back() {
+  if (S.gate) return;
+  if (stack.length < 2) return closeSheet();
+  stack.pop(); lays.pop().ov.remove(); setTop(); redraw(stack.length - 1);
+}
+function closeSheet() { if (S.gate) return; stack.length = 0; dropLayers(); $('#ov').hidden = true; $('#sheet').innerHTML = ''; render(); if (view === 'cat') drawCat(); }
+const refresh = () => { const f = stack[stack.length - 1]; if (f) { const y = $('#sheet').scrollTop; f(); if ($('#sheet')) $('#sheet').scrollTop = y; } };
+const refreshAll = () => { for (let i = 0; i < stack.length - 1; i++) redraw(i); refresh(); };
+const head = t => `<div class="sh"><h2>${t}</h2><button class="ib" data-close aria-label="إغلاق">${icon('M18 6 6 18M6 6l12 12')}</button></div>`;
 
 /* add a catalog row to my library */
 function inLib(row) { const g = db.games['r' + row.id]; return g && !g.d; }
-async function addGame(row, details = true) {
+async function addGame(row, details = true, quiet = false) {
   const id = 'r' + row.id;
   if (inLib(row)) return id;
   const old = db.games[id];
@@ -1007,7 +1189,7 @@ async function addGame(row, details = true) {
   });
   copyScores(g, row);
   if (!g.name_ar) { g.name_ar = arabize(g.name); if (user && g.rawg) sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {}); }
-  if (user && g.rawg) sb.rpc('mark_listed', { gids: [g.rawg] }).then(() => {}, () => {});
+  if (user && g.rawg && !quiet) sb.rpc('mark_listed', { gids: [g.rawg] }).then(() => {}, () => {});
   db.games[id] = g; save();
   if (details) enrich(g);
   return id;
@@ -1021,7 +1203,7 @@ async function enrich(g) {
       const d = await fn({ action: 'details', id: g.rawg });
       if (g.name_ar && !d.name_ar) sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {});
       Object.assign(g, { desc: d.descr || g.desc, meta: d.meta || g.meta, name_ar: g.name_ar || d.name_ar, slug: d.slug || g.slug }); copyScores(g, d);
-      touch(g); save(); refresh();
+      touch(g); save(); refreshAll();
     }
     if (!g.img?.includes('/storage/')) {
       const t = await fn({ action: 'thumb', id: g.rawg });
@@ -1048,8 +1230,8 @@ function gameSheet(id) {
       <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
       ${scoreBox(g)}
       <div id="social"></div>
-      <div class="blk"><h3>حالتها عندي</h3><div class="seg">${Object.entries(STAT).map(([k, [n, c]]) => `<button data-gst="${k}" class="${g.st === k ? 'on' : ''}" style="${g.st === k ? `background:${c};border-color:${c}` : ''}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>
-      <div class="blk row"><button class="btn ${g.wish ? '' : 'sec'} sm" id="gWish">${g.wish ? '♥ مرغوبة' : '♡ مرغوبة'}</button><button class="btn ${g.own?.length ? '' : 'sec'} sm" id="gOwn">${padSvg('currentColor')} ${g.own?.length ? 'أملكها' : 'أملكها؟'}</button>${(g.own || []).map(ownBadge).join('')}</div>
+      <div class="blk"><h3>حالتها عندي</h3><div class="seg">${Object.entries(STAT).map(([k, [n, c]]) => `<button data-gst="${k}" class="${g.st === k ? 'on' : ''}" style="${g.st === k ? `background:${c};border-color:${c}` : ''}">${stIcon(k, 22)}${n}</button>`).join('')}</div></div>
+      <div class="blk row"><button class="btn ${g.wish ? '' : 'sec'} sm" id="gWish">${g.wish ? '♥ مرغوبة' : '♡ مرغوبة'}</button><button class="btn ${g.own?.length ? 'ownd' : 'sec'} sm" id="gOwn">${OWN_SVG('#fff', !!g.own?.length)} ${g.own?.length ? 'أملكها' : 'أملكها؟'}</button>${(g.own || []).map(ownBadge).join('')}</div>
       ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="sugAr" title="اقتراح نطق عربي">اقتراح</button><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
       ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
 
@@ -1095,7 +1277,7 @@ function gameSheet(id) {
     s.querySelector('#newTag').onsubmit = e => { e.preventDefault(); const t = ensureTag(e.target.n.value); if (t && !has(g.tags, t)) g.tags = [...(g.tags || []), t]; touch(g); save(); refresh(); };
     s.querySelector('#maxP').onchange = e => { g.maxP = parseInt(e.target.value) || 0; touch(g); save(); };
     s.querySelector('#note').onchange = e => { g.note = e.target.value; touch(g); save(); };
-    s.querySelector('#delGame').onclick = async () => { if (await ask(`تحذف "${g.name}" من مكتبتك؟`, 'حذف')) { g.d = 1; touch(g); save(); closeSheet(); toast('انحذفت'); } };
+    s.querySelector('#delGame').onclick = async () => { if (await ask(`تحذف "${g.name}" من مكتبتك؟`, 'حذف')) { g.d = 1; touch(g); save(); back(); toast('انحذفت'); } };
     if (g.rawg && user && (!meta.developers || !g.desc)) enrich(g);
     socialBlock(g.rawg, s.querySelector('#social'));
     if (g.rawg && S.cols.some(c => c.kind === 'shared')) { s.querySelector('#social').insertAdjacentHTML('afterend', sharedChips(g.rawg)); bindSharedChips(s, g.rawg); }
@@ -1129,31 +1311,95 @@ function bindRows(root, stay) {
 }
 const remember = rows => { for (const r of rows) rowCache.set(r.id, r); return rows; };
 
-/* browse like rawg.io tag / genre pages */
+/* the RAWG search page: by name, by hashtags, or both; also opened from a hashtag / genre / studio inside a game */
+const RSORT = [['', 'الأقرب للاسم'], ['-added', 'الأكثر إضافة'], ['-rating', 'الأعلى تقييماً'], ['-released', 'الأحدث'], ['-metacritic', 'Metacritic']];
+const rowKeys = r => new Set([...genresOf(r), ...(r.meta?.tags || [])].map(x => 'r:' + canon(x.s)));
 function browseSheet(kind, slug, label) {
-  const st = { rows: [], page: 0, next: true, count: 0, order: '-added', busy: false, err: '' };
-  const load = async () => {
-    if (st.busy || !st.next) return;
-    st.busy = true; draw();
-    try { const d = await fn({ action: 'browse', kind, slug, page: st.page + 1, ordering: st.order, ...rawgArgs() }); st.page++; st.next = d.next; st.count = d.count; st.rows.push(...remember(d.results || []).filter(rawgOk)); st.err = ''; }
-    catch (e) { st.err = errText(e); }
-    st.busy = false; draw();
+  return kind === 'tags' || kind === 'genres' ? rawgSheet({ must: [canon(slug)], names: { [canon(slug)]: label } }) : rawgSheet({ fix: { kind, slug, label } });
+}
+function rawgSheet(o = {}) {
+  const st = { q: o.q || '', tri: new Map((o.must || []).map(s => ['r:' + s, 'must'])), fix: o.fix || null, names: o.names || {}, order: null, rows: [], page: 0, next: true, count: 0, busy: false, err: '', sig: '', run: 0 };
+  const order = () => st.order ?? (st.q ? '' : '-added');
+  const must = () => [...st.tri].filter(([, v]) => v === 'must').map(([k]) => k.slice(2));
+  const sig = () => JSON.stringify([st.q, must(), order(), rawgArgs()]);
+  const list = () => {
+    const out = []; for (const r of st.rows) { if (!rawgOk(r)) continue; const sc = triScore(st.tri, rowKeys(r), []); if (sc >= 0) out.push([r, sc]); }
+    return out.map((x, i) => [...x, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
   };
+  const load = async (more = 0) => {
+    if (st.busy || !st.next) return;
+    const run = st.run; st.busy = true; draw();
+    try {
+      if (!user) throw new Error('login');
+      if (/[\u0600-\u06FF]/.test(st.q)) { st.next = false; st.busy = false; st.err = 'RAWG ما يفهم العربي. اكتب اسمها بالإنجليزي مرة وحدة، وبعدها تلقاها بالعربي في القاعدة.'; return draw(); }
+      const m = must(), d = await fn({ action: 'list', q: st.q, tags: m.filter(s => !GENRE_AR[s]), genres: m.filter(s => GENRE_AR[s]), ...(st.fix ? { [st.fix.kind]: [st.fix.slug] } : {}), page: st.page + 1, ordering: order(), ...rawgArgs() });
+      if (run !== st.run) return;
+      const have = new Set(st.rows.map(r => r.id));
+      st.page++; st.next = d.next; st.count = d.count; st.rows.push(...remember(d.results || []).filter(r => !have.has(r.id))); st.err = '';
+    } catch (e) { if (run !== st.run) return; st.err = errText(e); st.next = false; }
+    st.busy = false; draw();
+    if (!st.err && st.next && more < 2 && list().length < 10) load(more + 1); // the filter removed most of them: get the next page too
+  };
+  const restart = () => { st.sig = sig(); st.run++; st.busy = false; st.rows = []; st.page = 0; st.next = true; st.count = 0; st.err = ''; load(); };
+  const nameOf = k => { const s = k.slice(2); return GENRE_AR[s] || (st.names[s] ? st.names[s] : trName({ s, n: s })); };
   function draw() {
-    if (stack[stack.length - 1] !== view) return;
-    $('#sheet').innerHTML = head(`${kind === 'tags' ? '#' : ''}${esc(label)}`) + `
-      <div class="li"><span class="mute" style="flex:1">${KINDS[kind] || ''}${st.count ? ` · ${st.count.toLocaleString('en')} لعبة في RAWG` : ''}</span><button class="chip" id="fset" title="تصفية البحث">${icon('M3 5h18l-7 8v6l-4 2v-8z')}</button>
-        <select id="ord" aria-label="الترتيب">${Object.entries(ORDERS).map(([k, v]) => `<option value="${k}" ${k === st.order ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-      <div id="rows">${st.rows.map(resultRow).join('')}</div>
-      ${st.err ? `<p class="danger">${esc(st.err)}</p>` : ''}
-      ${st.busy ? '<p class="mute">جاري التحميل…</p>' : st.next ? '<div class="blk"><button class="btn sec" id="moreRows" style="width:100%">المزيد</button></div>' : ''}`;
+    if (stack[depth] !== view) return;
+    const cards = P().rawgView === 'cards', l = list(), foc = document.activeElement?.id === 'rq';
+    const sh = $('#sheet'); sh.classList.add('full');
+    const typed = $('#rq')?.closest('#sheet') ? $('#rq').value : st.q;
+    sh.innerHTML = head(st.fix ? `${esc(KINDS[st.fix.kind])}: ${esc(st.fix.label)}` : 'بحث RAWG') + `
+      <form class="li" id="rf" style="margin:0"><input id="rq" type="search" placeholder="اسم اللعبة بالإنجليزي، أو خله فاضي" autocomplete="off" dir="auto" value="${esc(typed)}"><button class="btn">بحث</button></form>
+      <div class="rbar"><button class="chip" data-rb="tags"># هاشتاقات ${triCount(st.tri, () => true)}</button><button class="chip ${ppChanged() ? 'dot' : ''}" data-rb="plat">${padSvg('currentColor')} المنصة</button>
+        <button class="chip ${st.order != null ? 'dot' : ''}" data-rb="sort">${icon('M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4')} ${esc((RSORT.find(x => x[0] === order()) || RSORT[1])[1])}</button>
+        <button class="chip" data-rb="view" title="طريقة العرض">${cards ? icon('M4 6h16M4 12h16M4 18h16') : icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}</button><button class="chip ${filterChanged() ? 'dot' : ''}" data-rb="filter">${icon('M3 5h18l-7 8v6l-4 2v-8z')} تصفية</button></div>
+      ${st.tri.size ? `<div class="rbar" style="margin-top:0">${[...st.tri].map(([k, v]) => `<button class="chip tri ${v}" data-rx="${esc(k)}" style="min-height:28px;font-size:12px"><span class="tl">${TRI_LBL[v]}</span>#${esc(nameOf(k))} ✕</button>`).join('')}</div>` : ''}
+      <p class="mute" style="margin:6px 0">${st.count ? `${nfmt(st.count)} لعبة في RAWG · طالع لك ${l.length}` : st.busy ? 'جاري البحث…' : ''}</p>
+      <div id="rows" ${cards ? 'class="grid"' : ''}>${l.map(r => cards ? catCard(r) : resultRow(r)).join('')}</div>
+      ${st.err ? `<p class="danger">${esc(st.err)}</p>` : !st.busy && !l.length ? '<p class="mute">ما فيه ألعاب تطابق اللي اخترته.</p>' : ''}
+      ${st.busy ? (st.rows.length ? '<p class="mute">جاري التحميل…</p>' : '') : st.next ? '<div class="blk"><button class="btn sec" id="moreRows" style="width:100%">المزيد</button></div>' : ''}`;
+    if (foc) { const i = $('#rq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
     bindRows($('#rows'), true);
-    $('#ord').onchange = e => { st.order = e.target.value; st.rows = []; st.page = 0; st.next = true; load(); };
-    $('#moreRows')?.addEventListener('click', load);
-    $('#fset').onclick = () => openSheet(filterSheet, true);
+    $('#rows').querySelectorAll('[data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
+    $('#rf').onsubmit = e => { e.preventDefault(); st.q = $('#rq').value.trim(); $('#rq').blur(); restart(); };
+    $('#moreRows')?.addEventListener('click', () => { const y = sh.scrollTop; load().then(() => { sh.scrollTop = y; }); sh.scrollTop = y; });
+    sh.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => { st.tri.delete(b.dataset.rx); if (sig() !== st.sig) restart(); else draw(); });
+    sh.querySelectorAll('[data-rb]').forEach(b => b.onclick = () => {
+      const k = b.dataset.rb;
+      if (k === 'view') { setPref('rawgView', cards ? 'list' : 'cards'); return draw(); }
+      openSheet(k === 'plat' ? platSheet : k === 'filter' ? filterSheet : k === 'tags' ? rawgTags(st) : () => {
+        $('#sheet').innerHTML = head('الفرز') + RSORT.filter(x => x[0] || st.q).map(([v, n]) => `<button class="li" data-rs="${v}" style="width:100%;text-align:start"><span style="flex:1">${n}</span>${order() === v ? '✓' : ''}</button>`).join('') + (st.order != null ? '<div class="blk"><button class="btn sec sm" id="rsR">رجّع الأصل</button></div>' : '');
+        $('#sheet').querySelectorAll('[data-rs]').forEach(x => x.onclick = () => { st.order = x.dataset.rs === (st.q ? '' : '-added') ? null : x.dataset.rs; back(); });
+        $('#rsR')?.addEventListener('click', () => { st.order = null; back(); });
+      }, true);
+    });
   }
-  const view = () => { draw(); if (!st.page && !st.busy && !st.err) load(); };
+  const view = () => { if (sig() !== st.sig) restart(); else draw(); };
   return view;
+}
+/* hashtags and genres for the search page; same taps and stars as the hub */
+function rawgTags(st) {
+  let q = '', star = false;
+  return () => {
+    const stars = new Set((P().starR || []).map(k => 'r:' + canon(k.slice(2)))), m = new Map();
+    const put = (s, n) => { s = canon(s); if (!TAG_SKIP.has(s) && !m.has(s)) m.set(s, GENRE_AR[s] || TAG_AR[s] || n); };
+    Object.keys(GENRE_AR).forEach(s => put(s)); Object.keys(TAG_AR).forEach(s => put(s)); for (const r of C.rows) for (const t of r.meta?.tags || []) put(t.s, t.n); for (const r of st.rows) for (const t of r.meta?.tags || []) put(t.s, t.n);
+    for (const [s, n] of m) if (!GENRE_AR[s] && !TAG_AR[s]) st.names[s] ??= n;
+    $('#sheet').innerHTML = head('هاشتاقات RAWG') + `<div class="li"><input id="rtq" placeholder="ابحث…" autocomplete="off" value="${esc(q)}"><button class="chip ${star ? 'on' : ''}" id="rtS" title="تمييز بنجمة">${star ? '★ تمييز' : '☆'}</button></div>
+      <p class="mute" style="margin:6px 0">${star ? 'اضغط أي هاشتاق تعطيه نجمة أو تشيلها. المميز يطلع أول دايم.' : 'ضغطة: لازم · ضغطتين: يفضل · ثلاث: محجوب · أربع: تشيله. تخص هالبحث بس.'}</p><div class="pf" id="rtl"></div>
+      <div class="row" style="margin-top:12px"><button class="btn sm" data-close>عرض الألعاب</button>${st.tri.size ? '<button class="btn sec sm" id="rtC">مسح</button>' : ''}</div>`;
+    const draw = () => {
+      const ql = q.trim().toLowerCase(), nq = ctKey(ql);
+      const its = [...m].filter(([s, n]) => !ql || s.includes(slugify(ql) || '\u0000') || String(n).toLowerCase().includes(ql) || (nq && ctKey(n).includes(nq))).map(([s, n]) => ['r:' + s, n]);
+      its.sort((a, b) => (st.tri.has(b[0]) - st.tri.has(a[0])) || (stars.has(b[0]) - stars.has(a[0])));
+      $('#rtl').innerHTML = its.slice(0, 150).map(([k, n]) => star ? `<button class="chip ${stars.has(k) ? 'on' : ''}" data-star="${esc(k)}">${stars.has(k) ? '★' : '☆'} ${esc(n)}</button>` : triChip(st.tri, k, `${stars.has(k) ? '★ ' : ''}#${esc(n)}`)).join('') || '<span class="mute">ما فيه شي بهالاسم.</span>';
+      $('#rtl').querySelectorAll('[data-tri]').forEach(b => b.onclick = () => { cycle(st.tri, b.dataset.tri); draw(); });
+      $('#rtl').querySelectorAll('[data-star]').forEach(b => b.onclick = () => { const k = b.dataset.star; stars.has(k) ? stars.delete(k) : stars.add(k); setPref('starR', [...stars]); draw(); });
+    };
+    $('#rtq').oninput = e => { q = e.target.value; draw(); };
+    $('#rtS').onclick = () => { star = !star; refresh(); };
+    $('#rtC')?.addEventListener('click', () => { st.tri.clear(); refresh(); });
+    draw();
+  };
 }
 
 /* add sheet: shared catalog first, RAWG when needed */
@@ -1210,7 +1456,7 @@ async function search(q, wide = false) {
       if (!error && data?.length) { last = { q, rows: remember(data).filter(r => !isHidden(r)), src: 'local' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
     }
     if (/[\u0600-\u06FF]/.test(q)) { last = { q, rows: [], src: 'err', err: 'ما لقيتها بالعربي في قاعدتكم. RAWG ما يفهم العربي، فاكتب اسمها بالإنجليزي مرة وحدة، وبعدها تقدر تلقاها بالعربي.' }; $('#results').innerHTML = searchHtml(); bindSearch(); return; }
-    const d = await fn({ action: 'search', q, ...rawgArgs() });
+    const d = await fn({ action: 'list', q, page: 1, ...rawgArgs() });
     last = { q, rows: remember(d.results || []).filter(rawgOk), src: 'rawg' };
   } catch (e) { last = { q, rows: [], src: 'err', err: errText(e) }; }
   if ($('#results')) { $('#results').innerHTML = searchHtml(); bindSearch(); }
@@ -1250,7 +1496,8 @@ function settingsSheet() {
         <div class="row" style="margin-top:8px"><button class="btn" name="in">تسجيل دخول</button><button class="btn sec" name="up" type="button" id="signup">حساب جديد</button></div>
         <p class="danger" id="authErr"></p></form>`}
     </div>
-    <div class="blk"><h3>بحث RAWG</h3><button class="btn sec sm" id="toFilter">${icon('M3 5h18l-7 8v6l-4 2v-8z')} تصفية البحث والألعاب المخفية</button></div>
+    <div class="blk"><h3>القاعدة</h3><button class="btn sec sm ${catChanged() ? 'dot' : ''}" id="toCat">وش يظهر لي في القاعدة</button></div>
+    <div class="blk"><h3>بحث RAWG</h3><button class="btn sec sm ${ppChanged() ? 'dot' : ''}" id="toPlat">${padSvg('currentColor')} منصات البحث</button> <button class="btn sec sm ${filterChanged() ? 'dot' : ''}" id="toFilter">${icon('M3 5h18l-7 8v6l-4 2v-8z')} تصفية البحث والألعاب المخفية</button></div>
     <div class="blk"><h3>الأسماء العربية</h3>
       <div class="row"><button class="btn sec sm" id="arAll">عرّب أسماء الألعاب الناقصة</button><span class="mute" id="arSt"></span></div>
     </div>
@@ -1286,6 +1533,8 @@ function settingsSheet() {
   s.querySelector('#out')?.addEventListener('click', async () => { if (await ask('تسجل خروج؟ مكتبتك تبقى محفوظة في هذا الجهاز وفي حسابك.', 'خروج')) await sb.auth.signOut(); });
   s.querySelector('#syncNow')?.addEventListener('click', () => sync(true));
   s.querySelector('#toFilter').onclick = () => openSheet(filterSheet, true);
+  s.querySelector('#toCat').onclick = () => { openSheet(catPrefSheet, true); if (user && !C.rows.length) loadCatalog().then(() => stack.length && refresh()); };
+  s.querySelector('#toPlat').onclick = () => openSheet(platSheet, true);
   s.querySelector('#arAll').onclick = async () => {
     const list = live(db.games).filter(g => !g.name_ar); let n = 0;
     for (const g of list) { g.name_ar = arabize(g.name); touch(g); n++; if (user && g.rawg) await sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {}); }
@@ -1305,7 +1554,7 @@ function settingsSheet() {
   s.querySelectorAll('[data-rcol]').forEach(i => i.onchange = () => { const c = db.cols[i.dataset.rcol]; if (i.value.trim()) { c.name = i.value.trim(); touch(c); save(); } });
   s.querySelectorAll('[data-rtag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.rtag]; if (i.value.trim()) { t.name = i.value.trim(); touch(t); save(); } });
   s.querySelectorAll('[data-ptag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.ptag]; t.parent = i.value || null; touch(t); save(); refresh(); });
-  s.querySelectorAll('[data-dcol]').forEach(b => b.onclick = async () => { const c = db.cols[b.dataset.dcol]; if (await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف')) { dropPics(c.cover); c.cover = null; c.d = 1; touch(c); F.tri.delete('c:' + c.id); save(); refresh(); } });
+  s.querySelectorAll('[data-dcol]').forEach(b => b.onclick = async () => { const c = db.cols[b.dataset.dcol]; if (await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف')) { killCol(c.id); refresh(); } });
   s.querySelectorAll('[data-dtag]').forEach(b => b.onclick = async () => {
     const t = db.tags[b.dataset.dtag];
     if (await ask(`تحذف هاشتاق "${t.name}"؟ الهاشتاقات اللي تحته تصير رئيسية.`, 'حذف')) {
@@ -1319,26 +1568,33 @@ function settingsSheet() {
 /* RAWG search filter, per account */
 function filterSheet() {
   const p = P();
-  const allTags = Object.entries(TAG_AR).filter(([s]) => !GENRE_AR[s]).slice(0, 80);
+  const allTags = Object.entries(TAG_AR).filter(([s]) => !GENRE_AR[s] && !ALIAS[s]).slice(0, 80);
   const hid = Object.entries(p.hidden);
   $('#sheet').innerHTML = head('تصفية بحث RAWG') + `
-    <p class="mute" style="margin-top:0">تخص حسابك بس، وتمشي على كل أجهزتك. البحث في القاعدة ما يتأثر إلا بالألعاب المخفية.</p>
-    <div class="blk"><h3>المنصات اللي تبيها</h3><div class="pf">${PPLATS.map(([id, n]) => `<button class="chip ${p.pp.includes(id) ? 'on' : ''}" data-pp="${id}">${esc(n)}</button>`).join('')}</div>
-      <p class="mute">${p.pp.length ? '' : 'ما اخترت شي، فتطلع كل المنصات.'}</p></div>
-    <div class="blk"><label class="row"><input type="checkbox" id="fDlc" style="width:auto" ${p.noDlc ? 'checked' : ''}> اخفِ الإضافات (DLC) وطلّع اللعبة الأصلية بس</label>
-      <label class="row" style="margin-top:8px"><input type="checkbox" id="fObs" style="width:auto" ${p.obscure ? 'checked' : ''}> اخفِ الألعاب المغمورة (أضافها أقل من 50 مستخدم في RAWG)</label></div>
-    <div class="blk"><h3>تصنيفات ما تبيها</h3><div class="pf">${Object.entries(GENRE_AR).map(([s, n]) => `<button class="chip ${p.hideG.includes(s) ? 'on' : ''}" data-hg="${s}">${esc(n)}</button>`).join('')}</div></div>
-    <div class="blk"><h3>هاشتاقات ما تبيها</h3><div class="pf">${allTags.map(([s, n]) => `<button class="chip sub ${p.hideT.includes(s) ? 'on' : ''}" data-ht="${s}">#${esc(n)}</button>`).join('')}</div></div>
+    <p class="mute" style="margin-top:0">تخص حسابك بس، وتمشي على كل بحوثك وأجهزتك.</p>
+    <div class="blk"><label class="lbl"><input type="checkbox" id="fDlc" ${p.noDlc ? 'checked' : ''}><span>اخفِ الإضافات (DLC) وطلّع اللعبة الأصلية بس</span></label>
+      <label class="lbl" style="margin-top:12px"><input type="checkbox" id="fObs" ${p.obscure ? 'checked' : ''}><span>اخفِ الألعاب المغمورة (أضافها أقل من ${OBSCURE} مستخدم في RAWG)</span></label></div>
+    <div class="blk"><h3>تصنيفات ما تبيها أبداً</h3><div class="pf">${Object.entries(GENRE_AR).map(([s, n]) => `<button class="chip ${p.hideG.includes(s) ? 'on' : ''}" data-hg="${s}">${esc(n)}</button>`).join('')}</div></div>
+    <div class="blk"><h3>هاشتاقات ما تبيها أبداً</h3><div class="pf">${allTags.map(([s, n]) => `<button class="chip sub ${p.hideT.some(h => canon(h) === s) ? 'on' : ''}" data-ht="${s}">#${esc(n)}</button>`).join('')}</div></div>
     <div class="blk"><h3>ألعاب أخفيتها (${hid.length})</h3>${hid.map(([id, n]) => `<div class="li"><span style="flex:1">${esc(typeof n === 'string' ? n : '#' + id)}</span><button class="btn sec sm" data-unhide="${esc(id)}">إظهار</button></div>`).join('') || '<span class="mute">ولا وحدة.</span>'}</div>
-    <div class="blk"><button class="btn sec" id="fReset" style="width:100%">رجّع الإعدادات الافتراضية</button></div>`;
-  const s = $('#sheet'), arr = (k, v) => { const a = P()[k]; setPref(k, a.includes(v) ? a.filter(x => x !== v) : [...a, v]); refresh(); };
-  s.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => arr('pp', +b.dataset.pp));
-  s.querySelectorAll('[data-hg]').forEach(b => b.onclick = () => arr('hideG', b.dataset.hg));
-  s.querySelectorAll('[data-ht]').forEach(b => b.onclick = () => arr('hideT', b.dataset.ht));
+    ${filterChanged() ? '<div class="blk"><button class="btn sec" id="fReset" style="width:100%">رجّع الأصل</button><p class="mute">الألعاب المخفية تبقى مخفية.</p></div>' : ''}`;
+  const s = $('#sheet');
+  s.querySelectorAll('[data-hg]').forEach(b => b.onclick = () => { const v = b.dataset.hg, a = P().hideG; setPref('hideG', a.includes(v) ? a.filter(x => x !== v) : [...a, v]); refresh(); });
+  s.querySelectorAll('[data-ht]').forEach(b => b.onclick = () => { const v = b.dataset.ht, a = P().hideT, on = a.some(h => canon(h) === v); setPref('hideT', on ? a.filter(h => canon(h) !== v) : [...a, v]); refresh(); });
   s.querySelectorAll('[data-unhide]').forEach(b => b.onclick = () => { const h = { ...P().hidden }; delete h[b.dataset.unhide]; setPref('hidden', h); refresh(); });
-  s.querySelector('#fDlc').onchange = e => setPref('noDlc', e.target.checked);
-  s.querySelector('#fObs').onchange = e => setPref('obscure', e.target.checked);
-  s.querySelector('#fReset').onclick = async () => { if (await ask('ترجع تصفية البحث للافتراضي؟ الألعاب المخفية تبقى مخفية.', 'رجّع')) { setPref('pp', DEF_PREFS.pp); setPref('noDlc', true); setPref('obscure', true); setPref('hideG', []); setPref('hideT', []); refresh(); } };
+  s.querySelector('#fDlc').onchange = e => { setPref('noDlc', e.target.checked); refresh(); };
+  s.querySelector('#fObs').onchange = e => { setPref('obscure', e.target.checked); refresh(); };
+  s.querySelector('#fReset')?.addEventListener('click', () => { setPref('noDlc', true); setPref('obscure', true); setPref('hideG', []); setPref('hideT', []); refresh(); });
+}
+const filterChanged = () => { const p = P(); return !p.noDlc || !p.obscure || p.hideG.length > 0 || p.hideT.length > 0; };
+const ppChanged = () => [...P().pp].sort().join() !== [...DEF_PREFS.pp].sort().join();
+function platSheet() {
+  const p = P();
+  $('#sheet').innerHTML = head('منصات بحث RAWG') + `<p class="mute" style="margin-top:0">تنحفظ لكل بحوثك الجاية.${p.pp.length ? '' : ' ما اخترت شي، فتطلع كل المنصات.'}</p>
+    <div class="pf">${PPLATS.map(([id, n]) => `<button class="chip ${p.pp.includes(id) ? 'on' : ''}" data-pp="${id}">${esc(n)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:14px"><button class="btn sm" data-close>تم</button>${ppChanged() ? '<button class="btn sec sm" id="ppR">رجّع الأصل</button>' : ''}</div>`;
+  $('#sheet').querySelectorAll('[data-pp]').forEach(b => b.onclick = () => { const v = +b.dataset.pp, a = P().pp; setPref('pp', a.includes(v) ? a.filter(x => x !== v) : [...a, v]); refresh(); });
+  $('#ppR')?.addEventListener('click', () => { setPref('pp', DEF_PREFS.pp); refresh(); });
 }
 
 /* ---------- sync with my account ---------- */
@@ -1416,7 +1672,7 @@ async function fillScores() {
 }
 
 /* ---------- people: profiles, friends, reviews, community tags, shared collections ---------- */
-const S = { gate: false, lshares: [], profs: new Map(), friends: [], reviews: new Map(), ctags: new Map(), cols: [], members: [], loaded: 0, mod: false, shared: new Map(), hideBy: new Set() };
+const S = { gate: false, lshares: [], links: [], profs: new Map(), friends: [], reviews: new Map(), ctags: new Map(), cols: [], members: [], loaded: 0, mod: false, shared: new Map(), hideBy: new Set() };
 const PCOLS = ['#4cc9f0', '#ff5d73', '#5fd38d', '#ffc857', '#b388ff', '#ff8a3d', '#00d1b2', '#f15bb5', '#3d7bff', '#e63946', '#2ec4b6', '#ffd60a', '#9d4edd', '#fb8500', '#80ed99', '#ff99c8'];
 const PMARKS = ['★', '♦', '●', '▲', '♥', '⚡', '☾', '♞'];
 const me = () => user && S.profs.get(user.id);
@@ -1434,25 +1690,26 @@ async function loadSocial(force) {
   if (!user || (!force && now() - S.loaded < 60000)) return;
   S.loaded = now();
   try {
-    const [p, f, r, t, c, m, mod, ls] = await Promise.all([
+    const [p, f, r, t, c, m, mod, ls, lk] = await Promise.all([
       sb.from('profiles').select('id,username,display_name,avatar,color,mark,privacy'),
       sb.from('friends').select('requester,addressee,status'),
       sb.from('reviews').select('game,user_id,score,body,updated_at'),
       sb.from('game_tags').select('game,tag,user_id'),
-      sb.from('shared_cols').select('id,owner,name,kind,src_col,created_at'),
+      sb.from('shared_cols').select('id,owner,name,kind,src_col,look,created_at'),
       sb.from('shared_members').select('col,member,src_col'),
       sb.rpc('is_mod'),
-      sb.from('lib_shares').select('requester,addressee,what,status')]);
+      sb.from('lib_shares').select('requester,addressee,what,status'),
+      sb.from('links').select('id,kind,src')]);
     if (p.error) throw p.error;
     S.profs = new Map((p.data || []).map(x => [x.id, x]));
     if (!S.profs.has(user.id)) { await sb.from('profiles').insert({ id: user.id }).then(() => {}, () => {}); S.profs.set(user.id, { id: user.id, color: '#4cc9f0', mark: '★', privacy: 'friends' }); }
-    S.friends = f.data || []; S.cols = c.data || []; S.members = m.data || []; S.mod = !!mod.data; S.lshares = ls.data || [];
+    S.friends = f.data || []; S.cols = c.data || []; S.members = m.data || []; S.mod = !!mod.data; S.lshares = ls.data || []; S.links = lk.data || [];
     S.reviews = new Map(); for (const x of r.data || []) { if (!S.reviews.has(x.game)) S.reviews.set(x.game, []); S.reviews.get(x.game).push(x); }
     S.ctags = new Map(); for (const x of t.data || []) { if (!S.ctags.has(x.game)) S.ctags.set(x.game, new Map()); const g = S.ctags.get(x.game); if (!g.has(x.tag)) g.set(x.tag, new Set()); g.get(x.tag).add(x.user_id); }
   } catch { S.loaded = 0; }
   meBtn(); invite();
   if (me() && !me().username && !S.gate) { S.gate = true; openSheet(gateSheet); }
-  if (!$('#ov').hidden && stack.length) refresh(); else if (view === 'cat') drawCat(); else render();
+  if (!$('#ov').hidden && stack.length) refreshAll(); else if (view === 'cat') drawCat(); else render();
 }
 function meBtn() {
   const b = $('#meBtn'); if (!b) return;
@@ -1539,6 +1796,7 @@ function socialBlock(gid, el) {
   if (!user) { el.innerHTML = ''; return; }
   const list = (S.reviews.get(gid) || []).slice().sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
   const mine = list.find(r => r.user_id === user.id), agg = revAgg(gid);
+  const top = ctUsage().filter(([t]) => !S.ctags.get(gid)?.has(t)).slice(0, 10);
   const tags = [...(S.ctags.get(gid) || new Map())].map(([t, us]) => [t, us]).sort((a, b) => b[1].size - a[1].size);
   el.innerHTML = `<div class="rv"><h3>تقييم ربعنا</h3>
       <div class="big">${agg ? `<span class="mc ${mcCls(agg.avg)}">${agg.avg}</span><span>من 100 · ${agg.n} ${agg.n === 1 ? 'تقييم' : 'تقييمات'}</span>` : '<span class="mute" style="color:#cfc4ff">ما أحد قيّمها للحين. كن أول واحد.</span>'}</div>
@@ -1547,9 +1805,8 @@ function socialBlock(gid, el) {
         <textarea name="b" rows="2" placeholder="تعليقك (اختياري)" dir="auto">${esc(mine?.body || '')}</textarea>
         <div class="row" style="margin-top:8px"><button class="btn sm">${mine ? 'تحديث تقييمي' : 'احفظ تقييمي'}</button></div></form></div>
     <div class="blk"><h3>هاشتاقات المجتمع</h3>
-      <div class="row">${tags.map(([t, us]) => `<button class="chip ${us.has(user.id) ? 'on' : ''}" data-ct="${esc(t)}">#${esc(t)} <span class="n">${us.size}</span></button>${S.mod ? `<button class="chip" data-modct="${esc(t)}" title="حذف للكل">✕</button>` : ''}`).join('') || '<span class="mute">ما فيه هاشتاقات للحين.</span>'}</div>
-      <form class="li" id="ctf"><input name="t" maxlength="40" placeholder="أضف هاشتاق يوصف اللعبة، مثل: قصة حزينة" dir="auto"><button class="btn sm sec">إضافة</button></form>
-      <p class="mute" style="margin:4px 0 0">اضغط أي هاشتاق تتفق معه عشان يزيد عدده.</p></div>`;
+      <div class="row">${tags.map(([t, us]) => `<button class="chip ${us.has(user.id) ? 'on' : ''}" data-ct="${esc(t)}">#${esc(t)} <span class="n">${us.size}</span></button>${S.mod ? `<button class="chip" data-modct="${esc(t)}" title="حذف للكل">🚫</button>` : ''}`).join('') || '<span class="mute">ما فيه هاشتاقات للحين</span>'}<button class="chip add" id="ctAdd" aria-label="أضف هاشتاق" style="font-size:20px;padding:2px 14px">＋</button></div>
+      ${top.length ? `<p class="mute" style="margin:10px 0 6px">الأكثر استعمالاً، اضغط أي واحد ينضاف لها:</p><div class="row">${top.map(([t, n]) => `<button class="chip sub" data-ct="${esc(t)}">+ #${esc(t)} <span class="n">${n}</span></button>`).join('')}</div>` : ''}</div>`;
   const f = el.querySelector('#rvf');
   f.s.oninput = () => el.querySelector('#rvn').textContent = f.s.value;
   f.onsubmit = async e => {
@@ -1569,11 +1826,37 @@ function socialBlock(gid, el) {
     const { error } = await q; if (error) return toast('تعذّر الحفظ'); loadSocial(true);
   });
   el.querySelectorAll('[data-modct]').forEach(b => b.onclick = async () => { if (await ask(`تحذف #${b.dataset.modct} من هذي اللعبة للكل؟`, 'حذف')) { await sb.rpc('mod_remove_tag', { gid, t: b.dataset.modct }); loadSocial(true); } });
-  el.querySelector('#ctf').onsubmit = async e => {
-    e.preventDefault(); const t = e.target.t.value.trim().replace(/^#/, '').slice(0, 40); if (!t) return;
-    const { error } = await sb.from('game_tags').insert({ game: gid, tag: t, user_id: user.id });
-    if (error && !/duplicate/i.test(error.message)) return toast('تعذّر الحفظ');
-    e.target.reset(); loadSocial(true);
+  el.querySelector('#ctAdd').onclick = () => openSheet(ctSheet(gid), true);
+}
+/* community hashtags: how often each is used, and forgiving comparison */
+function ctUsage() { const m = new Map(); for (const g of S.ctags.values()) for (const [t, us] of g) m.set(t, (m.get(t) || 0) + us.size); return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ar')); }
+const ctClean = s => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640#]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+const ctKey = s => ctClean(s).replace(/[\s\-_]+/g, '');                              // same hashtag
+const ctLoose = s => ctClean(s).split(/[\s\-_]+/).map(w => w.replace(/ت$/, 'ه')).join(''); // close enough to suggest
+async function addCt(gid, t) {
+  const { error } = await sb.from('game_tags').insert({ game: gid, tag: t, user_id: user.id });
+  if (error && !/duplicate/i.test(error.message)) { toast('تعذّر الحفظ'); return false; }
+  return true;
+}
+function ctSheet(gid) {
+  return () => {
+    $('#sheet').innerHTML = head('هاشتاقات المجتمع') + `<input id="ctq" maxlength="40" placeholder="ابحث أو اكتب هاشتاق جديد…" autocomplete="off" dir="auto"><div id="ctl"></div>`;
+    const inp = $('#ctq'), list = $('#ctl');
+    const draw = () => {
+      const q = inp.value.trim().replace(/^#+/, '').trim(), all = ctUsage(), on = t => S.ctags.get(gid)?.get(t)?.has(user.id);
+      const hit = q ? all.filter(([t]) => ctLoose(t).includes(ctLoose(q)) || ctKey(t).includes(ctKey(q))) : all;
+      const same = q && all.find(([t]) => ctKey(t) === ctKey(q));
+      const chip = ([t, n]) => `<button class="chip ${on(t) ? 'on' : ''}" data-cta="${esc(t)}">#${esc(t)} <span class="n">${n}</span></button>`;
+      list.innerHTML = (q ? `<p class="mute" style="margin:10px 0 6px">${hit.length ? 'موجود من قبل:' : 'ما فيه شي قريب منه.'}</p>` : '<p class="mute" style="margin:10px 0 6px">كل الهاشتاقات. اللي ملوّن أنت حاطه على اللعبة.</p>')
+        + `<div class="row">${hit.slice(0, 80).map(chip).join('')}${q && !same && ctKey(q) ? `<button class="chip add" data-ctn="${esc(q)}">＋ إنشاء #${esc(q)}</button>` : ''}</div>`;
+      list.querySelectorAll('[data-cta],[data-ctn]').forEach(b => b.onclick = async () => {
+        const t = b.dataset.cta || b.dataset.ctn; b.disabled = true;
+        if (b.dataset.cta && on(t)) { const { error } = await sb.from('game_tags').delete().eq('game', gid).eq('tag', t).eq('user_id', user.id); if (error) toast('تعذّر الحفظ'); }
+        else if (!(await addCt(gid, t))) return draw();
+        S.loaded = 0; await loadSocial(true);
+      });
+    };
+    inp.oninput = draw; draw();
   };
 }
 
@@ -1587,7 +1870,7 @@ function bindSharedChips(root, gid) {
     const cid = b.dataset.shc, on = b.classList.contains('on');
     const { error } = on ? await sb.from('shared_items').delete().eq('col', cid).eq('game', gid) : await sb.from('shared_items').insert({ col: cid, game: gid, added_by: user.id });
     if (error) return toast('تعذّر الحفظ');
-    S.shared.delete(cid); await loadShared(cid); refresh(); if (F.shared === cid) renderGrid();
+    S.shared.delete(cid); await loadShared(cid); refresh();
   });
 }
 const normRow = g => g.rawg ? { id: g.rawg, name: g.name, name_ar: g.name_ar, img: g.img, thumb: g.img, year: g.year, plats: g.plats, genres: g.genres, meta: g.meta, slug: g.slug, rating: g.rating, ratings_count: g.ratings_count, metacritic: g.metacritic, _own: g.own } : g;
@@ -1601,67 +1884,184 @@ async function loadShared(cid, force) {
 }
 const KIND_LBL = { shared: 'مشتركة', merge: 'مدموجة', view: 'للمشاهدة' };
 
-/* share a collection with a friend: pick the collection (or a new one), the friend, then the type */
+/* share a collection: with a friend inside the app, or outside it */
+function shareMenu(cid) {
+  return () => {
+    const c = db.cols[cid]; if (!c) return closeSheet();
+    $('#sheet').innerHTML = head(`شارك "${esc(c.name)}"`) + `<button class="own-opt" id="smF"><span class="ic" style="background:#2b5bd7;font-size:24px">👥</span><span style="flex:1"><b>مع صديق في التطبيق</b><br><span class="mute">مشتركة، أو مدموجة، أو للمشاهدة</span></span></button>${outBlock('col', cid)}`;
+    $('#smF').onclick = () => openSheet(shareFlow({ col: cid }), true);
+    bindOut('col', cid, c.name, () => colGames(cid), effLook('c:' + cid, c));
+  };
+}
+const optBtn = (k, bg, ic, t, d) => `<button class="own-opt" data-sk="${k}"><span class="ic" style="background:${bg};font-size:24px">${ic}</span><span style="flex:1"><b>${t}</b><br><span class="mute">${d}</span></span></button>`;
 function shareFlow(o) {
   const st = { friend: o.friend || '', col: o.col || '', kind: '' };
   return () => {
-    const step = !st.col ? 'col' : !st.friend ? 'friend' : 'kind';
-    let h = head('شارك مجموعة');
-    if (step === 'col') {
-      h += `<p class="mute" style="margin-top:0">مع ${esc(pName(st.friend))} · اختر المجموعة</p><button class="li" data-sf="new" style="width:100%;text-align:start"><span class="chip on">＋</span><span style="flex:1">مجموعة جديدة</span></button>`
-        + live(db.cols).sort(sortAr).map(c => `<button class="li" data-sf="${esc(c.id)}" style="width:100%;text-align:start"><i class="pdot" style="background:${esc(c.color || '#888')}"></i><span style="flex:1">${esc(c.name)}</span><span class="mute">${live(db.games).filter(g => (g.cols || []).includes(c.id)).length}</span></button>`).join('');
-    } else if (step === 'friend') {
-      h += `<p class="mute" style="margin-top:0">"${esc(st.col === 'new' ? 'مجموعة جديدة' : colName(st.col))}" · مع مين؟</p>` + (friendIds().map(f => `<button class="li" data-sfr="${esc(f)}" style="width:100%;text-align:start">${avatar(f, 28)}<span style="flex:1">${esc(pName(f))}</span>›</button>`).join('') || '<p class="mute">لازم يكون عندك أصدقاء. أضفهم من ملفك.</p>');
-    } else {
-      const isNew = st.col === 'new';
-      h += `<p class="mute" style="margin-top:0">${isNew ? 'مجموعة جديدة' : `"${esc(colName(st.col))}"`} مع ${esc(pName(st.friend))} · وش نوعها؟</p>
-        <button class="own-opt" data-sk="shared"><span class="ic" style="background:#2b5bd7">👥</span><span style="flex:1"><b>مشتركة</b><br><span class="mute">تعدّلونها أنتم الاثنين. ${isNew ? 'تبدأ فاضية.' : 'تنسخ ألعابها، والأصلية تبقى مستقلة عندك.'}</span></span></button>
-        <button class="own-opt" data-sk="merge"><span class="ic" style="background:#8a3fd1">🔗</span><span style="flex:1"><b>مدموجة</b><br><span class="mute">كل واحد يحتفظ بمجموعته وتنعرض مع بعض. تقدرون تطلعون وقت ما تبون بدون ما يروح شي.</span></span></button>
-        <button class="own-opt" data-sk="view"><span class="ic" style="background:#2f8f5b">👁</span><span style="flex:1"><b>للمشاهدة</b><br><span class="mute">يشوفها بس وما يعدّل.</span></span></button>`;
-    }
-    $('#sheet').innerHTML = h;
-    const sh = $('#sheet');
-    sh.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { st.col = b.dataset.sf; refresh(); });
+    let h = head('شارك مجموعة'); const sub = t => `<p class="mute" style="margin-top:0">${t}</p>`;
+    const cols = () => live(db.cols).sort(sortAr).map(c => `<button class="li" data-sf="${esc(c.id)}" style="width:100%;text-align:start"><i class="pdot" style="background:${esc(c.color || '#888')}"></i><span style="flex:1">${esc(c.name)}</span><span class="mute">${colGames(c.id).length}</span></button>`).join('') || '<p class="mute">ما عندك مجموعات للحين.</p>';
+    if (!st.friend) h += sub(`"${esc(colName(st.col))}" · مع مين؟`) + (friendIds().map(f => `<button class="li" data-sfr="${esc(f)}" style="width:100%;text-align:start">${avatar(f, 28)}<span style="flex:1">${esc(pName(f))}</span>›</button>`).join('') || '<p class="mute">لازم يكون عندك أصدقاء. أضفهم من ملفك.</p>');
+    else if (st.col) h += sub(`"${esc(colName(st.col))}" مع ${esc(pName(st.friend))} · وش نوعها؟`)
+      + optBtn('conv', '#2b5bd7', '👥', 'تحويلها لمشتركة', 'تتحول هي نفسها، وتعدّلون عليها أنتم الاثنين. ما يبقى لها نسخة ثانية.')
+      + optBtn('merge', '#8a3fd1', '🔗', 'مدموجة', 'كل واحد يحتفظ بمجموعته وتنعرض مع بعض. تطلعون وقت ما تبون بدون ما يروح شي.')
+      + optBtn('view', '#2f8f5b', '👁', 'للمشاهدة', 'يشوفها بس وما يعدّل.');
+    else if (!st.kind) h += sub(`مع ${esc(pName(st.friend))}`)
+      + optBtn('new', '#2b5bd7', '＋', 'مشتركة: إنشاء جديدة', 'تبدأ فاضية، وتعدّلون عليها أنتم الاثنين.')
+      + optBtn('conv', '#2f6fb0', '👥', 'مشتركة: تحويل مجموعة موجودة', 'مجموعتك نفسها تصير مشتركة. ما يبقى لها نسخة ثانية.')
+      + optBtn('merge', '#8a3fd1', '🔗', 'مدموجة', 'كل واحد يحتفظ بمجموعته وتنعرض مع بعض.');
+    else h += sub(st.kind === 'conv' ? 'أي مجموعة تتحول لمشتركة؟' : 'أي مجموعة من عندك تدمجها؟') + cols();
+    $('#sheet').innerHTML = h; const sh = $('#sheet');
+    const go = async (kind, cid) => {
+      sh.querySelectorAll('button:not([data-close])').forEach(x => x.disabled = true);
+      const id = kind === 'new' ? await makeShared(st.friend) : kind === 'conv' ? await convertCol(cid, st.friend) : await makeLinked(kind, cid, st.friend);
+      if (!id) return refresh();
+      await loadSocial(true); closeSheet(); if (view !== 'lib') setView('lib'); F.tab = 'cols'; F.col = ''; F.shared = id; render(); loadShared(id, true).then(() => render());
+    };
     sh.querySelectorAll('[data-sfr]').forEach(b => b.onclick = () => { st.friend = b.dataset.sfr; refresh(); });
-    sh.querySelectorAll('[data-sk]').forEach(b => b.onclick = async () => {
-      let cid = st.col, name;
-      if (cid === 'new') {
-        name = (await promptText('اسم المجموعة الجديدة')).trim(); if (!name) return;
-        if (b.dataset.sk !== 'shared') { cid = 'c' + uid(); db.cols[cid] = touch({ id: cid, name, color: PCOLS[0] }); save(); }
-      } else name = colName(cid);
-      sh.querySelectorAll('button').forEach(x => x.disabled = true);
-      const kind = b.dataset.sk, src = kind === 'shared' ? null : cid;
-      const { data, error } = await sb.from('shared_cols').insert({ owner: user.id, name, kind, src_col: src }).select('id').single();
-      if (error) { toast('تعذّر الإنشاء'); return refresh(); }
-      const m = await sb.from('shared_members').insert({ col: data.id, member: st.friend });
-      if (m.error) { await sb.from('shared_cols').delete().eq('id', data.id); toast('لازم تكونون أصدقاء'); return refresh(); }
-      if (kind === 'shared' && cid !== 'new') {
-        const rows = live(db.games).filter(g => (g.cols || []).includes(cid) && g.rawg).map(g => ({ col: data.id, game: g.rawg, added_by: user.id }));
-        if (rows.length) await sb.from('shared_items').insert(rows);
-      }
-      const c0 = db.cols[cid]; if (c0 && c0.priv && Array.isArray(c0.access) && !c0.access.includes(st.friend)) { c0.access = [...c0.access, st.friend]; touch(c0); save(); }
-      toast(kind === 'merge' ? 'انرسلت، ينتظر صديقك يختار مجموعته' : 'تمت المشاركة ✓', true);
-      await loadSocial(true); closeSheet(); F.tab = 'cols'; F.col = ''; F.shared = data.id; loadShared(data.id, true).then(() => renderGrid()); render();
-    });
+    sh.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => go(st.kind, b.dataset.sf));
+    sh.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => { const k = b.dataset.sk; if (k === 'new' || st.col) return go(k, st.col); st.kind = k; refresh(); });
   };
 }
+async function makeShared(friend) {
+  const n = (await promptText('اسم المجموعة الجديدة')).trim(); if (!n) return null;
+  const { data, error } = await sb.rpc('make_shared', { n: n.slice(0, 60), lk: { color: PCOLS[0], dir: 'one' }, gids: [], other: friend });
+  if (error) { toast('تعذّر الإنشاء'); return null; }
+  toast('تمت المشاركة ✓', true); return data;
+}
+/* my collection becomes the shared one; games that are not on RAWG cannot move and stay in my hub */
+async function convertCol(cid, friend) {
+  const c = db.cols[cid], gs = colGames(cid), ids = gs.filter(g => g.rawg).map(g => g.rawg), known = new Set();
+  for (let i = 0; i < ids.length; i += 200) { const { data, error } = await sb.from('games').select('id').in('id', ids.slice(i, i + 200)); if (error) { toast('تعذّر الاتصال'); return null; } data.forEach(r => known.add(r.id)); }
+  const out = gs.filter(g => !g.rawg || !known.has(g.rawg));
+  if (!(await ask(`"${c.name}" تتحول لمجموعة مشتركة مع ${pName(friend)}، وما يبقى لها نسخة ثانية عندك.` + (out.length ? ` هذي ما تقدر تدخلها لأنها مو في RAWG، وتبقى في المركز: ${out.map(g => g.name).join('، ')}.` : ''), 'تحويل'))) return null;
+  const look = Object.fromEntries([...LOOK, 'desc'].filter(k => c[k] != null).map(k => [k, c[k]]));
+  const { data: id, error } = await sb.rpc('make_shared', { n: c.name.slice(0, 60), lk: look, gids: [...known], other: friend });
+  if (error || !id) { toast('تعذّر التحويل، ومجموعتك زي ما هي'); return null; }
+  if (c.cover) { // move the cover to the collection's own folder so both can change it later
+    try {
+      const r = await fetch(c.cover); if (!r.ok) throw 0; const path = `shared/${id}/${now()}.jpg`, up = await sb.storage.from('avatars').upload(path, await r.blob(), { contentType: 'image/jpeg' }); if (up.error) throw up.error;
+      const { data: ok } = await sb.rpc('set_look', { cid: id, n: null, lk: { ...look, cover: sb.storage.from('avatars').getPublicUrl(path).data.publicUrl } }); if (ok) dropPics(c.cover);
+    } catch { }
+  }
+  const my = myLook('c:' + cid); if (my) { const all = { ...P().looks, ['s:' + id]: my }; delete all['c:' + cid]; setPref('looks', all); }
+  for (const g of gs) { g.cols = g.cols.filter(x => x !== cid); touch(g); }
+  killCol(cid, true); toast('صارت مشتركة ✓', true); return id;
+}
+async function makeLinked(kind, cid, friend) {
+  const c = db.cols[cid], { cover, coverMode, color, dir, pick, desc } = c;
+  const { data, error } = await sb.from('shared_cols').insert({ owner: user.id, name: c.name.slice(0, 60), kind, src_col: cid, look: { cover, coverMode, color, dir, pick, desc } }).select('id').single();
+  if (error) { toast('تعذّر الإنشاء'); return null; }
+  const m = await sb.from('shared_members').insert({ col: data.id, member: friend });
+  if (m.error) { await sb.from('shared_cols').delete().eq('id', data.id); toast('لازم تكونون أصدقاء'); return null; }
+  if (c.priv && Array.isArray(c.access) && !c.access.includes(friend)) { c.access = [...c.access, friend]; touch(c); save(); }
+  toast(kind === 'merge' ? 'انرسلت، ينتظر صديقك يختار مجموعته' : 'تمت المشاركة ✓', true); return data.id;
+}
+function inviteSheet(cid) {
+  return () => {
+    const c = S.cols.find(x => x.id === cid); if (!c) return closeSheet();
+    const l = friendIds().filter(f => !S.members.some(m => m.col === cid && m.member === f));
+    $('#sheet').innerHTML = head(`أضف صديق إلى "${esc(c.name)}"`) + (l.map(f => `<button class="li" data-iv="${esc(f)}" style="width:100%;text-align:start">${avatar(f, 28)}<span style="flex:1">${esc(pName(f))}</span><span class="chip">أضفه</span></button>`).join('') || '<p class="mute">كل أصدقائك موجودين فيها، أو ما عندك أصدقاء.</p>');
+    $('#sheet').querySelectorAll('[data-iv]').forEach(b => b.onclick = async () => { b.disabled = true; const { error } = await sb.from('shared_members').insert({ col: cid, member: b.dataset.iv }); toast(error ? 'تعذّرت الإضافة' : 'انضاف ✓', !error); await loadSocial(true); closeSheet(); });
+  };
+}
+function choose(msg, opts) {
+  return new Promise(res => {
+    $('#dlg').innerHTML = `<p>${esc(msg)}</p><div style="display:flex;flex-direction:column;gap:8px">${opts.map(([k, t, cls]) => `<button class="btn ${cls || 'sec'}" data-a="${k}">${esc(t)}</button>`).join('')}<button class="btn sec" data-a="">إلغاء</button></div>`;
+    $('#ov2').hidden = false; $('#dlg').onclick = e => { const a = e.target.closest('[data-a]'); if (!a) return; $('#ov2').hidden = true; res(a.dataset.a); };
+  });
+}
+async function leaveCol(c) {
+  const l = lone(c), sh = c.kind === 'shared', own = c.owner === user.id;
+  const a = await choose(l ? `ما فيها غيرك، فلو حذفتها تروح نهائي. تبي تاخذ نسخة قبل؟` : sh ? `تطلع من "${c.name}"؟ تبقى كاملة عند الباقي. تبي تاخذ نسخة معك؟` : own ? `توقف مشاركة "${c.name}"؟ مجموعتك الأصلية تبقى عندك.` : `تطلع من "${c.name}"؟ ما يروح عليك شي من ألعابك.`,
+    sh ? [['copy', l ? 'خذ نسخة واحذفها' : 'اطلع وخذ نسخة', ' '], ['go', l ? 'احذفها نهائي' : 'اطلع بدون نسخة']] : [['go', own ? 'أوقف المشاركة' : 'خروج', ' ']]);
+  if (!a) return;
+  if (a === 'copy') { const d = await loadShared(c.id, true); if (!d) return toast('تعذّر أخذ النسخة، ما طلعت منها'); await newColFrom(c.name, shGames(c.id), c.look || {}); }
+  if (c.look?.cover && (l || (own && !sh && c.look.cover.includes('/shared/')))) await dropPics(c.look.cover);
+  const { data, error } = await sb.rpc('leave_shared', { cid: c.id }); if (error || !data) return toast('تعذّر الخروج');
+  const all = { ...(P().looks || {}) }; if (all['s:' + c.id]) { dropPics(all['s:' + c.id].cover?.includes('/shared/') ? '' : all['s:' + c.id].cover); delete all['s:' + c.id]; setPref('looks', all); }
+  S.shared.delete(c.id); F.shared = ''; toast(a === 'copy' ? 'طلعت، ونسختك في كولكشنات ✓' : 'تم ✓', true); await loadSocial(true); render();
+}
+
+/* ---- share outside the app: a link anyone can open, or a picture ---- */
+const outBlock = (kind, src) => {
+  const l = S.links.find(x => x.kind === kind && x.src === (src || ''));
+  return `<div class="set"><b>برا التطبيق</b><div><h4>رابط</h4>${l ? `<div class="li" style="margin:0"><input readonly id="olk" dir="ltr" value="${esc(linkUrl(l.id))}"></div><div class="row" style="margin-top:8px"><button class="btn sm" id="olShare">إرسال</button><button class="btn sec sm" id="olCopy">نسخ الرابط</button><button class="btn sec sm danger" id="olStop">إيقاف الرابط</button></div>` : '<button class="btn sm" id="olMake">سوّ رابط</button>'}
+      <p class="mute" style="margin:6px 0 0">أي أحد معه الرابط يشوفها بدون حساب، وما يقدر يعدّل.${kind === 'own' ? ' تظهر له المنصة واسم الحساب.' : ''} تتحدث لحالها، وتوقفها متى ما تبي.</p></div>
+    <div><h4>صورة</h4><button class="btn sec sm" id="olPic">سوّ صورة للستوري</button></div></div>`;
+};
+const linkUrl = id => location.origin + location.pathname + '?l=' + id;
+function bindOut(kind, src, title, games, look = {}) {
+  const l = S.links.find(x => x.kind === kind && x.src === (src || '')), on = (id, f) => $(id)?.addEventListener('click', f);
+  on('#olMake', async e => { e.target.disabled = true; const { data, error } = await sb.from('links').insert({ kind, src: src || '' }).select('id,kind,src').single(); if (error) { e.target.disabled = false; return toast('تعذّر إنشاء الرابط'); } S.links.push(data); refresh(); });
+  on('#olCopy', async () => { try { await navigator.clipboard.writeText(linkUrl(l.id)); toast('تم نسخ الرابط ✓', true); } catch { $('#olk').select(); toast('انسخه يدوي من الخانة'); } });
+  on('#olShare', async () => { if (!navigator.share) return $('#olCopy').click(); try { await navigator.share({ title, url: linkUrl(l.id) }); } catch { } });
+  on('#olStop', async () => { if (!(await ask('توقف الرابط؟ اللي معه الرابط ما يقدر يفتحها بعدها.', 'إيقاف'))) return; const { error } = await sb.from('links').delete().eq('id', l.id); if (error) return toast('تعذّر الإيقاف'); S.links = S.links.filter(x => x !== l); toast('انوقف الرابط', true); refresh(); });
+  on('#olPic', async e => { const b = e.target; b.disabled = true; b.textContent = 'جاري الرسم…'; try { const blob = await storyPic(title, games(), look.color); openSheet(picSheet(blob, title), true); } catch { toast('تعذّر رسم الصورة'); } b.disabled = false; b.textContent = 'سوّ صورة للستوري'; });
+}
+function outSheet(kind, src, title, games, look) { return () => { $('#sheet').innerHTML = head(`شارك "${esc(title)}"`) + outBlock(kind, src); bindOut(kind, src, title, games, look); }; }
+async function storyPic(title, games, color = '#4cc9f0') {
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); await document.fonts.ready;
+  const F2 = '"IBM Plex Sans Arabic",system-ui,sans-serif', g0 = x.createLinearGradient(0, 0, W, H); g0.addColorStop(0, '#1b2140'); g0.addColorStop(1, '#0d0f18'); x.fillStyle = g0; x.fillRect(0, 0, W, H);
+  x.fillStyle = color; x.fillRect(0, 0, W, 14); x.textAlign = 'center'; x.direction = 'rtl'; x.fillStyle = '#fff';
+  const fit = (t, size, w) => { do { x.font = `700 ${size}px ${F2}`; size -= 4; } while (x.measureText(t).width > w && size > 20); };
+  fit(title, 84, W - 120); x.fillText(title, W / 2, 250); x.font = `500 38px ${F2}`; x.fillStyle = '#aab1c9'; x.fillText(`${games.length} لعبة · ${pName(user.id)}`, W / 2, 318);
+  const n = games.length, col = n <= 2 ? 1 : n <= 6 ? 2 : n <= 15 ? 3 : 4, show = Math.min(n, col === 1 ? 2 : col === 2 ? 6 : col === 3 ? 15 : 28), pad = 60, gap = 24, w = (W - pad * 2 - gap * (col - 1)) / col, rows = Math.ceil(show / col), top = 390, h = Math.min((H - top - 170 - gap * (rows - 1)) / rows, w * .8), y0 = top + Math.max(0, (H - top - 170 - rows * h - (rows - 1) * gap) / 2);
+  const imgs = await Promise.all(games.slice(0, show).map(async g => { const u = crop(g.img || g.thumb); if (!u) return null; try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'pic=1'); return r.ok ? await createImageBitmap(await r.blob()) : null; } catch { return null; } }));
+  imgs.forEach((im, i) => {
+    const r = Math.floor(i / col), inRow = Math.min(col, show - r * col), px = (W - inRow * w - (inRow - 1) * gap) / 2 + (inRow - 1 - i % col) * (w + gap), py = y0 + r * (h + gap), th = col > 3 ? 0 : 54, ih = h - th;
+    x.save(); x.beginPath(); x.roundRect(px, py, w, h, 20); x.clip(); x.fillStyle = '#252939'; x.fillRect(px, py, w, h);
+    if (im) { const k = Math.max(w / im.width, ih / im.height), iw = im.width * k, hh = im.height * k; x.save(); x.beginPath(); x.rect(px, py, w, ih); x.clip(); x.drawImage(im, px + (w - iw) / 2, py + (ih - hh) / 2, iw, hh); x.restore(); }
+    else { x.fillStyle = '#eef0f7'; fit(games[i].name, 34, w - 24); x.fillText(games[i].name, px + w / 2, py + ih / 2 + 10); }
+    if (th) { x.fillStyle = '#eef0f7'; x.font = `700 ${col === 1 ? 34 : 25}px ${F2}`; let t = games[i].name; while (x.measureText(t).width > w - 24 && t.length > 4) t = t.slice(0, -2); if (t !== games[i].name) t += '…'; x.direction = 'ltr'; x.fillText(t, px + w / 2, py + h - 18); x.direction = 'rtl'; }
+    x.restore();
+  });
+  x.fillStyle = '#aab1c9'; x.font = `500 34px ${F2}`; if (n > show) x.fillText(`و${n - show} لعبة ثانية`, W / 2, H - 120); x.fillText('مكتبة ألعابي', W / 2, H - 64);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('pic')), 'image/jpeg', .9));
+}
+function picSheet(blob, title) {
+  const url = URL.createObjectURL(blob), file = new File([blob], 'my-games.jpg', { type: 'image/jpeg' });
+  return () => {
+    const can = navigator.canShare?.({ files: [file] });
+    $('#sheet').innerHTML = head('الصورة جاهزة') + `<img src="${url}" alt="${esc(title)}" style="display:block;max-width:100%;max-height:58dvh;margin:auto;border-radius:14px"><div class="row" style="margin-top:12px">${can ? '<button class="btn" id="pcS" style="flex:1">إرسال أو حفظ</button>' : ''}<a class="btn ${can ? 'sec' : ''}" href="${url}" download="my-games.jpg" style="flex:1;text-decoration:none">تنزيل</a></div>`;
+    $('#pcS')?.addEventListener('click', async () => { try { await navigator.share({ files: [file] }); } catch { } });
+  };
+}
+/* the page someone sees when they open a public link */
+async function publicPage(tok) {
+  document.querySelectorAll('#libView,#catView,#bnav').forEach(e => { e.hidden = true; e.style.display = 'none'; }); const el = $('#pubView'); el.hidden = false; el.innerHTML = '<div class="empty"><p>جاري التحميل…</p></div>';
+  const { data: d, error } = await sb.rpc('link_open', { tok });
+  const app = `<p style="text-align:center;margin-top:20px"><a href="${esc(location.pathname)}">افتح مكتبة ألعابي</a></p>`;
+  if (error || !d) { el.innerHTML = `<div class="empty"><p>${error ? 'تعذّر التحميل، تأكد من النت وحدّث الصفحة.' : 'الرابط هذا انوقف أو ما هو صحيح.'}</p></div>${app}`; return; }
+  const look = d.look || {}, title = d.title || (d.kind === 'own' ? 'الألعاب اللي أملكها' : 'مرغوباتي'), gs = (d.games || []).map(g => ({ id: g.id, name: g.n, name_ar: g.a, year: g.y, img: g.i, plats: g.p, own: g.o })); document.title = title;
+  let q = '';
+  el.innerHTML = `<div class="pubh" style="border-color:${esc(look.color || d.who?.color || '#4cc9f0')}">${look.cover ? `<div class="sqc" style="background-image:url('${esc(look.cover)}')"></div>` : ''}<div><h1>${esc(title)}</h1>${look.desc ? `<p style="margin:0 0 6px">${esc(look.desc)}</p>` : ''}<span class="mute">${esc(d.who?.name || '')} · ${gs.length} لعبة</span></div></div>
+    <input type="search" id="pq" placeholder="ابحث…" autocomplete="off" style="margin-bottom:12px"><div class="grid" id="pgr"></div>${app}`;
+  const draw = () => { const l = gs.filter(g => !q || g.name.toLowerCase().includes(q) || normAr(g.name_ar).includes(normAr(q) || '\u0000')); $('#pgr').innerHTML = l.map(g => { const im = crop(g.img), c = `<div class="card"><div class="im" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b>${g.name_ar ? `<span class="ar">${esc(g.name_ar)}</span>` : ''}${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}${g.own?.length ? `<div class="tg">${g.own.map(ownBadge).join('')}</div>` : ''}</div></div>`; return g.own?.length ? `<div class="frame" style="${frameStyle(g)}">${c}</div>` : c; }).join('') || '<p class="mute">ما فيه ألعاب.</p>'; };
+  $('#pq').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); }; draw();
+}
 function sharedView() {
-  const c = S.cols.find(x => x.id === F.shared); if (!c) { F.shared = ''; return renderGrid(); }
+  const c = S.cols.find(x => x.id === F.shared); if (!c) { F.shared = ''; return render(); }
   const data = S.shared.get(c.id);
-  if (!data) { $('#grid').innerHTML = ''; $('#empty').hidden = false; $('#empty').innerHTML = '<p>جاري التحميل…</p>'; loadShared(c.id).then(() => F.shared === c.id && renderGrid()); return; }
-  const people = [c.owner, ...S.members.filter(m => m.col === c.id).map(m => m.member)];
+  if (!data) { $('#grid').innerHTML = ''; $('#empty').hidden = false; $('#empty').innerHTML = '<p>جاري التحميل…</p>'; loadShared(c.id).then(v => { if (F.shared !== c.id) return; if (v) render(); else $('#empty').innerHTML = '<p>تعذّر التحميل.</p>'; }); return; }
   const seen = new Map();
   for (const it of data.items) if (!S.hideBy.has(it.by)) { const k = it.row.id; if (!seen.has(k)) seen.set(k, { row: it.row, by: new Set() }); seen.get(k).by.add(it.by); }
-  const list = [...seen.values()];
+  const list = [...seen.values()].filter(x => matchQ(x.row));
   $('#count').textContent = `${list.length} لعبة · ${KIND_LBL[c.kind]}`;
-  const head2 = `<div class="markbar" style="grid-column:1/-1;flex-wrap:wrap"><button class="ib sm" data-shback="1">${icon('M9 6l6 6-6 6')}</button><span>👥 ${esc(c.name)} · ${KIND_LBL[c.kind]}</span>${people.map(id => `<button class="chip ${S.hideBy.has(id) ? '' : 'on'}" data-hideby="${esc(id)}">${avatar(id, 20)} ${esc(pName(id))}</button>`).join('')}<button class="chip" data-shref="1">تحديث</button>${c.owner === user?.id ? `<button class="chip" data-shdel="1">حذف المجموعة</button>` : `<button class="chip" data-shleave="1">خروج</button>`}</div>
-    ${c.kind === 'shared' ? '<p class="mute" style="grid-column:1/-1;margin:0">تضيف وتشيل من صفحة أي لعبة، من قسم "المجموعات المشتركة".</p>' : ''}`;
-  $('#grid').innerHTML = head2 + list.map(({ row, by }) => {
+  $('#grid').innerHTML = list.map(({ row, by }) => {
     const card = catCard(row).replace('<button class="card"', `<button class="card" style="outline:2px solid ${esc((S.profs.get([...by][0]) || {}).color || '#4cc9f0')};outline-offset:-2px"`);
     const marks = [...by].map(id => `<span class="orig ${id === c.owner ? '' : 'b'}">${avatar(id, 26)}</span>`).join('');
-    return card.replace('</button>', marks + '</button>');
+    return card.replace(/<\/button>$/, marks + '</button>');
   }).join('');
   $('#empty').hidden = !!list.length; if (!list.length) $('#empty').innerHTML = '<p>المجموعة فاضية.</p>';
+}
+/* a friend's collection, opened from their profile */
+function friendColSheet(uid, col, games) {
+  return () => {
+    $('#sheet').innerHTML = head(esc(col.name)) + `<div class="sq" style="width:170px;margin:0 auto 12px;border-color:${esc(col.color || '#33384d')}">${backdrop('f:' + col.id, col, games)}<div class="sh2"></div><div class="sqt"><b>${esc(col.name)}</b><span>${games.length} لعبة · ${esc(pName(uid))}</span></div></div>
+      ${col.desc ? `<p class="mute">${esc(col.desc)}</p>` : ''}<button class="btn" id="fcC" style="width:100%">نسخ المجموعة</button><div class="mini">${games.map(g => catCard(normRow(g))).join('') || '<span class="mute">فاضية.</span>'}</div>`;
+    remember(games.map(normRow).filter(r => typeof r.id === 'number' && !rowCache.has(r.id)));
+    $('#fcC').onclick = () => { setClip(col.name, games); closeSheet(); setView('lib'); F.tab = 'cols'; F.col = F.shared = ''; render(); };
+    $('#sheet').querySelectorAll('[data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
+  };
 }
 
 /* profile pages */
@@ -1673,16 +2073,6 @@ async function pickSrc(title) {
     $('#dlg').onclick = e => { const b = e.target.closest('[data-src],[data-a]'); if (!b) return; $('#ov2').hidden = true; res(b.dataset.src || ''); };
   });
 }
-async function makeShared(kind, friend) {
-  let src = null, name;
-  if (kind !== 'shared') { src = await pickSrc(kind === 'merge' ? 'أي مجموعة من عندك تدمجها؟' : 'أي مجموعة تشاركه يشاهدها؟'); if (!src) return; }
-  name = (await promptText('اسم المجموعة')).trim() || (kind === 'shared' ? 'ألعاب نبي نلعبها' : colSrcOptions().find(x => x[0] === src)?.[1] || 'مجموعة');
-  const { data, error } = await sb.from('shared_cols').insert({ owner: user.id, name, kind, src_col: src }).select('id').single();
-  if (error) return toast('تعذّر الإنشاء');
-  const m = await sb.from('shared_members').insert({ col: data.id, member: friend });
-  if (m.error) { await sb.from('shared_cols').delete().eq('id', data.id); return toast('لازم تكونون أصدقاء'); }
-  toast(kind === 'merge' ? 'انرسلت، ينتظر صديقك يختار مجموعته' : 'انسوت المجموعة'); await loadSocial(true);
-}
 const PRIV = { all: 'الكل', friends: 'الأصدقاء بس', me: 'أنا بس' };
 function profileSheet(uid) {
   let lib = null, tab = 'all', loading = false;
@@ -1690,7 +2080,7 @@ function profileSheet(uid) {
     if (!user) return openSheet(settingsSheet);
     const mine = uid === user.id, p = S.profs.get(uid) || {}, rel = mine ? '' : relation(uid);
     const games = mine ? live(db.games) : lib ? Object.values(lib.games || {}).filter(g => !g.d) : null;
-    if (!mine && !lib && !loading) { loading = true; sb.rpc('friend_lib', { uid }).then(({ data }) => { lib = data || { games: {}, hidden: true }; if (!data) lib.hidden = true; refresh(); }); }
+    if (!mine && !lib && !loading) { loading = true; sb.rpc('friend_lib', { uid }).then(({ data }) => { lib = data || { games: {}, hidden: true }; if (!data) lib.hidden = true; if (stack.length) refreshAll(); }); }
     const cnt = fn2 => games ? games.filter(fn2).length : '…';
     const TABS = [['all', 'الكل', () => true], ['wish', 'المرغوبة', g => g.wish], ['own', 'المملوكة', g => g.own?.length], ['done', 'أنهاها', g => g.st === 'done'], ['play', 'باقي', g => g.st === 'play'], ['drop', 'سحب', g => g.st === 'drop']];
     const show = games ? games.filter(TABS.find(t => t[0] === tab)[2]) : [];
@@ -1703,6 +2093,7 @@ function profileSheet(uid) {
       ${!mine && lib?.hidden ? '<p class="mute">ملفه خاص، أو لازم تكونون أصدقاء عشان تشوفه.</p>' : `
       <div class="stats"><div><b>${cnt(g => g.st === 'done')}</b><span>أنهاها</span></div><div><b>${cnt(g => g.st === 'drop')}</b><span>سحب عليها</span></div><div><b>${cnt(g => g.st === 'play')}</b><span>باقي ما خلصها</span></div><div><b>${cnt(() => true)}</b><span>كل ألعابه</span></div><div><b>${cnt(g => g.wish)}</b><span>المرغوبة</span></div><div><b>${cnt(g => g.own?.length)}</b><span>المملوكة</span></div></div>
       ${mine ? '' : `<div class="blk"><div class="pf">${TABS.map(([k, n]) => `<button class="chip ${tab === k ? 'on' : ''}" data-ptab="${k}">${n}</button>`).join('')}</div>
+        ${lib && Object.values(lib.cols || {}).some(c => !c.d) ? `<div class="blk"><h3>مجموعاته</h3><div class="grid sqs">${Object.values(lib.cols).filter(c => !c.d).map(c => { const g = games.filter(x => (x.cols || []).includes(c.id)); return square(`data-fcol="${esc(c.id)}"`, 'f:' + c.id, c, g, esc(c.name), g.length + ' لعبة'); }).join('')}</div></div>` : ''}
         <div class="mini">${games ? show.slice(0, 120).map(g => catCard(normRow(g))).join('') || '<span class="mute">ولا لعبة.</span>' : '<span class="mute">جاري التحميل…</span>'}</div></div>`}`}
       ${mine || !user ? '' : `<div class="blk"><h3>مشاركة الألعاب</h3><div class="row">${['own', 'wish'].map(w => { const x = S.lshares.find(l => l.what === w && (l.requester === uid || l.addressee === uid)); return x ? `<span class="chip">${w === 'own' ? 'المملوكة' : 'المرغوبة'}: ${x.status === 'accepted' ? 'متشاركين ✓' : 'بانتظار القبول'}</span>` : `<button class="btn sec sm" data-lsw="${w}">${w === 'own' ? 'شارك ألعابي المملوكة' : 'شارك مرغوباتي'}</button>`; }).join('')}</div>${rel === 'friend' ? '' : '<p class="mute">ينرسل معها طلب صداقة، لأن المشاركة تحتاج تكونون أصدقاء.</p>'}</div>`}
       ${mine ? '' : `<div class="blk row">${rel === 'friend' ? `<button class="btn sm" id="shareCol">👥 شارك مجموعة</button><button class="btn sec sm danger" id="unf">إلغاء الصداقة</button>`
@@ -1727,6 +2118,7 @@ function profileSheet(uid) {
     const saveP = async patch => { const { error } = await sb.from('profiles').update(patch).eq('id', user.id); if (error) { toast(/duplicate|unique/i.test(error.message) ? 'اسم المستخدم مأخوذ، جرّب غيره' : /check/i.test(error.message) ? 'اسم المستخدم: حروف إنجليزية وأرقام و _ . من 3 إلى 20' : 'تعذّر الحفظ'); return false; } await loadSocial(true); return true; };
     s.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { tab = b.dataset.ptab; refresh(); });
     s.querySelectorAll('.mini [data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
+    s.querySelectorAll('[data-fcol]').forEach(b => b.onclick = () => openSheet(friendColSheet(uid, lib.cols[b.dataset.fcol], games.filter(x => (x.cols || []).includes(b.dataset.fcol))), true));
     s.querySelectorAll('[data-openp]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openp), true));
     s.querySelector('#shareCol')?.addEventListener('click', () => openSheet(shareFlow({ friend: uid }), true));
     s.querySelectorAll('[data-lsw]').forEach(b => b.onclick = async () => { await askLibShare(b.dataset.lsw, uid); refresh(); });
@@ -1780,8 +2172,7 @@ $('#addBtn').onclick = () => openSheet(addSheet);
 $('#setBtn').onclick = () => openSheet(settingsSheet);
 $('#meBtn').onclick = () => openSheet(profileSheet(user?.id));
 $('#acct').onclick = () => openSheet(settingsSheet);
-$('#ov').onclick = e => { if (e.target.id === 'ov' || e.target.closest('[data-close]')) closeSheet(); else if (e.target.closest('[data-back]')) back(); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ov2').hidden) $('#ov2').hidden = true; else if (!$('#ov').hidden) closeSheet(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ov2').hidden) $('#ov2').hidden = true; else if (!$('#ov').hidden) back(); } });
 $('#q').oninput = e => { F.q = e.target.value; renderGrid(); };
 $('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; F.tab = b.dataset.tab; F.move = null; F.mine = ''; F.col = ''; F.shared = ''; F.open = true; render(); scrollTo(0, 0); };
 const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
@@ -1807,10 +2198,24 @@ $('#chips').onclick = e => {
   if (d.oa2 !== undefined) { F.ownA = d.oa2; return render(); }
   if (d.ws) { F.wishSort = d.ws; return render(); }
   if (b.id === 'lsManage') { if (!user) return toast('سجّل دخولك أول'); return openSheet(lsManageSheet(F.mine)); }
-  if (b.id === 'colBack') { F.col = ''; return render(); }
+  if (b.id === 'colBack') { F.col = F.shared = ''; return render(); }
   if (b.id === 'colAdd') return openSheet(addFromHub(F.col));
   if (b.id === 'colEdit') return openSheet(colEditor(F.col));
-  if (b.id === 'colShare') { if (!user) return toast('سجّل دخولك أول'); return openSheet(shareFlow({ col: F.col })); }
+  if (b.id === 'colShare') { if (!user) return toast('سجّل دخولك أول'); return openSheet(shareMenu(F.col)); }
+  if (b.id === 'colCopy') { setClip(db.cols[F.col].name, colGames(F.col)); return renderChips(); }
+  if (b.id === 'clipX') { clip = null; return renderChips(); }
+  if (b.id === 'clipGo') { b.disabled = true; const c = F.shared; (async () => { if (c) await pasteShared(c); else if (F.col) await pasteInto(F.col); else { const k = clip; F.col = await newColFrom(k.name, k.games); clip = null; toast('انسوت المجموعة ✓', true); } render(); })(); return; }
+  if (F.shared) {
+    const c = S.cols.find(x => x.id === F.shared); if (!c) return;
+    if (d.hideby) { tog(S.hideBy, d.hideby); return render(); }
+    if (b.id === 'shRef') return loadShared(c.id, true).then(() => render());
+    if (b.id === 'shAdd') return openSheet(addFromHub(c.id, true));
+    if (b.id === 'shInv') return openSheet(inviteSheet(c.id));
+    if (b.id === 'shOut') return openSheet(outSheet('shared', c.id, c.name, () => shGames(c.id), c.look || {}));
+    if (b.id === 'shCopy') { setClip(c.name, shGames(c.id)); return renderChips(); }
+    if (b.id === 'shLook') return openSheet(lookEditor({ sh: c.id }));
+    if (b.id === 'shLeave') return leaveCol(c);
+  }
 };
 $('#active').onclick = e => { if (e.target.id === 'clearF') { F.tri.clear(); render(); } };
 let lastY = 0, openedAt = 0;
@@ -1824,12 +2229,7 @@ addEventListener('scroll', () => {
 $('#grid').onclick = async e => {
   if (e.target.closest('#newCol2')) return openSheet(colEditor(''));
   const sq = e.target.closest('[data-col]'); if (sq && sq.classList.contains('sq')) { F.col = sq.dataset.col; render(); return scrollTo(0, 0); }
-  const sc = e.target.closest('[data-scol]'); if (sc) { F.shared = sc.dataset.scol; loadShared(F.shared, true).then(() => renderGrid()); return render(); }
-  const hb = e.target.closest('[data-hideby]'); if (hb) { tog(S.hideBy, hb.dataset.hideby); return renderGrid(); }
-  if (e.target.closest('[data-shback]')) { F.shared = ''; return render(); }
-  if (e.target.closest('[data-shref]')) { await loadShared(F.shared, true); return renderGrid(); }
-  if (e.target.closest('[data-shdel]')) { if (await ask('تحذف المجموعة المشتركة للكل؟', 'حذف')) { await sb.from('shared_cols').delete().eq('id', F.shared); F.shared = ''; await loadSocial(true); } return; }
-  if (e.target.closest('[data-shleave]')) { if (await ask('تطلع من المجموعة؟ ما يروح عليك شي من ألعابك.', 'خروج')) { await sb.from('shared_members').delete().eq('col', F.shared).eq('member', user.id); F.shared = ''; await loadSocial(true); } return; }
+  const sc = e.target.closest('[data-scol]'); if (sc) { F.shared = sc.dataset.scol; loadShared(F.shared, true).then(() => F.shared && render()); render(); return scrollTo(0, 0); }
   const cr = e.target.closest('[data-crow]'); if (cr) return openSheet(catSheet(+cr.dataset.crow));
   if (F.move && F.tab === 'hub') {
     const c = e.target.closest('[data-game]'); if (!c) return; const g = db.games[c.dataset.game];
@@ -1861,7 +2261,19 @@ const PLAYERS = [
 ];
 const C = { rows: [], at: 0, loading: false, err: '', tab: 'sug', q: '', pick: null, f: { notMine: false, sort: 'added' }, tri: new Map(), showF: false, lim: 60 };
 let view = 'lib';
-const vis = () => C.rows.filter(r => !isHidden(r));
+const catChanged = () => P().catX.length > 0 || P().catObs;
+function vis() {
+  const p = P(), x = new Set(p.catX);
+  return C.rows.filter(r => !p.hidden[r.id] && (inLib(r) || (
+    (!x.size || !r.plats?.length || r.plats.some(n => !x.has(n))) && !(p.catObs && r.added != null && r.added < OBSCURE))));
+}
+/* small key-value store on the device (falls back to downloading everything when it is not available) */
+const idb = {
+  open: () => new Promise((ok, no) => { const q = indexedDB.open('gv', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }),
+  async run(mode, f) { const d = await this.open(); try { return await new Promise((ok, no) => { const t = d.transaction('kv', mode), r = f(t.objectStore('kv')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } },
+  get(k) { return this.run('readonly', s => s.get(k)).catch(() => null); },
+  set(k, v) { return this.run('readwrite', s => s.put(v, k)).catch(() => null); }
+};
 const gSlugs = r => { const m = r.meta || {}; return new Set([...(m.genres || []).map(x => 'g:' + x.s), ...(m.tags || []).map(x => 't:' + x.s)]); };
 const genresOf = r => (r.meta?.genres?.length ? r.meta.genres : (r.genres || []).map(n => ({ n, s: n.toLowerCase().replace(/\s+/g, '-') })));
 const tagSet = r => new Set([...(r.meta?.tags || []).map(x => x.s), ...genresOf(r).map(x => x.s)]);
@@ -1872,15 +2284,46 @@ async function loadCatalog(force) {
   if (C.loading || (!force && C.rows.length && now() - C.at < 120000)) return drawCat();
   C.loading = true; C.err = ''; drawCat();
   try {
-    const all = [];
-    for (let i = 0; ; i += 1000) {
-      const { data, error } = await sb.from('games').select('id,slug,name,name_ar,year,plats,genres,img,thumb,meta,created_at,rating,ratings_count,metacritic,added').eq('listed', true).order('id').range(i, i + 999);
+    if (!C.map) { const old = await idb.get('catalog'); C.map = new Map(old?.v === 1 ? old.rows.map(r => [r.id, r]) : []); if (C.map.size) { C.rows = remember([...C.map.values()]); drawCat(); } }
+    let last = ''; for (const r of C.map.values()) if ((r.updated_at || '') > last) last = r.updated_at;
+    const since = last ? new Date(Date.parse(last) - 5000).toISOString() : '';
+    let got = 0;
+    for (let i = 0; ; i += 500) {
+      let q = sb.from('games').select('id,slug,name,name_ar,year,plats,genres,img,thumb,meta,created_at,updated_at,rating,ratings_count,metacritic,added');
+      if (since) q = q.gte('updated_at', since);
+      const { data, error } = await q.order('updated_at').order('id').range(i, i + 499);
       if (error) throw error;
-      all.push(...data); if (data.length < 1000) break;
+      for (const r of data) C.map.set(r.id, r); got += data.length;
+      if (data.length) { C.rows = remember([...C.map.values()]); if (data.length === 500) drawCat(); }
+      if (data.length < 500) break;
     }
-    C.rows = remember(all); C.at = now();
-  } catch (e) { C.err = errText(e); }
+    if (got) idb.set('catalog', { v: 1, rows: [...C.map.values()] });
+    C.at = now();
+  } catch (e) { if (!C.rows.length) C.err = errText(e); else toast('تعذّر تحديث القاعدة، هذي آخر نسخة عندك'); }
   C.loading = false; drawCat();
+}
+
+/* which catalog games I want to see */
+const PLAT_GROUPS = [['PC', ['PC', 'macOS', 'Linux', 'Web', 'Classic Macintosh']], ['PlayStation', ['PlayStation 5', 'PlayStation 4', 'PlayStation 3', 'PlayStation 2', 'PlayStation', 'PS Vita', 'PSP']], ['Xbox', ['Xbox Series S/X', 'Xbox One', 'Xbox 360', 'Xbox']],
+  ['Nintendo', ['Nintendo Switch 2', 'Nintendo Switch', 'Wii U', 'Wii', 'GameCube', 'Nintendo 64', 'SNES', 'NES', 'Nintendo 3DS', 'Nintendo DS', 'Nintendo DSi', 'Game Boy Advance', 'Game Boy Color', 'Game Boy']], ['الجوال', ['iOS', 'Android']],
+  ['SEGA', ['Dreamcast', 'SEGA Saturn', 'Genesis', 'SEGA Master System', 'SEGA CD', 'SEGA 32X', 'Game Gear']], ['غيرها', ['3DO', 'Neo Geo', 'Jaguar', 'Atari 2600', 'Atari 5200', 'Atari 7800', 'Atari 8-bit', 'Atari ST', 'Atari Lynx', 'Atari Flashback', 'Atari XEGS', 'Commodore / Amiga', 'Apple II']]];
+function catPrefSheet() {
+  const p = P(), x = new Set(p.catX), known = new Set(PLAT_GROUPS.flatMap(g => g[1]));
+  const extra = [...new Set(C.rows.flatMap(r => r.plats || []))].filter(n => !known.has(n));
+  const groups = PLAT_GROUPS.map(([n, l]) => [n, n === 'غيرها' ? [...l, ...extra] : l]), all = groups.flatMap(g => g[1]);
+  const put = v => { setPref('catX', v); refresh(); };
+  $('#sheet').innerHTML = head('وش يظهر لي في القاعدة') + `<p class="mute" style="margin-top:0">تخص حسابك بس. اللعبة تظهر لو كانت على جهاز واحد على الأقل من المحددة. ألعاب مكتبتك ما تتأثر.</p>
+    <div class="row"><button class="btn sec sm" id="cxAll">حدد الكل</button><button class="btn sec sm" id="cxNone">شيل الكل</button><span class="mute">${C.rows.length ? `يظهر لك ${vis().length} من ${C.rows.length}` : ''}</span></div>
+    ${groups.map(([n, l], i) => `<div class="blk"><h3 class="row">${n} <button class="chip" data-cxg="${i}" style="min-height:28px;font-size:12px">${l.every(v => !x.has(v)) ? 'شيل كلها' : 'حددها كلها'}</button></h3><div class="pf">${l.map(v => `<button class="chip ${x.has(v) ? '' : 'on'}" data-cx="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`).join('')}
+    <div class="blk"><label class="lbl"><input type="checkbox" id="cxObs" ${p.catObs ? 'checked' : ''}><span>اخفِ الألعاب المغمورة (أضافها أقل من ${OBSCURE} مستخدم في RAWG)</span></label></div>
+    ${catChanged() ? '<div class="blk"><button class="btn sec" id="cxReset" style="width:100%">رجّع الأصل</button></div>' : ''}`;
+  const s = $('#sheet');
+  s.querySelectorAll('[data-cx]').forEach(b => b.onclick = () => { const v = b.dataset.cx; x.has(v) ? x.delete(v) : x.add(v); put([...x]); });
+  s.querySelectorAll('[data-cxg]').forEach(b => b.onclick = () => { const l = groups[+b.dataset.cxg][1], on = l.every(v => !x.has(v)); for (const v of l) on ? x.add(v) : x.delete(v); put([...x]); });
+  s.querySelector('#cxAll').onclick = () => put([]);
+  s.querySelector('#cxNone').onclick = () => put(all);
+  s.querySelector('#cxObs').onchange = e => { setPref('catObs', e.target.checked); refresh(); };
+  s.querySelector('#cxReset')?.addEventListener('click', () => { setPref('catObs', false); put([]); });
 }
 
 function catCard(r, why) {
@@ -1915,7 +2358,7 @@ function suggestions() {
 function catKeys(r) {
   const k = new Set();
   for (const g of genresOf(r)) k.add('g:' + g.s);
-  for (const t of r.meta?.tags || []) k.add('t:' + t.s);
+  for (const t of r.meta?.tags || []) k.add('t:' + canon(t.s));
   PLAYERS.forEach((p, i) => { if (plyMatch(r, p[1])) k.add('y:' + i); });
   for (const n of r.plats || []) k.add('p:' + n);
   for (const t of (S.ctags.get(r.id) || new Map()).keys()) k.add('m:' + t);
@@ -1953,14 +2396,16 @@ function genreCounts() {
 }
 function tagCounts() {
   const m = new Map(), gs = new Set(genreCounts().map(g => g.s));
-  for (const r of vis()) for (const t of r.meta?.tags || []) { if (gs.has(t.s)) continue; const o = m.get(t.s) || { n: trName(t), s: t.s, c: 0 }; o.c++; m.set(t.s, o); }
+  for (const r of vis()) for (const [s, t] of new Map((r.meta?.tags || []).map(t => [canon(t.s), t]))) { if (gs.has(s)) continue; const o = m.get(s) || { n: trName({ s, n: t.n }), s, c: 0 }; o.c++; m.set(s, o); }
   return [...m.values()].filter(t => t.c > 1).sort((a, b) => b.c - a.c).slice(0, 40);
 }
 
 function drawCat() {
   if (view !== 'cat') return;
   const el = $('#catMain');
-  $('#catCount').textContent = C.rows.length ? `${C.rows.length} لعبة من كل المستخدمين` : 'ألعاب كل المستخدمين';
+  const shown = C.rows.length ? vis().length : 0;
+  $('#catCount').textContent = C.rows.length ? (shown === C.rows.length ? `${shown} لعبة من كل المستخدمين` : `${shown} من ${C.rows.length} لعبة`) : 'ألعاب كل المستخدمين';
+  $('#catPref').classList.toggle('dot', catChanged()); $('#cqGo').hidden = !C.q.trim();
   document.querySelectorAll('#ctabs button').forEach(b => b.classList.toggle('on', b.dataset.ct === C.tab && !C.q));
   if (C.err === 'login') { el.innerHTML = `<div class="empty"><p>سجّل دخولك عشان تشوف القاعدة.</p><button class="btn" id="catLogin">تسجيل الدخول</button></div>`; return; }
   if (C.err) { el.innerHTML = `<div class="empty"><p class="danger">${esc(C.err)}</p><button class="btn sec" id="catRetry">حاول مرة ثانية</button></div>`; return; }
@@ -1972,10 +2417,10 @@ function drawCat() {
     const ql = q.toLowerCase(), nq = normAr(q);
     const list = vis().filter(r => (r.name || '').toLowerCase().includes(ql) || (nq && normAr(r.name_ar).includes(nq)) || (nq && normAr(arabize(r.name)).includes(nq)));
     h = `<div class="sect">نتايج "${esc(q)}" في القاعدة: ${list.length}</div>` + gridOf(catSort(list, 'name'))
-      + (/[\u0600-\u06FF]/.test(q) ? '' : `<div class="blk"><button class="btn sec" id="catRawg" style="width:100%">ما لقيتها؟ دوّر في RAWG</button></div>`);
+;
   } else if (C.pick) {
     const p = C.pick;
-    const list = catSort(vis().filter(r => p.kind === 'ply' ? plyMatch(r, PLAYERS[p.i][1]) : p.kind === 'gen' ? genresOf(r).some(g => g.s === p.s) : (r.meta?.tags || []).some(t => t.s === p.s)), 'added');
+    const list = catSort(vis().filter(r => p.kind === 'ply' ? plyMatch(r, PLAYERS[p.i][1]) : p.kind === 'gen' ? genresOf(r).some(g => g.s === p.s) : (r.meta?.tags || []).some(t => canon(t.s) === p.s)), 'added');
     h = `<div class="crumb"><button class="ib" id="catBack" aria-label="رجوع">${icon('M9 6l6 6-6 6')}</button><b>${p.kind === 'tag' ? '#' : ''}${esc(p.label)}</b><span class="mute">${list.length}</span></div>`
       + gridOf(list)
       + (p.kind !== 'ply' ? `<div class="blk"><button class="btn sec" id="catRawgTag" style="width:100%">شوف كل ألعاب ${esc(p.label)} في RAWG</button></div>` : '');
@@ -2023,7 +2468,7 @@ function catSheet(id) {
   let asked = false;
   return () => {
     const r = rowCache.get(id); if (!r) return closeSheet();
-    if (inLib(r)) { stack[stack.length - 1] = gameSheet('r' + id); return refresh(); }
+    if (inLib(r)) return (stack[depth] = gameSheet('r' + id))();
     const img = r.img || r.thumb;
     const gens = genresOf(r), tags = (r.meta?.tags || []).slice(0, 14), devs = r.meta?.developers || [];
     $('#sheet').innerHTML = head(esc(r.name)) + `
@@ -2032,25 +2477,21 @@ function catSheet(id) {
       <div class="mute">${[r.year, (r.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
       ${scoreBox(r)}
       <div id="social"></div>${sharedChips(r.id)}
-      <div class="blk row"><button class="btn" data-add="${r.id}" style="flex:1">أضف لمكتبتي</button><button class="btn sec" id="cWish">♡</button><button class="btn sec" id="cOwn">${padSvg('currentColor')}</button><button class="btn sec" id="hideG">إخفاء</button></div>
+      <div class="blk row"><button class="btn" data-add="${r.id}" style="flex:1">أضف لمكتبتي</button><button class="btn sec" id="cWish">♡</button><button class="btn sec" id="cOwn" title="أملكها">${OWN_SVG('#fff', false)}</button><button class="btn sec" id="hideG">إخفاء</button></div>
       ${r.descr ? `<div class="blk"><div class="desc" dir="auto">${esc(r.descr)}</div></div>` : asked ? '' : '<p class="mute">جاري تحميل التفاصيل…</p>'}
       ${gens.length ? `<div class="blk"><h3>التصنيف</h3><div class="row">${gens.map(g => `<button class="chip" data-sg="${esc(g.s)}" data-l="${esc(trName(g))}">${esc(trName(g))}</button>`).join('')}</div></div>` : ''}
       ${tags.length ? `<div class="blk"><h3>الهاشتاقات</h3><div class="row">${tags.map(t => `<button class="chip" data-st="${esc(t.s)}" data-l="${esc(trName(t))}">#${esc(trName(t))}</button>`).join('')}</div></div>` : ''}
       ${devs.length ? `<div class="blk"><h3>المطوّر</h3><div class="mute">${devs.map(d => esc(d.n)).join('، ')}</div></div>` : ''}
       ${r.slug ? `<div class="blk"><a href="https://rawg.io/games/${esc(r.slug)}" target="_blank" rel="noopener">صفحة اللعبة في RAWG</a></div>` : ''}`;
     bindRows($('#sheet'), false);
-    $('#hideG').onclick = () => { hideGame(r.id, r.name); closeSheet(); };
+    $('#hideG').onclick = () => { hideGame(r.id, r.name); back(); };
     socialBlock(r.id, $('#social')); bindSharedChips($('#sheet'), r.id);
     $('#cWish').onclick = async () => { const gid = await addGame(r); setWish(db.games[gid], true); toast('انضافت لمرغوبة'); refresh(); };
     $('#cOwn').onclick = () => openSheet(ownSheet(null, r), true);
-    $('#sheet').querySelectorAll('[data-sg],[data-st]').forEach(b => b.onclick = () => {
-      const kind = b.dataset.sg ? 'gen' : 'tag', s = b.dataset.sg || b.dataset.st;
-      if (view !== 'cat') return openSheet(browseSheet(kind === 'gen' ? 'genres' : 'tags', s, b.dataset.l), true);
-      closeSheet(); C.q = ''; $('#cq').value = ''; C.pick = { kind, s, label: b.dataset.l }; drawCat(); scrollTo(0, 0);
-    });
+    $('#sheet').querySelectorAll('[data-sg],[data-st]').forEach(b => b.onclick = () => openSheet(browseSheet(b.dataset.sg ? 'genres' : 'tags', b.dataset.sg || b.dataset.st, b.dataset.l), true));
     if (!asked && user && (!r.descr || !r.meta?.developers || !r.scored)) {
       asked = true;
-      fn({ action: 'details', id }).then(d => { Object.assign(r, d); if (!$('#ov').hidden && stack.length) refresh(); }, () => { if (!$('#ov').hidden) refresh(); });
+      fn({ action: 'details', id }).then(d => { Object.assign(r, d); refreshAll(); }, () => refreshAll());
     }
   };
 }
@@ -2066,6 +2507,9 @@ $('#bnav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) se
 $('#ctabs').onclick = e => { const b = e.target.closest('[data-ct]'); if (!b) return; C.tab = b.dataset.ct; C.pick = null; C.q = ''; $('#cq').value = ''; C.lim = 60; drawCat(); };
 let cqT; $('#cq').oninput = e => { clearTimeout(cqT); cqT = setTimeout(() => { C.q = e.target.value; C.pick = null; C.lim = 60; drawCat(); }, 150); };
 $('#catReload').onclick = () => loadCatalog(true);
+$('#catPref').onclick = () => openSheet(catPrefSheet);
+$('#cqBtn').onclick = () => openSheet(rawgSheet({ q: $('#cq').value.trim() }));
+$('#cq').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 $('#catMain').onclick = e => {
   const t = e.target, b = t.closest('button'); if (!b) return;
   const d = b.dataset;
@@ -2074,7 +2518,6 @@ $('#catMain').onclick = e => {
   if (b.id === 'catLogin') return openSheet(settingsSheet);
   if (b.id === 'catRetry') return loadCatalog(true);
   if (b.id === 'catBack') { C.pick = null; C.lim = 60; return drawCat(); }
-  if (b.id === 'catRawg') { const q = C.q; openSheet(addSheet); $('#aq') && ($('#aq').value = q); return search(q, true); }
   if (b.id === 'catRawgTag') return openSheet(browseSheet(C.pick.kind === 'gen' ? 'genres' : 'tags', C.pick.s, C.pick.label));
   if (d.pg || d.pt) { C.pick = { kind: d.pg ? 'gen' : 'tag', s: d.pg || d.pt, label: d.l }; C.lim = 60; drawCat(); return scrollTo(0, 0); }
   if (d.pp) { C.pick = { kind: 'ply', i: +d.pp, label: d.l }; C.lim = 60; drawCat(); return scrollTo(0, 0); }
@@ -2089,17 +2532,17 @@ $('#catMain').onchange = e => {
   drawCat();
 };
 
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { sync(); loadSocial(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && $('#pubView').hidden) { sync(); loadSocial(); } });
 
 sb.auth.onAuthStateChange((ev, session) => {
   const was = user?.id; user = session?.user || null;
-  if (user && user.id !== was) { sync(); loadSocial(true); }
+  if (user && user.id !== was && $('#pubView').hidden) { sync(); loadSocial(true); }
   if (!user) { setSync(''); S.profs.clear(); S.cols = []; }
-  meBtn();
+  meBtn(); if (!$('#pubView').hidden) return;
   if (!$('#ov').hidden && stack.length) refresh(); else render();
   if (view === 'cat') { C.err = ''; loadCatalog(true); }
 });
-render();
+{ const tok = new URL(location.href).searchParams.get('l'); if (tok) publicPage(tok); else render(); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>

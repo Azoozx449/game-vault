@@ -96,6 +96,22 @@ Deno.serve(async (req) => {
       return json({ results: await store(res.map(toRow)) });
     }
 
+    // one page of 50 for the search page: name and / or tags, genres, developer, publisher (RAWG gives 40 at most per request)
+    if (b.action === "list") {
+      const slugs = (v: unknown) => (Array.isArray(v) ? v : []).map((x) => String(x).replace(/[^a-z0-9-]/g, "")).filter(Boolean).slice(0, 10).join(",");
+      const p: Record<string, string | number> = { page_size: 25, ...filters(b) };
+      const q = String(b.q || "").trim().slice(0, 100);
+      if (q) p.search = q;
+      for (const k of ["tags", "genres", "developers", "publishers"]) { const v = slugs(b[k]); if (v) p[k] = v; }
+      if (["-added", "-rating", "-released", "-metacritic", "name"].includes(b.ordering)) p.ordering = b.ordering;
+      else if (!q) p.ordering = "-added";
+      const n = Math.max(1, Math.min(+b.page || 1, 200));
+      const [one, two] = await Promise.all([rawg("games", { ...p, page: 2 * n - 1 }), rawg("games", { ...p, page: 2 * n }).catch(() => null)]);
+      // deno-lint-ignore no-explicit-any
+      const seen = new Set(), rows = [...(one.results || []), ...(two?.results || [])].filter((x: any) => !seen.has(x.id) && seen.add(x.id));
+      return json({ results: await store(rows.map(toRow)), next: !!(two ? two.next : false), count: one.count || 0 });
+    }
+
     // same list as clicking a tag / genre / developer / publisher on rawg.io
     if (b.action === "browse") {
       const kinds = ["tags", "genres", "developers", "publishers", "platforms"];
