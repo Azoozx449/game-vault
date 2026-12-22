@@ -112,6 +112,29 @@ Deno.serve(async (req) => {
       return json({ results: await store(rows.map(toRow)), next: !!(two ? two.next : false), count: one.count || 0 });
     }
 
+    // same series / same developer, for the bottom of a game page: asked from RAWG once, then kept (refreshed after 60 days)
+    if (b.action === "related") {
+      const id = +b.id, dev = String(b.dev || "").replace(/[^a-z0-9-]/g, "").slice(0, 100);
+      const key = dev ? "d:" + dev : "s:" + id;
+      if (!dev && !id) return json({ error: "id" }, 400);
+      const { data: c } = await sb.from("game_lists").select("*").eq("key", key).maybeSingle();
+      let ids: number[] = c?.ids || [], total = c?.total || 0;
+      if (!c || Date.now() - Date.parse(c.at) > 60 * 864e5) {
+        try {
+          const d = dev ? await rawg("games", { developers: dev, ordering: "-added", page_size: 30, exclude_additions: "true" }) : await rawg(`games/${id}/game-series`, { page_size: 40 });
+          const rows = await store((d.results || []).map(toRow));
+          ids = rows.map((r) => r.id); total = d.count || ids.length;
+          await sb.from("game_lists").upsert({ key, ids, total, at: new Date().toISOString() });
+          return json({ results: rows, total });
+        } catch (e) { if (!c) throw e; } // keep the old list when RAWG does not answer
+      }
+      if (!ids.length) return json({ results: [], total: 0 });
+      const { data } = await sb.from("games").select("*").in("id", ids);
+      // deno-lint-ignore no-explicit-any
+      const m = new Map((data || []).map((g: any) => [g.id, g]));
+      return json({ results: ids.map((i) => m.get(i)).filter(Boolean), total });
+    }
+
     // same list as clicking a tag / genre / developer / publisher on rawg.io
     if (b.action === "browse") {
       const kinds = ["tags", "genres", "developers", "publishers", "platforms"];
