@@ -372,6 +372,26 @@ a{color:var(--acc2)}
 .cmt{display:flex;gap:9px;align-items:flex-start;padding:10px 2px 0;font-size:14px;line-height:1.6}.cmt .tx{flex:1;min-width:0;overflow-wrap:anywhere}.cmt .rsc{background:#7c5cff;border-radius:6px;padding:1px 7px;font:700 12px/1.5 system-ui;color:#fff}
 .cpos{width:150px;height:150px;border-radius:14px;overflow:hidden;position:relative;touch-action:none;cursor:grab;background:#000;flex:none}
 </style>
+<style>
+/* update 9 */
+.sub2{margin-top:4px;margin-bottom:4px}.sub2.fr{margin-bottom:20px}
+.bell{position:absolute;top:-15px;right:-13px;width:32px;height:32px;border-radius:50%;background:#ffc53d;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg);z-index:4}
+.bell svg,.sub2 .bell svg{width:20px;height:20px;fill:#1b1300;stroke:none}
+.bell i{position:absolute;top:-8px;right:-9px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#ff2d3f;color:#fff;font:800 13px/20px system-ui;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.bell.off{background:var(--panel2);box-shadow:0 0 0 2px var(--bg)}.bell.off svg{fill:var(--mute)}.on>.bell.off{background:var(--acc)}.on>.bell.off svg{fill:#fff}
+#tabs button{position:relative}#tabs .bell{top:-13px;right:-4px;width:27px;height:27px}#tabs .bell svg{width:16px;height:16px}
+.plusb{position:absolute;bottom:-17px;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0009;z-index:4}
+.plusb::before,.plusb::after{content:"";position:absolute;left:5.500px;top:10.500px;width:13px;height:3px;border-radius:2px;background:var(--acc)}.plusb::after{transform:rotate(90deg)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big2.one{grid-template-columns:1fr}
+.big2 button{border-radius:16px;padding:18px 8px 13px;text-align:center;color:#fff;line-height:1.5}.big2 b{display:block;font-size:16px}.big2 small{color:#ffffffc0;font-size:12px}
+.big2 svg,.btn .si,.chip .si{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.big2 svg{width:44px;height:44px;display:block;margin:0 auto 6px}.btn .si,.chip .si{width:19px;height:19px}
+.outr{display:flex;gap:8px;margin-top:10px}.outr .btn{flex:1}
+.frow{display:flex;align-items:center;gap:10px;background:var(--panel2);border-radius:13px;padding:8px 10px;margin-top:7px;width:100%;text-align:start;line-height:1.45}.frow .tx{flex:1;min-width:0;overflow-wrap:anywhere}.frow .tx small{color:var(--mute);font-size:12.500px;display:block}.frow .btn{flex:none;padding:0 12px}
+.fexp{background:var(--panel2);border-radius:0 0 13px 13px;padding:4px 10px 10px;margin-top:-8px}.inv.in{border:0;padding:0;background:none}
+.hreel{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;overscroll-behavior-x:contain}.hreel::-webkit-scrollbar{display:none}
+.hreel .card{width:146px;flex:none}.hreel .card.now{outline:2px solid var(--acc2);outline-offset:-2px}.stb.l{right:auto;left:6px;top:6px}
+.relh{display:flex;align-items:center;gap:8px}.relh h3{flex:1}
+</style>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="ov" id="ov2" hidden><div class="sheet dlg" id="dlg" role="alertdialog"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -725,7 +745,7 @@ function countBy(fn) { let n = 0; for (const g of live(db.games)) if (fn(g)) n++
 /* ---------- library header per tab ---------- */
 function renderChips() {
   { const z = P().cardSize; if (z === 't' || z === 'c') F.size = z; }
-  document.querySelectorAll('#tabs button').forEach(x => { x.classList.toggle('on', x.dataset.tab === F.tab); if (x.dataset.tab === 'cols') x.classList.toggle('dot', invites().length > 0 && F.tab !== 'cols'); });
+  document.querySelectorAll('#tabs button').forEach(x => { x.classList.toggle('on', x.dataset.tab === F.tab); if (x.dataset.tab === 'cols') { const n = F.tab === 'cols' ? 0 : reqIn().length; x.innerHTML = 'كولكشنات' + (n ? bell(n) : ''); } });
   const hd = $('#libHead'); hd.classList.toggle('closed', F.tab === 'hub' && !F.open);
   let h = '';
   if (F.tab === 'mine') {
@@ -773,7 +793,7 @@ function card(g, opt = {}) {
     ${!tiny && !opt.noQuick ? `<span class="qa"><span class="${g.wish ? 'wish' : ''}" data-qwish="${esc(g.id)}" title="مرغوبة">${g.wish ? '♥' : '♡'}</span><span data-qown="${esc(g.id)}" title="أملكها">${OWN_SVG(g.own?.length ? '#4cc9f0' : '#fff', !!g.own?.length)}</span></span>` : ''}
     ${STAT[g.st] ? `<span class="stb">${stIcon(g.st, tiny ? 18 : 24)}</span>` : ''}
     ${opt.extra || ''}
-    <div class="bd"><b>${esc(g.name)}</b>${!tiny && g.name_ar ? `<span class="ar">${esc(g.name_ar)}</span>` : ''}${!tiny && !comp && g.rawg ? ourBadge(g.rawg) : ''}${!tiny && !comp && g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
+    <div class="bd"><b>${esc(g.name)}</b>${!tiny && !comp && g.rawg ? ourBadge(g.rawg) : ''}${!tiny && !comp && g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
     ${opt.badges || (tg.length ? `<div class="tg">${tg.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : '')}</div></button>`;
   return opt.frame ? `<div class="frame" style="${opt.frame}">${c}</div>` : c;
 }
@@ -887,28 +907,94 @@ function colState(c) { // one line under a shared collection: how many games, an
   }
   return `${n}${KIND_LBL[c.kind]} · ${colPeople(c)}`;
 }
-function inviteCard(c) {
+function inviteCard(c) { // look and first games of a collection a friend sent
   const g = shGames(c.id), look = c.look || {}, ready = S.shared.has(c.id);
-  return `<div class="inv"><div class="fr">${avatar(c.owner, 44)}<div style="flex:1"><b>${esc(pName(c.owner))}</b> أرسل لك مجموعة<br><span class="mute">${c.kind === 'merge' ? 'يبي يدمجها مع وحدة من مجموعاتك' : 'للمشاهدة بس'}</span></div></div>
-    <button class="pv" data-invsee="${esc(c.id)}">${backdrop('s:' + c.id, look, g)}<div class="sh2"></div><div class="sqt"><b>${esc(c.name)}</b><span>${ready ? g.length + ' لعبة' : 'جاري التحميل…'} · ${KIND_LBL[c.kind]}</span></div></button>
-    <div class="th4">${g.slice(0, g.length > 5 ? 4 : 5).map(x => { const u = thumbS(x); return `<i ${u ? `style="background-image:url('${esc(u)}')"` : ''}>${u ? '' : initials(x.name)}</i>`; }).join('')}${g.length > 5 ? `<i>＋${g.length - 4}</i>` : ''}</div>
-    <div class="bt"><button class="btn ok" data-invyes="${esc(c.id)}">قبول</button><button class="btn sec danger" data-invno="${esc(c.id)}">رفض</button></div></div>`;
+  return `<div class="inv in"><button class="pv" data-invsee="${esc(c.id)}">${backdrop('s:' + c.id, look, g)}<div class="sh2"></div><div class="sqt"><b>${esc(c.name)}</b><span>${ready ? g.length + ' لعبة' : 'جاري التحميل…'} · ${KIND_LBL[c.kind]}</span></div></button>
+    <div class="th4">${g.slice(0, g.length > 5 ? 4 : 5).map(x => { const u = thumbS(x); return `<i ${u ? `style="background-image:url('${esc(u)}')"` : ''}>${u ? '' : initials(x.name)}</i>`; }).join('')}${g.length > 5 ? `<i>＋${g.length - 4}</i>` : ''}</div></div>`;
+}
+/* everything waiting for my answer, and everything I sent that waits for theirs */
+function reqIn() {
+  if (!user) return [];
+  const ls = S.lshares.filter(x => x.addressee === user.id && x.status === 'pending');
+  return [...S.friends.filter(f => f.addressee === user.id && f.status === 'pending' && !ls.some(x => x.requester === f.requester)).map(f => ({ t: 'fr', who: f.requester })),
+    ...ls.map(x => ({ t: 'ls', who: x.requester, w: x.what })), ...invites().map(c => ({ t: 'col', who: c.owner, c }))];
+}
+function reqOut() {
+  if (!user) return [];
+  return [...S.friends.filter(f => f.requester === user.id && f.status === 'pending').map(f => ({ t: 'fr', who: f.addressee })),
+    ...S.lshares.filter(x => x.requester === user.id && x.status === 'pending').map(x => ({ t: 'ls', who: x.addressee, w: x.what })),
+    ...S.cols.filter(c => c.owner === user.id).flatMap(c => memOf(c).filter(m => m.status === 'pending').map(m => ({ t: 'col', who: m.member, c })))];
+}
+const LS_LBL = { own: 'ألعابه المملوكة', wish: 'مرغوباته' }, openInv = new Set();
+function reqRows() {
+  const row = (x, txt, btns, exp) => `<div class="frow" ${exp ? `data-exp="${esc(exp)}"` : ''}>${avatar(x.who, 40)}<span class="tx"><b>${esc(pName(x.who))}</b><small>${txt}</small></span>${btns}</div>`;
+  const yn = d => `<button class="btn ok sm" data-ry="${d}">قبول</button><button class="btn sec sm danger" data-rn="${d}">رفض</button>`;
+  const a = reqIn(), b = reqOut();
+  return { n: a.length, in: a.map((x, i) => x.t === 'fr' ? row(x, 'يبي يصير صديقك', yn(i)) : x.t === 'ls' ? row(x, `يبي يشاركك ${LS_LBL[x.w]}${relation(x.who) === 'friend' ? '' : '، ومعها طلب صداقة'}`, yn(i))
+      : row(x, `أرسل لك مجموعة "${esc(x.c.name)}" ${x.c.kind === 'merge' ? 'يبي يدمجها معك' : 'للمشاهدة'} · ${openInv.has(x.c.id) ? 'إخفاء' : 'شوفها'}`, yn(i), x.c.id) + (openInv.has(x.c.id) ? `<div class="fexp">${inviteCard(x.c)}</div>` : '')).join(''),
+    out: b.map((x, i) => row(x, `${x.t === 'fr' ? 'طلب صداقة' : x.t === 'ls' ? `مشاركة ${x.w === 'own' ? 'المملوكة' : 'المرغوبة'}` : `مجموعة "${esc(x.c.name)}"`} · بانتظار قبوله`, `<button class="btn sec sm danger" data-rc="${i}">إلغاء</button>`)).join('') };
+}
+function bindReq() {
+  const root = $('#sheet'), a = reqIn(), b = reqOut(), on = (sel, f) => root.querySelectorAll(sel).forEach(x => x.onclick = async e => { e.stopPropagation(); x.disabled = true; await f(x.dataset); x.disabled = false; });
+  const done = async q => { const { error } = await q; if (error) toast('تعذّر الحفظ، حاول مرة ثانية'); LSH.own = LSH.wish = null; await loadSocial(true); return !error; };
+  const fr = id => sb.from('friends').update({ status: 'accepted' }).eq('requester', id).eq('addressee', user.id), noFr = id => sb.from('friends').delete().or(`and(requester.eq.${id},addressee.eq.${user.id}),and(requester.eq.${user.id},addressee.eq.${id})`);
+  const ls = (x, mine) => (q => q.eq('requester', mine ? user.id : x.who).eq('addressee', mine ? x.who : user.id).eq('what', x.w));
+  on('[data-ry]', async d => { const x = a[d.ry];
+    if (x.t === 'col') return answerInvite(x.c.id, true);
+    if (x.t === 'ls' && relation(x.who) === 'got') await fr(x.who);
+    if (await done(x.t === 'fr' ? fr(x.who) : ls(x)(sb.from('lib_shares').update({ status: 'accepted' })))) toast(x.t === 'fr' ? 'صرتوا أصدقاء ✓' : 'تم ✓', true); });
+  on('[data-rn]', async d => { const x = a[d.rn];
+    if (x.t === 'col') return answerInvite(x.c.id, false);
+    if (!(await ask(x.t === 'fr' ? `ترفض صداقة ${pName(x.who)}؟` : 'ترفض المشاركة؟', 'رفض'))) return;
+    if (x.t === 'ls' && relation(x.who) === 'got' && await ask('ترفض طلب الصداقة كمان؟', 'رفض')) await noFr(x.who);
+    await done(x.t === 'fr' ? noFr(x.who) : ls(x)(sb.from('lib_shares').delete())); });
+  on('[data-rc]', async d => { const x = b[d.rc]; if (x.t === 'col') return leaveCol(x.c); if (await ask('تلغي الطلب؟', 'إلغاء الطلب')) await done(x.t === 'fr' ? noFr(x.who) : ls(x, true)(sb.from('lib_shares').delete())); });
+  root.querySelectorAll('[data-exp]').forEach(x => x.onclick = () => { tog(openInv, x.dataset.exp); refresh(); });
+  root.querySelectorAll('[data-invsee]').forEach(x => x.onclick = () => openSheet(inviteView(x.dataset.invsee), true));
+  for (const c of invites()) if (!S.shared.has(c.id)) loadShared(c.id).then(v => { if (v && openInv.has(c.id) && stack.length) refreshAll(); });
+}
+const reqBlock = r => (r.in ? `<div class="sect">تنتظر ردك (${r.n})</div>${r.in}` : '') + (r.out ? `<div class="sect">أرسلتها وتنتظر القبول</div>${r.out}` : '');
+const BELL = '<svg viewBox="0 0 24 24"><path d="M12 2.500a6 6 0 0 0-6 6c0 5-2.200 6.800-2.200 8.300h16.400c0-1.500-2.200-3.300-2.200-8.300a6 6 0 0 0-6-6zM9.500 19.500a2.600 2.600 0 0 0 5 0z"/></svg>';
+const bell = n => `<span class="bell ${n ? '' : 'off'}" data-bell role="button" aria-label="الدعوات">${BELL}${n ? `<i>${n}</i>` : ''}</span>`;
+function bellSheet() {
+  const r = reqRows();
+  $('#sheet').innerHTML = head('الدعوات') + (r.in ? '' : '<p class="mute">ما عندك دعوات تنتظر ردك.</p>') + reqBlock(r); bindReq();
+}
+function friendsSheet() {
+  if (!user) return openSheet(settingsSheet);
+  const r = reqRows(), fs = friendIds().sort((a, b) => pName(a).localeCompare(pName(b))), btw = id => S.cols.filter(c => inMy(c) !== 'pending' && (c.owner === id || (c.owner === user.id && memOf(c).some(m => m.member === id && m.status === 'accepted')))).length;
+  $('#sheet').innerHTML = head('الأصدقاء') + `<form class="li" id="usf" style="margin:0"><input name="q" type="search" placeholder="ابحث باسم المستخدم" autocomplete="off"><button class="btn sec">بحث</button></form><div id="usr"></div>
+    <button class="btn" id="inv" style="width:100%;margin-top:10px">${SI.out} شارك دعوة صداقة</button>
+    <div class="sect">أصدقائي (${fs.length})</div>${fs.map(id => { const n = btw(id); return `<div class="frow" data-openp="${esc(id)}">${avatar(id, 40)}<span class="tx"><b>${esc(pName(id))}</b><small>${n ? `${n === 1 ? 'مجموعة وحدة' : n + ' مجموعات'} بينكم` : 'ما بينكم مجموعات'}</small></span><button class="btn sec sm" data-send="${esc(id)}" aria-label="أرسل له مجموعة">${SI.fly}</button></div>`; }).join('') || '<p class="mute">ما عندك أصدقاء للحين. ابحث عن أحد، أو شارك دعوة.</p>'}
+    ${r.in || r.out ? `<h3 style="margin:20px 0 0">الدعوات</h3>${reqBlock(r)}` : ''}`;
+  bindReq(); const s = $('#sheet');
+  s.querySelectorAll('[data-openp]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openp), true));
+  s.querySelectorAll('[data-send]').forEach(b => b.onclick = e => { e.stopPropagation(); openSheet(shareFlow({ friend: b.dataset.send }), true); });
+  s.querySelector('#inv').onclick = async () => { if (!S.inv) S.inv = (await sb.rpc('my_invite')).data; if (!S.inv) return toast('تعذّر تجهيز الدعوة، حاول مرة ثانية'); shareUrl('أضفني في مكتبة ألعابي', location.origin + location.pathname + '?invite=' + S.inv); };
+  s.querySelector('#usf').onsubmit = async e => {
+    e.preventDefault(); const q = e.target.q.value.trim().replace(/[^A-Za-z0-9_.\u0600-\u06FF ]/g, ''); if (!q) return;
+    const { data } = await sb.from('profiles').select('id,username,display_name,avatar,color,mark,privacy').or(`username.ilike.%${q}%,display_name.ilike.%${q}%`).neq('id', user.id).limit(10);
+    for (const x of data || []) S.profs.set(x.id, x);
+    $('#usr').innerHTML = (data || []).map(x => { const rl = relation(x.id); return `<div class="frow" data-openu="${esc(x.id)}">${avatar(x.id, 40)}<span class="tx"><b>${esc(pName(x.id))}</b><small>${{ friend: 'صديقك', sent: 'أرسلت له طلب', got: 'يبي يصير صديقك' }[rl] || (x.username ? '@' + esc(x.username) : '')}</small></span>${rl ? '' : `<button class="btn sm" data-addf="${esc(x.id)}">أضف</button>`}</div>`; }).join('') || '<p class="mute">ما لقيت أحد.</p>';
+    $('#usr').querySelectorAll('[data-openu]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openu), true));
+    $('#usr').querySelectorAll('[data-addf]').forEach(b => b.onclick = async ev => { ev.stopPropagation(); b.disabled = true; const { error } = await sb.from('friends').insert({ requester: user.id, addressee: b.dataset.addf }); toast(error ? 'تعذّر الإرسال' : 'انرسل طلب الصداقة ✓', !error); loadSocial(true); });
+  };
 }
 function colsView() {
-  const mine = live(db.cols).sort(sortAr), inv = invites(), fr = S.cols.filter(c => inMy(c) !== 'pending'), my = F.colsTab !== 'fr';
+  const mine = live(db.cols).sort(sortAr), fr = S.cols.filter(c => inMy(c) !== 'pending'), my = F.colsTab !== 'fr';
   $('#count').textContent = my ? `${mine.length} مجموعة` : `${fr.length} مجموعة مع الأصدقاء`;
   $('#grid').className = 'grid sqs';
   $('#grid').innerHTML = my ? `<button class="sq add" id="newCol2"><span>＋</span><b>إنشاء مجموعة</b></button>`
       + mine.map(c => { const g = colGames(c.id); return square(`data-col="${esc(c.id)}"`, 'c:' + c.id, effLook('c:' + c.id, c), g, `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, `${g.length} لعبة`); }).join('')
-    : inv.map(inviteCard).join('') + fr.map(c => square(`data-scol="${esc(c.id)}"`, 's:' + c.id, effLook('s:' + c.id, c.look), shGames(c.id), `👥 ${esc(c.name)}`, esc(colState(c)))).join('');
-  if (!my && !inv.length && !fr.length) { $('#empty').hidden = false; $('#empty').innerHTML = `<p>${user ? 'ما فيه مجموعات بينك وبين أصدقائك للحين. ادخل أي مجموعة من "لي" واضغط شارك.' : 'سجّل دخولك عشان تطلع مجموعات أصدقائك.'}</p>`; }
+    : fr.map(c => square(`data-scol="${esc(c.id)}"`, 's:' + c.id, effLook('s:' + c.id, c.look), shGames(c.id), `👥 ${esc(c.name)}`, esc(colState(c)))).join('');
+  if (!my && !fr.length) { $('#empty').hidden = false; $('#empty').innerHTML = `<p>${user ? 'ما فيه مجموعات بينك وبين أصدقائك للحين. ادخل أي مجموعة من "لي" واضغط شارك.' : 'سجّل دخولك عشان تطلع مجموعات أصدقائك.'}</p>`; }
   const need = S.cols.filter(c => !S.shared.has(c.id));
   if (need.length && !colsView.busy) { colsView.busy = true; Promise.all(need.map(c => loadShared(c.id))).then(r => { colsView.busy = false; if (r.some(Boolean) && F.tab === 'cols' && !F.col && !F.shared && $('#ov').hidden) renderGrid(); }); }
 }
 /* what the friend sent, before accepting */
 function inviteView(cid) {
   return () => {
-    const c = S.cols.find(x => x.id === cid); if (!c || inMy(c) !== 'pending') return closeSheet(); const g = shGames(cid);
+    const c = S.cols.find(x => x.id === cid); if (!c || inMy(c) !== 'pending') return back(); const g = shGames(cid);
     $('#sheet').innerHTML = head(esc(c.name)) + `<p class="mute" style="margin-top:0">${esc(pName(c.owner))} · ${g.length} لعبة · ${KIND_LBL[c.kind]}${c.look?.desc ? ' · ' + esc(c.look.desc) : ''}</p>
       <div class="bt row"><button class="btn ok" id="ivY" style="flex:1">قبول</button><button class="btn sec danger" id="ivN" style="flex:1">رفض</button></div><div class="mini">${g.map(x => catCard(x)).join('') || '<span class="mute">فاضية.</span>'}</div>`;
     $('#ivY').onclick = () => answerInvite(cid, true); $('#ivN').onclick = () => answerInvite(cid, false);
@@ -923,7 +1009,7 @@ async function answerInvite(cid, yes, src) {
   if (error || !data) return toast('تعذّر الحفظ، حاول مرة ثانية');
   toast(!yes ? 'انرفضت' : c.kind === 'merge' ? 'اندمجت المجموعتين ✓' : 'انضافت عندك ✓', true);
   S.shared.delete(cid); if (yes) { F.tab = 'cols'; F.colsTab = 'fr'; F.col = ''; F.shared = cid; }
-  await loadSocial(true); if (yes) await loadShared(cid, true); closeSheet();
+  await loadSocial(true); if (yes) { await loadShared(cid, true); closeSheet(); }
 }
 /* the server must already know a collection before it can be merged */
 async function syncNow() { await sync(); for (let i = 0; syncing && i < 60; i++) await new Promise(r => setTimeout(r, 200)); }
@@ -949,8 +1035,8 @@ function colBox(key, look, games, title, desc, btns) {
 function colHead() {
   if (F.shared) return sharedHead();
   if (!F.col) {
-    const n = invites().length, t = (k, ic, l, e = '') => `<button data-ctab="${k}" class="${(F.colsTab === 'fr') === (k === 'fr') ? 'on' : ''}">${ic}<span>${l}</span>${e}</button>`;
-    return `<div class="sub2">${t('fr', '<svg viewBox="0 0 24 24"><circle cx="9" cy="7.500" r="3.700"/><path d="M2.500 20v-1.500a4.500 4.500 0 0 1 4.500-4.500h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4a3.700 3.700 0 0 1 0 7M18 14.300a4.500 4.500 0 0 1 3.500 4.200V20"/></svg>', 'الأصدقاء', n ? `<em>${n}</em>` : '')}${t('me', '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M5 20.500v-1.500a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1.500"/></svg>', 'لي')}</div>` + clipBar(false);
+    const fr = F.colsTab === 'fr', t = (k, ic, l, e = '') => `<button data-ctab="${k}" class="${(F.colsTab === 'fr') === (k === 'fr') ? 'on' : ''}">${ic}<span>${l}</span>${e}</button>`;
+    return `<div class="sub2 ${fr ? 'fr' : ''}">${t('fr', '<svg viewBox="0 0 24 24"><circle cx="9" cy="7.500" r="3.700"/><path d="M2.500 20v-1.500a4.500 4.500 0 0 1 4.500-4.500h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4a3.700 3.700 0 0 1 0 7M18 14.300a4.500 4.500 0 0 1 3.500 4.200V20"/></svg>', 'الأصدقاء', bell(reqIn().length) + (fr ? '<span class="plusb"></span>' : ''))}${t('me', '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M5 20.500v-1.500a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1.500"/></svg>', 'لي')}</div>` + clipBar(false);
   }
   const c = db.cols[F.col]; if (!c) return '';
   return colBox('c:' + c.id, effLook('c:' + c.id, c), colGames(c.id), `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, [colGames(c.id).length + ' لعبة', c.desc].filter(Boolean).join(' · '),
@@ -1029,9 +1115,11 @@ function lookEditor({ own = '', fresh = false, sh = '' }) {
           ${c.priv ? `<div><h4>مين يشوفها (${who.length})</h4>${who.map(f => `<div class="li"><span style="flex:1">${avatar(f, 24)} ${esc(pName(f))}</span><button type="button" class="chip" data-crm="${esc(f)}">حذف</button></div>`).join('') || '<span class="mute">أنت بس.</span>'}</div>
             ${friendIds().some(f => !who.includes(f)) ? `<div><h4>أضف شخص</h4><div class="pf">${friendIds().filter(f => !who.includes(f)).map(f => `<button type="button" class="chip" data-cf="${esc(f)}">＋ ${avatar(f, 20)} ${esc(pName(f))}</button>`).join('')}</div></div>` : ''}` : ''}</div>`}
         ${sh && c0.kind === 'merge' ? (hid => `<div class="set"><b>ألعاب غير مرغوبة (${hid.length})</b>${hid.length ? `<span class="mute">مخفية عنك في هذي المجموعة بس. اضغط أي لعبة ترجع.</span><div class="grid g-t">${hid.map(({ row: g }) => `<button type="button" class="card tiny" data-unno="${esc(g.id)}"><div class="im" ${g.img || g.thumb ? `style="background-image:url('${esc(thumbS(g))}')"` : ''}>${g.img || g.thumb ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b></div></button>`).join('')}</div>` : '<span class="mute">ما فيه. على ألعاب صديقك زر أسود، اضغطه وتختفي اللعبة عنك.</span>'}</div>`)(hiddenIn(c0)) : ''}
+        ${sh ? `<div class="set"><b>المشاركة برا</b>${outRow('shared', sh)}</div>` : ''}
         <button class="btn" id="cesv" style="width:100%;margin-top:12px">${fresh ? 'إنشاء' : 'حفظ'}</button></form>
         ${own ? '<div class="blk"><button class="btn sec danger" id="cdel" style="width:100%">حذف المجموعة</button></div>' : ''}`;
       $('#sheet').scrollTop = y;
+      if (sh) bindOut('shared', sh, c0.name, () => shGames(sh), c0.look || {});
       const f = $('#cef'), keep = () => { if (f.n) { c.name = f.n.value; c.desc = f.d.value; } }, on = (sel, fn2) => f.querySelectorAll(sel).forEach(b => b.onclick = () => { keep(); fn2(b.dataset); draw(); });
       on('[data-cc]', d => { k.color = d.cc; }); on('[data-cm]', d => { k.coverMode = d.cm; }); on('[data-dir]', d => { k.dir = d.dir; });
       on('[data-pk]', d => { manual = d.pk === '1'; if (!manual) k.pick = null; });
@@ -1167,14 +1255,19 @@ async function askLibShare(w, uid2) {
   toast(error ? (/duplicate/i.test(error.message) ? 'الطلب مرسل من قبل' : 'تعذّر الإرسال') : 'انرسل الطلب، ينتظر قبوله', !error); loadSocial(true);
 }
 function lsManageSheet(w) {
+  loadLinks();
   return () => {
     const rows = S.lshares.filter(x => x.what === w);
     const lbl = w === 'own' ? 'المملوكة' : 'المرغوبة';
-    $('#sheet').innerHTML = head(`مشاركة ${lbl}`) + `${outBlock(w, '')}<div class="sect">مع أصدقائك في التطبيق</div><p class="mute" style="margin-top:0">المشاركة متبادلة: تشوفون ألعاب بعض، وأي واحد يقدر يوقفها.</p>
+    $('#sheet').innerHTML = head(`مشاركة ${lbl}`) + `<div class="big2">${bigFly('تشوفون ألعاب بعض')}${bigOut}</div>${outRow(w, '')}<div class="sect">متشارك معهم</div>
       ${rows.map(x => { const o = x.requester === user.id ? x.addressee : x.requester; return `<div class="li"><span style="flex:1">${avatar(o, 26)} ${esc(pName(o))} <span class="mute">${x.status === 'accepted' ? '' : x.requester === user.id ? '· بانتظار قبوله' : '· يبي يتشارك معك'}</span></span>${x.status !== 'accepted' && x.addressee === user.id ? `<button class="btn sm" data-lsok="${esc(o)}">قبول</button>` : ''}<button class="btn sec sm" data-lsstop="${esc(o)}">${x.status === 'accepted' ? 'إيقاف' : 'إلغاء'}</button></div>`; }).join('') || '<p class="mute">ما تشارك مع أحد للحين.</p>'}
-      <div class="blk"><h3>شارك مع صديق</h3>${friendIds().filter(f => !rows.some(x => x.requester === f || x.addressee === f)).map(f => `<button class="li" data-lsask="${esc(f)}" style="width:100%;text-align:start">${avatar(f, 26)}<span style="flex:1">${esc(pName(f))}</span><span class="chip">شارك</span></button>`).join('') || '<span class="mute">كل أصدقائك متشاركين معك، أو ما عندك أصدقاء. تقدر تشارك مع أي أحد من ملفه.</span>'}</div>`;
+`;
     const s = $('#sheet'); bindOut(w, '', w === 'own' ? 'الألعاب اللي أملكها' : 'مرغوباتي', () => live(db.games).filter(g => w === 'own' ? g.own?.length : g.wish));
-    s.querySelectorAll('[data-lsask]').forEach(b => b.onclick = async () => { await askLibShare(w, b.dataset.lsask); refresh(); });
+    s.querySelector('[data-fly]').onclick = () => openSheet(() => {
+      const l = friendIds().filter(f => !S.lshares.some(x => x.what === w && (x.requester === f || x.addressee === f)));
+      $('#sheet').innerHTML = head('أرسلها لمين؟') + '<p class="mute" style="margin-top:0">المشاركة متبادلة: تشوفون ألعاب بعض، وأي واحد يقدر يوقفها.</p>' + (l.map(f => `<button class="frow" data-lsask="${esc(f)}">${avatar(f, 38)}<span class="tx"><b>${esc(pName(f))}</b></span><span class="chip">${SI.fly}</span></button>`).join('') || '<p class="mute">كل أصدقائك متشاركين معك، أو ما عندك أصدقاء للحين.</p>');
+      $('#sheet').querySelectorAll('[data-lsask]').forEach(b => b.onclick = async () => { b.disabled = true; await askLibShare(w, b.dataset.lsask); back(); });
+    }, true);
     s.querySelectorAll('[data-lsok]').forEach(b => b.onclick = async () => { await sb.from('lib_shares').update({ status: 'accepted' }).eq('requester', b.dataset.lsok).eq('addressee', user.id).eq('what', w); LSH[w] = null; await loadSocial(true); toast('تم ✓', true); });
     s.querySelectorAll('[data-lsstop]').forEach(b => b.onclick = async () => { if (!(await ask('توقف المشاركة؟ تنخفي عنكم الاثنين.', 'إيقاف'))) return; const o = b.dataset.lsstop; await sb.from('lib_shares').delete().eq('what', w).or(`and(requester.eq.${o},addressee.eq.${user.id}),and(requester.eq.${user.id},addressee.eq.${o})`); LSH[w] = null; if (F.ownWho === o) F.ownWho = 'me'; await loadSocial(true); });
   };
@@ -1332,6 +1425,15 @@ async function enrich(g) {
   busy.delete(g.id);
 }
 
+/* Arabic name of a game: used by search only; the server accepts changes from the moderator alone */
+const arBlock = v => S.mod ? `<div class="blk"><h3>الاسم العربي للبحث (يطلع لك أنت بس)</h3><div class="li" style="margin:0"><input id="arName" value="${esc(v || '')}" placeholder="الاسم بالعربي"><button class="btn sec sm" id="sugAr" title="اقتراح نطق عربي">اقتراح</button><button class="btn sec sm" id="saveAr">حفظ</button></div></div>` : '';
+function bindAr(gid, name, g) {
+  $('#sheet #sugAr')?.addEventListener('click', () => { const i = $('#sheet #arName'); i.value = arabize(name); i.focus(); });
+  $('#sheet #saveAr')?.addEventListener('click', async () => {
+    const v = $('#sheet #arName').value.trim(), { error } = await sb.rpc('set_game_ar', { gid, ar: v }); if (error) return toast('تعذّر الحفظ');
+    if (g) { g.name_ar = v || null; touch(g); save(); } const r = rowCache.get(gid); if (r) r.name_ar = v || null; toast('انحفظ للكل ✓', true);
+  });
+}
 /* states and my collections: the same block before and after adding a game */
 const stateBlock = g => `<div class="blk"><h3>حالتها عندي</h3><div class="seg">${Object.entries(STAT).map(([k, [n, c]]) => `<button data-gst="${k}" class="${g?.st === k ? 'on' : ''}" style="${g?.st === k ? `background:${c};border-color:${c}` : ''}">${stIcon(k, 22)}${n}</button>`).join('')}</div></div>`;
 const colsBlock = g => `<div class="blk"><h3>المجموعات</h3><div class="row">${live(db.cols).sort(sortAr).map(c => `<button class="chip ${(g?.cols || []).includes(c.id) ? 'on' : ''}" data-gcol="${esc(c.id)}">${esc(c.name)}</button>`).join('') || '<span class="mute">ما فيه مجموعات بعد.</span>'}</div>
@@ -1352,17 +1454,16 @@ function gameSheet(id) {
       `<div class="rk"><span class="mute">${KINDS[k]}:</span>${meta[k].map(x => `<button class="chip rchip" data-kind="${k}" data-slug="${esc(x.s)}" data-label="${esc(trName(x))}">${k === 'tags' ? '#' : ''}${esc(k === 'tags' || k === 'genres' ? trName(x) : x.n)}</button>`).join('')}</div>`).join('');
     $('#sheet').innerHTML = head(esc(g.name)) + `
       ${img ? `<div class="hero" style="background-image:url('${esc(img)}')"></div>` : ''}
-      ${g.name_ar ? `<div style="color:var(--acc2)">${esc(g.name_ar)}</div>` : ''}
       <div class="mute">${[g.year, (g.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
       ${scoreBox(g, g.rawg)}
       <div id="social"></div>
       ${stateBlock(g)}${colsBlock(g)}
       <div class="blk row"><button class="btn ${g.wish ? '' : 'sec'} sm" id="gWish">${g.wish ? '♥ مرغوبة' : '♡ مرغوبة'}</button><button class="btn ${g.own?.length ? 'ownd' : 'sec'} sm" id="gOwn">${OWN_SVG('#fff', !!g.own?.length)} ${g.own?.length ? 'أملكها' : 'أملكها؟'}</button>${(g.own || []).map(ownBadge).join('')}</div>
-      ${g.rawg ? `<div class="li"><input id="arName" placeholder="الاسم بالعربي (يتشارك مع الكل)" value="${esc(g.name_ar || '')}"><button class="btn sec sm" id="sugAr" title="اقتراح نطق عربي">اقتراح</button><button class="btn sec sm" id="saveAr">حفظ</button></div>` : ''}
       ${g.desc ? `<div class="blk"><div class="desc" id="desc" dir="auto">${esc(g.desc)}</div><button class="mute" id="more" style="min-height:36px">عرض المزيد</button></div>` : ''}
 
       ${g.rawg ? `<div class="blk"><h3>من RAWG — اضغط أي واحد يطلع لك نفس ألعاب موقعهم</h3>${rawgChips || (user ? '<span class="mute">جاري التحميل…</span>' : '<span class="mute">سجّل دخولك عشان تطلع.</span>')}</div>` : ''}
 
+      ${g.rawg ? '<div id="rel"></div>' : ''}
       <div class="blk"><h3>هاشتاقاتي</h3>
         <div class="row">${mains.map(m => `<button class="chip ${has(g.tags, m.id) ? 'on' : ''}" data-gtag="${esc(m.id)}">#${esc(m.name)}</button>` + all.filter(t => t.parent === m.id).sort(sortAr).map(s => `<button class="chip sub ${has(g.tags, s.id) ? 'on' : ''}" data-gtag="${esc(s.id)}">› ${esc(s.name)}</button>`).join('')).join('') || '<span class="mute">ما فيه هاشتاقات بعد.</span>'}</div>
         <form class="li" id="newTag"><input name="n" placeholder="هاشتاق جديد، أو رئيسي/فرعي مثل: رعب/نجاة"><button class="btn sm">إضافة</button></form>
@@ -1375,16 +1476,12 @@ function gameSheet(id) {
       </div>
 
       <div class="blk"><h3>ملاحظاتي</h3><textarea id="note" rows="3" placeholder="مثلاً: تنفع لأخوي، خلصتها 2024…">${esc(g.note || '')}</textarea></div>
+      ${g.rawg ? arBlock(g.name_ar) : ''}
       <div class="blk row">${g.slug ? `<a class="btn sec sm" href="https://rawg.io/games/${esc(g.slug)}" target="_blank" rel="noopener">صفحتها في RAWG</a>` : ''}<button class="btn sec sm danger" id="delGame">حذف من المكتبة</button></div>`;
 
     const s = $('#sheet');
     s.querySelector('#more')?.addEventListener('click', e => { $('#desc').classList.toggle('open'); e.target.textContent = $('#desc').classList.contains('open') ? 'عرض أقل' : 'عرض المزيد'; });
-    s.querySelector('#sugAr')?.addEventListener('click', () => { $('#arName').value = arabize(g.name); $('#arName').focus(); });
-    s.querySelector('#saveAr')?.addEventListener('click', async () => {
-      const v = $('#arName').value.trim(); g.name_ar = v || null; touch(g); save();
-      if (user) { const { error } = await sb.rpc('set_game_ar', { gid: g.rawg, ar: v }); toast(error ? 'انحفظ عندك بس، تعذّر مشاركته' : 'انحفظ الاسم العربي للكل'); }
-      else toast('انحفظ عندك');
-    });
+    bindAr(g.rawg, g.name, g);
     const toggle = (key, v) => { g[key] = has(g[key], v) ? g[key].filter(x => x !== v) : [...(g[key] || []), v]; touch(g); save(); dropIfEmpty(g); refresh(); };
     s.querySelectorAll('[data-gcol]').forEach(b => b.onclick = () => toggle('cols', b.dataset.gcol));
     s.querySelectorAll('[data-gst]').forEach(b => b.onclick = () => { g.st = g.st === b.dataset.gst ? undefined : b.dataset.gst; touch(g); save(); dropIfEmpty(g); refresh(); });
@@ -1400,14 +1497,37 @@ function gameSheet(id) {
     s.querySelector('#note').onchange = e => { g.note = e.target.value; touch(g); save(); };
     s.querySelector('#delGame').onclick = async () => { if (await ask(`تحذف "${g.name}" من مكتبتك؟`, 'حذف')) { g.d = 1; touch(g); save(); back(); toast('انحذفت'); } };
     if (g.rawg && user && (!meta.developers || !g.desc)) enrich(g);
-    socialBlock(g.rawg, s.querySelector('#social'));
+    socialBlock(g.rawg, s.querySelector('#social')); if (g.rawg) relBlock(normRow(g), meta.developers);
   };
+}
+
+/* bottom of a game page: the rest of the series, then more from the same developer */
+const REL = new Map(), RELX = new Map();
+function relLoad(key, args) {
+  if (REL.has(key)) return; REL.set(key, null);
+  fn({ action: 'related', ...args }).then(d => { REL.set(key, { rows: remember(d.results || []), total: d.total || 0 }); document.querySelectorAll('#rel').forEach(el => { if (el.dataset.k?.split('|').includes(key)) el._draw(); }); }, () => REL.delete(key));
+}
+function relBlock(cur, devs) {
+  const el = $('#sheet #rel'); if (!el || !user || typeof cur.id !== 'number') return;
+  const dev = devs?.[0], ks = 's:' + cur.id, kd = dev?.s ? 'd:' + dev.s : ''; el.dataset.k = ks + '|' + kd;
+  relLoad(ks, { id: cur.id }); if (kd) relLoad(kd, { dev: dev.s });
+  const reel = (k, l) => `<div class="hreel" data-rk="${esc(k)}">${l.map(r => catCard(r, '', 'rel').replace('class="card', r.id === cur.id ? 'class="card now' : 'class="card')).join('')}</div>`;
+  el._draw = () => {
+    const ok = r => !P().hidden[r.id], ser = (REL.get(ks)?.rows || []).filter(r => r.id !== cur.id && ok(r)), all = ser.length ? [...ser, rowCache.get(cur.id) || cur].sort((a, b) => (a.year || 9999) - (b.year || 9999) || sortAr(a, b)) : [], inS = new Set(all.map(r => r.id));
+    const more = kd ? (REL.get(kd)?.rows || []).filter(r => r.id !== cur.id && !inS.has(r.id) && ok(r)).slice(0, 15) : [];
+    el.innerHTML = (all.length ? `<div class="blk"><div class="relh"><h3>السلسلة</h3><span class="mute">عندك ${all.filter(inLib).length} من ${all.length}</span></div>${reel(ks, all)}</div>` : '')
+      + (dev && more.length ? `<div class="blk"><div class="relh"><h3>من نفس المطوّر: <span dir="ltr">${esc(dev.n)}</span></h3><button class="chip" id="relAll">عرض الكل</button></div>${reel(kd, more)}</div>` : dev ? `<div class="blk"><h3>المطوّر</h3><button class="chip" id="relAll">${esc(dev.n)}</button></div>` : '');
+    el.querySelectorAll('.hreel').forEach(x => { const k = cur.id + x.dataset.rk; x.scrollLeft = RELX.get(k) ?? 0; if (!RELX.has(k)) { const n = x.querySelector('.now'); if (n) x.scrollLeft += n.getBoundingClientRect().right - x.getBoundingClientRect().right; } x.onscroll = () => RELX.set(k, x.scrollLeft); });
+    el.querySelector('#relAll')?.addEventListener('click', () => openSheet(browseSheet('developers', dev.s, dev.n), true));
+  };
+  el.onclick = async e => { if (e.target.closest('[data-cadd],[data-cwish],[data-cown]')) return cardQuick(e); const c = e.target.closest('[data-crow]'); if (c && +c.dataset.crow !== cur.id) openSheet(catSheet(+c.dataset.crow), true); };
+  el._draw();
 }
 
 /* result rows (search & browse) */
 function resultRow(r) {
   const img = crop(r.thumb || r.img);
-  const sub = [r.name_ar, r.year, (r.plats || []).slice(0, 3).join('، ')].filter(Boolean).join(' · ');
+  const sub = [r.year, (r.plats || []).slice(0, 3).join('، ')].filter(Boolean).join(' · ');
   return `<div class="res" data-prev="${esc(r.id)}"><div class="th" ${img ? `style="background-image:url('${esc(img)}')"` : ''}></div>
     <div class="tx"><b>${esc(r.name)}</b><span class="mute">${esc(sub)}</span>${scores(r)}</div>
     ${inLib(r) ? `<button class="btn sec sm" data-open="r${esc(r.id)}">فتح</button>` : `<button class="btn sm" data-add="${esc(r.id)}">إضافة</button><button class="hide" data-hide="${esc(r.id)}" aria-label="إخفاء" title="إخفاء">${icon('M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.6M6.6 6.6C4.1 8.3 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1M9.9 10a3 3 0 0 0 4.1 4.1')}</button>`}</div>`;
@@ -1618,9 +1738,9 @@ function settingsSheet() {
     </div>
     <div class="blk"><h3>القاعدة</h3><button class="btn sec sm ${catChanged() ? 'dot' : ''}" id="toCat">وش يظهر لي في القاعدة</button></div>
     <div class="blk"><h3>بحث RAWG</h3><button class="btn sec sm ${ppChanged() ? 'dot' : ''}" id="toPlat">${padSvg('currentColor')} منصات البحث</button> <button class="btn sec sm ${filterChanged() ? 'dot' : ''}" id="toFilter">${icon('M3 5h18l-7 8v6l-4 2v-8z')} تصفية البحث والألعاب المخفية</button></div>
-    <div class="blk"><h3>الأسماء العربية</h3>
+    ${S.mod ? `<div class="blk"><h3>الأسماء العربية</h3>
       <div class="row"><button class="btn sec sm" id="arAll">عرّب أسماء الألعاب الناقصة</button><span class="mute" id="arSt"></span></div>
-    </div>
+    </div>` : ''}
     <div class="blk"><h3>نسخة احتياطية</h3>
       <div class="row"><button class="btn sec sm" id="exp">تصدير ملف</button><label class="btn sec sm">استيراد ملف<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     </div>
@@ -1655,7 +1775,7 @@ function settingsSheet() {
   s.querySelector('#toFilter').onclick = () => openSheet(filterSheet, true);
   s.querySelector('#toCat').onclick = () => { openSheet(catPrefSheet, true); if (user && !C.rows.length) loadCatalog().then(() => stack.length && refresh()); };
   s.querySelector('#toPlat').onclick = () => openSheet(platSheet, true);
-  s.querySelector('#arAll').onclick = async () => {
+  if (S.mod) s.querySelector('#arAll').onclick = async () => {
     const list = live(db.games).filter(g => !g.name_ar); let n = 0;
     for (const g of list) { g.name_ar = arabize(g.name); touch(g); n++; if (user && g.rawg) await sb.rpc('set_game_ar', { gid: g.rawg, ar: g.name_ar }).then(() => {}, () => {}); }
     save(); $('#arSt').textContent = n ? `انعرّب ${n} اسم` : 'كل الألعاب لها أسماء عربية';
@@ -1758,6 +1878,7 @@ async function backfill() {
   if (error) { backfilled = false; return; }
   const have = new Map((data || []).map(r => [r.id, r.name_ar]));
   for (const g of mine) {
+    if (have.get(g.rawg) && have.get(g.rawg) !== g.name_ar) { g.name_ar = have.get(g.rawg); touch(g); } // corrected by the moderator
     if (!g.name_ar) { g.name_ar = arabize(g.name); touch(g); }
     if (!have.has(g.rawg)) {
       try { const d = await fn({ action: 'details', id: g.rawg }); Object.assign(g, { desc: g.desc || d.descr, meta: d.meta || g.meta, slug: d.slug || g.slug }); touch(g); } catch { continue; }
@@ -1828,14 +1949,15 @@ async function loadSocial(force) {
     S.reviews = new Map(); for (const x of r.data || []) { if (!S.reviews.has(x.game)) S.reviews.set(x.game, []); S.reviews.get(x.game).push(x); }
     S.ctags = new Map(); for (const x of t.data || []) { if (!S.ctags.has(x.game)) S.ctags.set(x.game, new Map()); const g = S.ctags.get(x.game); if (!g.has(x.tag)) g.set(x.tag, new Set()); g.get(x.tag).add(x.user_id); }
   } catch { S.loaded = 0; }
+  if (!S.inv) sb.rpc('my_invite').then(({ data }) => { S.inv = data; }, () => { });
   meBtn(); invite();
   if (me() && !me().username && !S.gate) { S.gate = true; openSheet(gateSheet); }
-  if (!$('#ov').hidden && stack.length) refreshAll(); else if (view === 'cat') drawCat(); else render();
+  if (!$('#ov').hidden && stack.length) { refreshAll(); if (view !== 'cat') render(); } else if (view === 'cat') drawCat(); else render();
 }
 function meBtn() {
   const b = $('#meBtn'); if (!b) return;
   b.hidden = !user; if (!user) return;
-  const got = S.friends.filter(f => f.addressee === user.id && f.status === 'pending').length;
+  const got = reqIn().length;
   b.innerHTML = avatar(user.id, 40) + (got ? '<span class="dotn"></span>' : '');
 }
 async function invite() {
@@ -2023,10 +2145,11 @@ const KIND_LBL = { merge: 'مدموجة', view: 'للمشاهدة' };
 
 /* share a collection: with a friend inside the app, or outside it */
 function shareMenu(cid) {
+  loadLinks();
   return () => {
     const c = db.cols[cid]; if (!c) return closeSheet();
-    $('#sheet').innerHTML = head(`شارك "${esc(c.name)}"`) + `<button class="own-opt" id="smF"><span class="ic" style="background:#2b5bd7;font-size:24px">👥</span><span style="flex:1"><b>مع صديق في التطبيق</b><br><span class="mute">مدموجة، أو للمشاهدة</span></span></button>${outBlock('col', cid)}`;
-    $('#smF').onclick = () => openSheet(shareFlow({ col: cid }), true);
+    $('#sheet').innerHTML = head(`شارك "${esc(c.name)}"`) + `<div class="big2">${bigFly('مدموجة أو للمشاهدة')}${bigOut}</div>${outRow('col', cid)}`;
+    $('#sheet').querySelector('[data-fly]').onclick = () => openSheet(shareFlow({ col: cid }), true);
     bindOut('col', cid, c.name, () => colGames(cid), effLook('c:' + cid, c));
   };
 }
@@ -2072,23 +2195,36 @@ async function leaveCol(c) {
   S.shared.delete(c.id); F.shared = ''; toast('تم ✓', true); await loadSocial(true); render();
 }
 
+const SI = { out: '<svg class="si" viewBox="0 0 24 24"><path d="M12 15V3M7.500 7L12 2.700 16.500 7M6 11H5v10h14V11h-1"/></svg>', fly: '<svg class="si" viewBox="0 0 24 24"><path d="M21.500 2.500L10.500 13.500M21.500 2.500l-7 19-4-8-8-4z"/></svg>' };
+/* the phone's own share window; copies the link where there is none */
+async function shareUrl(title, url) {
+  if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('تم نسخ الرابط ✓', true); } catch { await promptText('انسخ الرابط: ' + url); }
+}
+const linkOf = (kind, src) => S.links.find(x => x.kind === kind && x.src === (src || ''));
+/* links made on another device must be known before a new one is made */
+const loadLinks = () => sb.from('links').select('id,kind,src').then(({ data }) => { if (data) S.links = data; }, () => { });
+/* one tap: the link gets its id here and is saved while the share window is already open */
+async function shareOut(kind, src, title) {
+  let l = linkOf(kind, src), saved = null;
+  if (!l) {
+    l = { id: [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''), kind, src: src || '' }; S.links.push(l);
+    saved = sb.from('links').insert(l).then(({ error }) => { if (error) { S.links = S.links.filter(x => x !== l); loadLinks(); toast('تعذّر إنشاء الرابط. لا ترسله، وجرّب مرة ثانية'); } });
+  }
+  sync(); await shareUrl(title, linkUrl(l.id)); await saved; if (stack.length) refresh();
+}
+const bigOut = '<button data-out style="background:#2f9e5b">' + SI.out + '<b>شاركها برا</b><small>واتساب وسناب وغيرها</small></button>', bigFly = t => '<button data-fly style="background:#2b5bd7">' + SI.fly + '<b>أرسلها لصديق</b><small>' + t + '</small></button>';
+
 /* ---- share outside the app: a link anyone can open, or a picture ---- */
-const outBlock = (kind, src) => {
-  const l = S.links.find(x => x.kind === kind && x.src === (src || ''));
-  return `<div class="set"><b>برا التطبيق</b><div><h4>رابط</h4>${l ? `<div class="li" style="margin:0"><input readonly id="olk" dir="ltr" value="${esc(linkUrl(l.id))}"></div><div class="row" style="margin-top:8px"><button class="btn sm" id="olShare">إرسال</button><button class="btn sec sm" id="olCopy">نسخ الرابط</button><button class="btn sec sm danger" id="olStop">إيقاف الرابط</button></div>` : '<button class="btn sm" id="olMake">سوّ رابط</button>'}
-      <p class="mute" style="margin:6px 0 0">أي أحد معه الرابط يشوفها بدون حساب، وما يقدر يعدّل.${kind === 'own' ? ' تظهر له المنصة واسم الحساب.' : ''} تتحدث لحالها، وتوقفها متى ما تبي.</p></div>
-    <div><h4>صورة</h4><button class="btn sec sm" id="olPic">سوّ صورة للستوري</button></div></div>`;
-};
+const outRow = (kind, src) => `<div class="outr"><button type="button" class="btn sec sm" id="olPic">🖼 صورة للستوري</button>${linkOf(kind, src) ? '<button type="button" class="btn sec sm danger" id="olStop">إيقاف الرابط</button>' : ''}</div>${linkOf(kind, src) ? `<p class="mute" style="margin:8px 0 0">لها رابط شغال: أي أحد معه الرابط يشوفها بدون حساب${kind === 'own' ? '، ومعها المنصة واسم الحساب' : ''}.</p>` : ''}`;
 const linkUrl = id => location.origin + location.pathname + '?l=' + id;
 function bindOut(kind, src, title, games, look = {}) {
-  const l = S.links.find(x => x.kind === kind && x.src === (src || '')), on = (id, f) => $(id)?.addEventListener('click', f);
-  on('#olMake', async e => { e.target.disabled = true; const { data, error } = await sb.from('links').insert({ kind, src: src || '' }).select('id,kind,src').single(); if (error) { e.target.disabled = false; return toast('تعذّر إنشاء الرابط'); } S.links.push(data); refresh(); });
-  on('#olCopy', async () => { try { await navigator.clipboard.writeText(linkUrl(l.id)); toast('تم نسخ الرابط ✓', true); } catch { $('#olk').select(); toast('انسخه يدوي من الخانة'); } });
-  on('#olShare', async () => { if (!navigator.share) return $('#olCopy').click(); try { await navigator.share({ title, url: linkUrl(l.id) }); } catch { } });
-  on('#olStop', async () => { if (!(await ask('توقف الرابط؟ اللي معه الرابط ما يقدر يفتحها بعدها.', 'إيقاف'))) return; const { error } = await sb.from('links').delete().eq('id', l.id); if (error) return toast('تعذّر الإيقاف'); S.links = S.links.filter(x => x !== l); toast('انوقف الرابط', true); refresh(); });
-  on('#olPic', async e => { const b = e.target; b.disabled = true; b.textContent = 'جاري الرسم…'; try { const blob = await storyPic(title, games(), look.color); openSheet(picSheet(blob, title), true); } catch { toast('تعذّر رسم الصورة'); } b.disabled = false; b.textContent = 'سوّ صورة للستوري'; });
+  const root = $('#sheet');
+  root.querySelector('[data-out]')?.addEventListener('click', () => shareOut(kind, src, title));
+  root.querySelector('#olStop')?.addEventListener('click', async () => { if (!(await ask('توقف الرابط؟ اللي معه الرابط ما يقدر يفتحها بعدها.', 'إيقاف'))) return; const l = linkOf(kind, src), { error } = await sb.from('links').delete().eq('id', l.id); if (error) return toast('تعذّر الإيقاف'); S.links = S.links.filter(x => x !== l); toast('انوقف الرابط', true); refresh(); });
+  root.querySelector('#olPic')?.addEventListener('click', async e => { const b = e.target; b.disabled = true; b.textContent = 'جاري الرسم…'; try { const blob = await storyPic(title, games(), look.color); openSheet(picSheet(blob, title), true); } catch { toast('تعذّر رسم الصورة'); } b.disabled = false; b.textContent = '🖼 صورة للستوري'; });
 }
-function outSheet(kind, src, title, games, look) { return () => { $('#sheet').innerHTML = head(`شارك "${esc(title)}"`) + outBlock(kind, src); bindOut(kind, src, title, games, look); }; }
+
 async function storyPic(title, games, color = '#4cc9f0') {
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); await document.fonts.ready;
   const F2 = '"IBM Plex Sans Arabic",system-ui,sans-serif', g0 = x.createLinearGradient(0, 0, W, H); g0.addColorStop(0, '#1b2140'); g0.addColorStop(1, '#0d0f18'); x.fillStyle = g0; x.fillRect(0, 0, W, H);
@@ -2126,7 +2262,7 @@ async function publicPage(tok) {
   let q = '';
   el.innerHTML = `<div class="pubh" style="border-color:${esc(look.color || d.who?.color || '#4cc9f0')}">${look.cover ? `<div class="sqc" style="${coverCss(look)}"></div>` : ''}<div><h1>${esc(title)}</h1>${look.desc ? `<p style="margin:0 0 6px">${esc(look.desc)}</p>` : ''}<span class="mute">${esc(d.who?.name || '')} · ${gs.length} لعبة</span></div></div>
     <input type="search" id="pq" placeholder="ابحث…" autocomplete="off" style="margin-bottom:12px"><div class="grid" id="pgr"></div>${app}`;
-  const draw = () => { const l = gs.filter(g => !q || g.name.toLowerCase().includes(q) || normAr(g.name_ar).includes(normAr(q) || '\u0000')); $('#pgr').innerHTML = l.map(g => { const im = crop(g.img), c = `<div class="card"><div class="im" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b>${g.name_ar ? `<span class="ar">${esc(g.name_ar)}</span>` : ''}${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}${g.own?.length ? `<div class="tg">${g.own.map(ownBadge).join('')}</div>` : ''}</div></div>`; return g.own?.length ? `<div class="frame" style="${frameStyle(g)}">${c}</div>` : c; }).join('') || '<p class="mute">ما فيه ألعاب.</p>'; };
+  const draw = () => { const l = gs.filter(g => !q || g.name.toLowerCase().includes(q) || normAr(g.name_ar).includes(normAr(q) || '\u0000')); $('#pgr').innerHTML = l.map(g => { const im = crop(g.img), c = `<div class="card"><div class="im" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b>${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}${g.own?.length ? `<div class="tg">${g.own.map(ownBadge).join('')}</div>` : ''}</div></div>`; return g.own?.length ? `<div class="frame" style="${frameStyle(g)}">${c}</div>` : c; }).join('') || '<p class="mute">ما فيه ألعاب.</p>'; };
   $('#pq').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); }; draw();
 }
 const BAN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></svg>';
@@ -2189,10 +2325,6 @@ function profileSheet(uid) {
     const cnt = fn2 => games ? games.filter(fn2).length : '…';
     const TABS = [['all', 'الكل', () => true], ['wish', 'المرغوبة', g => g.wish], ['own', 'المملوكة', g => g.own?.length], ['done', 'أنهاها', g => g.st === 'done'], ['play', 'باقي', g => g.st === 'play'], ['drop', 'سحب', g => g.st === 'drop']];
     const show = games ? games.filter(TABS.find(t => t[0] === tab)[2]) : [];
-    const incoming = S.friends.filter(f => f.addressee === user.id && f.status === 'pending').map(f => f.requester);
-    const lsIn = S.lshares.filter(x => x.addressee === user?.id && x.status === 'pending');
-    const outgoing = S.friends.filter(f => f.requester === user.id && f.status === 'pending').map(f => f.addressee);
-    const inv = invites().length;
     $('#sheet').innerHTML = head(mine ? 'ملفي' : esc(pName(uid))) + `
       <div class="li" style="gap:14px">${mine ? `<div class="avbig" id="avb">${avatar(uid, 96)}${p.avatar ? `<span class="trash" id="avd" title="حذف الصورة"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>${'<span class="pen" id="avp" hidden title="تعديل"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>'}` : '<button class="plus" id="avf" title="أضف صورة">＋</button>'}</div>` : avatar(uid, 64)}<div style="flex:1"><b style="font-size:18px">${esc(pName(uid))}</b><div class="mute" dir="ltr" style="text-align:end">${p.username ? '@' + esc(p.username) : ''}</div></div></div>
       ${!mine && lib?.hidden ? '<p class="mute">ملفه خاص، أو لازم تكونون أصدقاء عشان تشوفه.</p>' : `
@@ -2206,13 +2338,7 @@ function profileSheet(uid) {
         : rel === 'got' ? '<button class="btn sm" id="acc">قبول الصداقة</button><button class="btn sec sm" id="unf">رفض</button>'
         : '<button class="btn sm" id="addf">إضافة صديق</button>'}</div>`}
       ${mine ? `
-      ${inv ? `<button class="own-opt" id="goInv"><span class="ic" style="background:#ffc53d;font-size:24px">👥</span><span style="flex:1"><b>عندك ${inv === 1 ? 'مجموعة مرسلة' : inv + ' مجموعات مرسلة'} لك</b><br><span class="mute">شوفها واقبل أو ارفض</span></span></button>` : ''}
-      ${lsIn.length ? `<div class="blk rv"><h3>طلبات مشاركة</h3>${lsIn.map(x => `<div class="li" style="flex-wrap:wrap"><span style="flex:1;min-width:60%">${avatar(x.requester, 24)} ${esc(pName(x.requester))} يبي يشاركك ${x.what === 'own' ? 'ألعابه المملوكة' : 'مرغوباته'}${relation(x.requester) === 'friend' ? '' : '، وأرسل لك طلب صداقة عشانها'}</span><button class="btn sm" data-lsin="all|${esc(x.requester)}|${x.what}">قبول${relation(x.requester) === 'friend' ? '' : ' الكل'}</button>${relation(x.requester) === 'got' ? `<button class="btn sec sm" data-lsin="fr|${esc(x.requester)}|${x.what}">صداقة بس</button>` : ''}<button class="btn sec sm" data-lsin="no|${esc(x.requester)}|${x.what}">رفض</button></div>`).join('')}</div>` : ''}
-      ${incoming.filter(id => !lsIn.some(x => x.requester === id)).length ? `<div class="blk rv"><h3>طلبات صداقة</h3>${incoming.filter(id => !lsIn.some(x => x.requester === id)).map(id => `<div class="li"><span style="flex:1">${avatar(id, 24)} ${esc(pName(id))}</span><button class="btn sm" data-accf="${esc(id)}">قبول</button><button class="btn sec sm" data-decf="${esc(id)}">رفض</button></div>`).join('')}</div>` : ''}
-      <div class="blk"><h3>أصدقائي</h3>${friendIds().map(id => `<button class="li" data-openp="${esc(id)}" style="width:100%;text-align:start">${avatar(id, 30)}<span style="flex:1">${esc(pName(id))}</span>›</button>`).join('') || '<span class="mute">ما عندك أصدقاء للحين.</span>'}
-        ${outgoing.length ? `<p class="mute">طلبات مرسلة: ${outgoing.map(id => esc(pName(id))).join('، ')}</p>` : ''}</div>
-      <div class="blk"><h3>أضف صديق</h3><form class="li" id="usf"><input name="q" placeholder="ابحث باسم المستخدم" autocomplete="off"><button class="btn sm">بحث</button></form><div id="usr"></div>
-        <div class="li" style="margin-top:8px"><button class="btn sec sm" id="inv">نسخ رابط دعوة</button><span class="mute">أي أحد يفتحه يرسل لك طلب صداقة</span></div></div>
+      <button class="own-opt" id="goFr"><span class="ic" style="background:#2b5bd7;font-size:24px">👥</span><span style="flex:1"><b>الأصدقاء</b><br><span class="mute">${friendIds().length} أصدقاء${reqIn().length ? ` · ${reqIn().length} تنتظر ردك` : ''}</span></span>›</button>
       <div class="blk"><h3>بياناتي</h3>
         <form id="pf2"><div class="li"><input name="u" placeholder="اسم المستخدم (إنجليزي، 3-20)" dir="ltr" value="${esc(p.username || '')}"></div>
           <div class="li"><input name="n" placeholder="اسمك اللي يطلع للناس" value="${esc(p.display_name || '')}" maxlength="40"></div>
@@ -2224,41 +2350,14 @@ function profileSheet(uid) {
     s.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { tab = b.dataset.ptab; refresh(); });
     s.querySelectorAll('.mini [data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
     s.querySelectorAll('[data-fcol]').forEach(b => b.onclick = () => openSheet(friendColSheet(uid, lib.cols[b.dataset.fcol], games.filter(x => (x.cols || []).includes(b.dataset.fcol))), true));
-    s.querySelectorAll('[data-openp]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openp), true));
     s.querySelector('#shareCol')?.addEventListener('click', () => openSheet(shareFlow({ friend: uid }), true));
     s.querySelectorAll('[data-lsw]').forEach(b => b.onclick = async () => { await askLibShare(b.dataset.lsw, uid); refresh(); });
-    s.querySelectorAll('[data-lsin]').forEach(b => b.onclick = async () => {
-      const [mode, who, w] = b.dataset.lsin.split('|');
-      if (mode === 'no') { await sb.from('lib_shares').delete().eq('requester', who).eq('addressee', user.id).eq('what', w); if (relation(who) === 'got' && await ask('ترفض طلب الصداقة كمان؟', 'رفض')) await unfriend(who); }
-      else {
-        if (relation(who) === 'got') await sb.from('friends').update({ status: 'accepted' }).eq('requester', who).eq('addressee', user.id);
-        if (mode === 'all') await sb.from('lib_shares').update({ status: 'accepted' }).eq('requester', who).eq('addressee', user.id).eq('what', w);
-        else await sb.from('lib_shares').delete().eq('requester', who).eq('addressee', user.id).eq('what', w);
-        toast('تم ✓', true);
-      }
-      LSH.own = LSH.wish = null; loadSocial(true);
-    });
     s.querySelector('#addf')?.addEventListener('click', async () => { const { error } = await sb.from('friends').insert({ requester: user.id, addressee: uid }); toast(error ? 'تعذّر الإرسال' : 'انرسل طلب الصداقة'); loadSocial(true); });
     const unfriend = async id => { await sb.from('friends').delete().or(`and(requester.eq.${id},addressee.eq.${user.id}),and(requester.eq.${user.id},addressee.eq.${id})`); loadSocial(true); };
     const accept = async id => { const { error } = await sb.from('friends').update({ status: 'accepted' }).eq('requester', id).eq('addressee', user.id); toast(error ? 'تعذّر القبول' : 'صرتوا أصدقاء'); loadSocial(true); };
     s.querySelector('#unf')?.addEventListener('click', async () => { if (await ask(rel === 'friend' ? 'تلغي الصداقة؟' : 'متأكد؟', 'نعم')) unfriend(uid); });
     s.querySelector('#acc')?.addEventListener('click', () => accept(uid));
-    s.querySelectorAll('[data-accf]').forEach(b => b.onclick = () => accept(b.dataset.accf));
-    s.querySelectorAll('[data-decf]').forEach(b => b.onclick = () => unfriend(b.dataset.decf));
-    s.querySelector('#goInv')?.addEventListener('click', () => { closeSheet(); if (view !== 'lib') setView('lib'); F.tab = 'cols'; F.colsTab = 'fr'; F.col = F.shared = ''; render(); });
-    const usf = s.querySelector('#usf');
-    if (usf) usf.onsubmit = async e => {
-      e.preventDefault(); const q = e.target.q.value.trim().replace(/[^A-Za-z0-9_.\u0600-\u06FF ]/g, ''); if (!q) return;
-      const { data } = await sb.from('profiles').select('id,username,display_name,avatar,color,mark,privacy').or(`username.ilike.%${q}%,display_name.ilike.%${q}%`).neq('id', user.id).limit(10);
-      for (const x of data || []) S.profs.set(x.id, x);
-      $('#usr').innerHTML = (data || []).map(x => `<button class="li" data-openp="${esc(x.id)}" style="width:100%;text-align:start">${avatar(x.id, 30)}<span style="flex:1">${esc(pName(x.id))}</span><span class="mute">${{ friend: 'صديق', sent: 'مرسل', got: 'يبيك' }[relation(x.id)] || ''}</span>›</button>`).join('') || '<p class="mute">ما لقيت أحد.</p>';
-      $('#usr').querySelectorAll('[data-openp]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openp), true));
-    };
-    s.querySelector('#inv')?.addEventListener('click', async () => {
-      const { data } = await sb.rpc('my_invite'); if (!data) return toast('سوّ ملفك أول');
-      const link = location.origin + location.pathname + '?invite=' + data;
-      try { await navigator.clipboard.writeText(link); toast('انسخ الرابط، أرسله لصديقك'); } catch { await promptText('انسخ الرابط: ' + link); }
-    });
+    s.querySelector('#goFr')?.addEventListener('click', () => openSheet(friendsSheet, true));
     s.querySelector('#avf')?.addEventListener('click', e => { e.stopPropagation(); openSheet(picSource(f => setTimeout(() => openSheet(avatarEditor(f), true)), g => setTimeout(() => openSheet(avatarEditor(picUrl(g), true), true))), true); });
     s.querySelector('#avd')?.addEventListener('click', async e => { e.stopPropagation(); if (!(await ask('تحذف صورتك؟', 'حذف'))) return; const { error } = await sb.from('profiles').update({ avatar: null }).eq('id', user.id); if (error) return toast('تعذّر الحذف'); dropPics(`/avatars/${user.id}/avatar.jpg`, `/avatars/${user.id}/orig.jpg`); toast('تم الحفظ ✓', true); loadSocial(true); });
     s.querySelector('#avb')?.addEventListener('click', e => { const pen = $('#avp'); if (!pen || e.target.closest('#avd')) return; if (e.target.closest('#avp')) return openSheet(avatarEditor([p.avatar.replace(/avatar\.jpg.*$/, 'orig.jpg?v=' + now()), p.avatar]), true); pen.hidden = !pen.hidden; });
@@ -2278,9 +2377,10 @@ $('#meBtn').onclick = () => openSheet(profileSheet(user?.id));
 $('#acct').onclick = () => openSheet(settingsSheet);
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#ov2').hidden) $('#ov2').hidden = true; else if (!$('#ov').hidden) back(); } });
 $('#q').oninput = e => { F.q = e.target.value; renderGrid(); };
-$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; F.tab = b.dataset.tab; F.move = null; F.mine = ''; F.col = ''; F.shared = ''; F.open = true; if (F.tab === 'cols') loadSocial(); render(); scrollTo(0, 0); };
+$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (e.target.closest('[data-bell]')) return openSheet(bellSheet); F.tab = b.dataset.tab; F.move = null; F.mine = ''; F.col = ''; F.shared = ''; F.open = true; if (F.tab === 'cols') loadSocial(); render(); scrollTo(0, 0); };
 const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
 $('#chips').onclick = e => {
+  if (e.target.closest('[data-bell]')) return user ? openSheet(bellSheet) : toast('سجّل دخولك أول');
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.tri) { cycle(F.tri, d.tri); return render(); }
@@ -2303,7 +2403,7 @@ $('#chips').onclick = e => {
   if (d.ws) { F.wishSort = d.ws; return render(); }
   if (b.id === 'lsManage') { if (!user) return toast('سجّل دخولك أول'); return openSheet(lsManageSheet(F.mine)); }
   if (b.id === 'colBack') { F.col = F.shared = ''; return render(); }
-  if (d.ctab) { F.colsTab = d.ctab; render(); return scrollTo(0, 0); }
+  if (d.ctab) { if (d.ctab === 'fr' && F.colsTab === 'fr') return openSheet(friendsSheet); F.colsTab = d.ctab; render(); return scrollTo(0, 0); }
   if (b.id === 'colAdd') return openSheet(addFromHub(F.col));
   if (b.id === 'colEdit') return openSheet(colEditor(F.col));
   if (b.id === 'colShare') { if (!user) return toast('سجّل دخولك أول'); return openSheet(shareMenu(F.col)); }
@@ -2314,7 +2414,7 @@ $('#chips').onclick = e => {
     const c = S.cols.find(x => x.id === F.shared); if (!c) return;
     if (d.hideby) { tog(S.hideBy, d.hideby); return render(); }
     if (b.id === 'shRef') return loadShared(c.id, true).then(() => render());
-    if (b.id === 'shOut') return openSheet(outSheet('shared', c.id, c.name, () => shGames(c.id), c.look || {}));
+    if (b.id === 'shOut') return shareOut('shared', c.id, c.name);
     if (b.id === 'shCopy') { setClip(c.name, shGames(c.id)); return renderChips(); }
     if (b.id === 'shLook') return openSheet(lookEditor({ sh: c.id }));
     if (b.id === 'shLeave') return leaveCol(c);
@@ -2333,7 +2433,7 @@ $('#grid').onclick = async e => {
   if (e.target.closest('#newCol2')) return openSheet(colEditor(''));
   const sq = e.target.closest('[data-col]'); if (sq && sq.classList.contains('sq')) { F.col = sq.dataset.col; render(); return scrollTo(0, 0); }
   const sc = e.target.closest('[data-scol]'); if (sc) { F.shared = sc.dataset.scol; loadShared(F.shared, true).then(() => F.shared && render()); render(); return scrollTo(0, 0); }
-  { const y = e.target.closest('[data-invyes],[data-invno],[data-invsee]'); if (y) { const x = y.dataset; if (x.invsee) return openSheet(inviteView(x.invsee)); return answerInvite(x.invyes || x.invno, !!x.invyes); } }
+
   { const n = e.target.closest('[data-no]'); if (n) { const cid = F.shared; if (await setNo(cid, n.dataset.no, true)) { toast('غير مرغوبة. تلقاها في إعدادات المجموعة'); render(); } return; } }
   const cr = e.target.closest('[data-crow]'); if (cr) return typeof rowCache.get(+cr.dataset.crow)?.id === 'number' ? openSheet(catSheet(+cr.dataset.crow)) : toast('لعبة مضافة يدوي، ما لها صفحة');
   if (F.move && F.tab === 'hub') {
@@ -2441,15 +2541,16 @@ function catCard(r, why, quick) {
   return `<button class="card${quick ? ' hasadd' : ''}" data-crow="${esc(r.id)}">
     <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(r.name)}</div>
     ${quick ? `<span class="ce"><span class="cadd ${g ? 'on' : ''}" data-cadd="${esc(r.id)}" role="button" aria-label="${g ? 'في المركز' : 'أضف للمركز'}">${g ? '✓' : '＋'}</span></span>` : ''}
+    ${quick === 'rel' && STAT[g?.st] ? `<span class="stb l">${stIcon(g.st, 24)}</span>` : ''}
     ${quick && g ? `<span class="qa r"><span class="${g.wish ? 'wish' : ''}" data-cwish="${esc(r.id)}" title="مرغوبة">${g.wish ? '♥' : '♡'}</span><span data-cown="${esc(r.id)}" title="أملكها">${OWN_SVG(g.own?.length ? '#4cc9f0' : '#fff', !!g.own?.length)}</span></span>` : ''}
-    <div class="bd"><b>${esc(r.name)}</b>${r.name_ar ? `<span class="ar">${esc(r.name_ar)}</span>` : ''}${ourBadge(r.id)}${scores(r)}
+    <div class="bd"><b>${esc(r.name)}</b>${ourBadge(r.id)}${scores(r)}
     ${why ? `<span class="why">${esc(why)}</span>` : ''}${g ? '<span class="inlib">✓ في مكتبتك</span>' : r.year ? `<span class="mute">${esc(r.year)}</span>` : ''}</div></button>`;
 }
 /* taps on the small buttons of a catalog card; only that card is redrawn so the list stays in place */
 async function cardQuick(e) {
   const b = e.target.closest('[data-cadd],[data-cwish],[data-cown]'); if (!b) return false;
   const id = +(b.dataset.cadd || b.dataset.cwish || b.dataset.cown), r = rowCache.get(id), el = b.closest('.card'), g = db.games['r' + id]; if (!r || !el) return true;
-  const redo = () => { el.outerHTML = catCard(r, el.querySelector('.why')?.textContent, true); };
+  const redo = () => { const rel = !!el.closest('.hreel'); el.outerHTML = catCard(r, el.querySelector('.why')?.textContent, rel ? 'rel' : true).replace('class="card', el.classList.contains('now') ? 'class="card now' : 'class="card'); };
   if (b.dataset.cown) { openSheet(ownSheet('r' + id), !$('#ov').hidden); return true; }
   if (b.dataset.cwish) { setWish(g, !g.wish); toast(g.wish ? 'انضافت لمرغوبة' : 'انشالت من مرغوبة'); redo(); return true; }
   if (!inLib(r)) { FRESH.add(id); await addGame(r); toast('انضافت للمركز ✓', true); redo(); }
@@ -2597,7 +2698,6 @@ function catSheet(id) {
     const gens = genresOf(r), tags = (r.meta?.tags || []).slice(0, 14), devs = r.meta?.developers || [];
     $('#sheet').innerHTML = head(esc(r.name)) + `
       ${img ? `<div class="hero" style="background-image:url('${esc(crop(img))}')"></div>` : ''}
-      ${r.name_ar ? `<div style="color:var(--acc2)">${esc(r.name_ar)}</div>` : ''}
       <div class="mute">${[r.year, (r.plats || []).join('، ')].filter(Boolean).map(esc).join(' · ')}</div>
       ${scoreBox(r, r.id)}
       <div id="social"></div>
@@ -2606,11 +2706,11 @@ function catSheet(id) {
       ${r.descr ? `<div class="blk"><div class="desc" dir="auto">${esc(r.descr)}</div></div>` : asked ? '' : '<p class="mute">جاري تحميل التفاصيل…</p>'}
       ${gens.length ? `<div class="blk"><h3>التصنيف</h3><div class="row">${gens.map(g => `<button class="chip" data-sg="${esc(g.s)}" data-l="${esc(trName(g))}">${esc(trName(g))}</button>`).join('')}</div></div>` : ''}
       ${tags.length ? `<div class="blk"><h3>الهاشتاقات</h3><div class="row">${tags.map(t => `<button class="chip" data-st="${esc(t.s)}" data-l="${esc(trName(t))}">#${esc(trName(t))}</button>`).join('')}</div></div>` : ''}
-      ${devs.length ? `<div class="blk"><h3>المطوّر</h3><div class="mute">${devs.map(d => esc(d.n)).join('، ')}</div></div>` : ''}
+      <div id="rel"></div>${arBlock(r.name_ar)}
       ${r.slug ? `<div class="blk"><a href="https://rawg.io/games/${esc(r.slug)}" target="_blank" rel="noopener">صفحة اللعبة في RAWG</a></div>` : ''}`;
     bindRows($('#sheet'), false);
     $('#hideG').onclick = () => { hideGame(r.id, r.name); back(); };
-    socialBlock(r.id, $('#social'));
+    socialBlock(r.id, $('#social')); relBlock(r, devs); bindAr(r.id, r.name);
     const put = async (label, f) => { FRESH.add(r.id); const g = db.games[await addGame(r)]; if (f(g) === false) return; touch(g); save(); toast(`انضافت للمركز و${label} ✓`, true); refresh(); };
     $('#sheet').querySelectorAll('[data-gst]').forEach(b => b.onclick = () => put(`صارت "${STAT[b.dataset.gst][0]}"`, g => { g.st = b.dataset.gst; }));
     $('#sheet').querySelectorAll('[data-gcol]').forEach(b => b.onclick = () => put(`لمجموعة ${colName(b.dataset.gcol)}`, g => { g.cols = [...new Set([...(g.cols || []), b.dataset.gcol])]; }));
@@ -2667,7 +2767,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 sb.auth.onAuthStateChange((ev, session) => {
   const was = user?.id; user = session?.user || null;
   if (user && user.id !== was && $('#pubView').hidden) { sync(); loadSocial(true); }
-  if (!user) { setSync(''); S.profs.clear(); S.cols = []; }
+  if (!user) { setSync(''); S.profs.clear(); S.cols = []; S.friends = []; S.lshares = []; S.links = []; S.inv = null; S.mod = false; }
   meBtn(); if (!$('#pubView').hidden) return;
   if (!$('#ov').hidden && stack.length) refresh(); else render();
   if (view === 'cat') { C.err = ''; loadCatalog(true); }
