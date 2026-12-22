@@ -772,6 +772,11 @@ async function uploadPic(file, path, max) {
   const up = await sb.storage.from('avatars').upload(path, blob, { upsert: true, contentType: 'image/jpeg' }); if (up.error) throw up.error;
   return sb.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + now();
 }
+/* delete own stored pictures that nothing uses any more (a failure only leaves the file behind) */
+async function dropPics(...urls) {
+  const paths = urls.map(u => decodeURIComponent(((u || '').split('/avatars/')[1] || '').split('?')[0])).filter(x => user && x.startsWith(user.id + '/'));
+  if (paths.length) try { await sb.storage.from('avatars').remove(paths); } catch {}
+}
 function colEditor(id) {
   return () => {
     const isNew = !id || !db.cols[id];
@@ -799,15 +804,22 @@ function colEditor(id) {
       f.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { keep(); tog(chosen, b.dataset.cf); c.access = [...chosen]; draw(); });
       f.querySelectorAll('[data-crm]').forEach(b => b.onclick = () => { keep(); const l = c.access === 'all' ? friendIds() : [...chosen]; c.access = l.filter(x => x !== b.dataset.crm); draw(); });
       f.querySelector('#cpv').onchange = e => { keep(); c.priv = e.target.checked; draw(); };
-      f.querySelector('#cvDel')?.addEventListener('click', () => { keep(); c.cover = null; draw(); });
-      f.querySelector('#cvf')?.addEventListener('change', async e => { keep(); const file = e.target.files[0]; if (!file || !user) return toast(user ? '' : 'سجّل دخولك عشان ترفع صورة'); try { c.cover = await uploadPic(file, `${user.id}/col-${id || 'new'}-${now()}.jpg`, 900); draw(); } catch { toast('تعذّر رفع الصورة'); } });
-      f.onsubmit = e => {
+      f.querySelector('#cvDel')?.addEventListener('click', () => { keep(); c.cover = null; c.file = null; draw(); });
+      /* the picture is only uploaded on save, so a cancelled edit leaves nothing on the server */
+      f.querySelector('#cvf')?.addEventListener('change', e => { keep(); const file = e.target.files[0]; if (!file || !user) return toast(user ? '' : 'سجّل دخولك عشان ترفع صورة'); c.file = file; c.cover = URL.createObjectURL(file); draw(); });
+      f.onsubmit = async e => {
         e.preventDefault(); keep(); if (!c.name.trim()) return;
-        const cid = isNew ? 'c' + uid() : id;
+        const cid = isNew ? 'c' + uid() : id, old = db.cols[cid]?.cover, btn = f.querySelector('button.btn:not([type])');
+        if (c.file) {
+          btn.disabled = true;
+          try { c.cover = await uploadPic(c.file, `${user.id}/col-${cid}-${now()}.jpg`, 900); c.file = null; }
+          catch { btn.disabled = false; return toast('تعذّر رفع الصورة'); }
+        }
         db.cols[cid] = touch({ ...(db.cols[cid] || {}), id: cid, name: c.name.trim(), desc: c.desc.trim(), priv: !!c.priv, access: c.access, color: c.color, cover: c.cover || null, coverMode: c.coverMode || 'bg' });
-        save(); toast('تم الحفظ ✓', true); closeSheet(); F.tab = 'cols'; F.col = cid; render();
+        save(); if (old && old !== c.cover) dropPics(old);
+        toast('تم الحفظ ✓', true); closeSheet(); F.tab = 'cols'; F.col = cid; render();
       };
-      $('#cdel')?.addEventListener('click', async () => { if (!(await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف'))) return; db.cols[id].d = 1; touch(db.cols[id]); F.tri.delete('c:' + id); F.col = ''; save(); closeSheet(); });
+      $('#cdel')?.addEventListener('click', async () => { if (!(await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف'))) return; dropPics(db.cols[id].cover); db.cols[id].cover = null; db.cols[id].d = 1; touch(db.cols[id]); F.tri.delete('c:' + id); F.col = ''; save(); closeSheet(); });
     };
     draw();
   };
@@ -1293,7 +1305,7 @@ function settingsSheet() {
   s.querySelectorAll('[data-rcol]').forEach(i => i.onchange = () => { const c = db.cols[i.dataset.rcol]; if (i.value.trim()) { c.name = i.value.trim(); touch(c); save(); } });
   s.querySelectorAll('[data-rtag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.rtag]; if (i.value.trim()) { t.name = i.value.trim(); touch(t); save(); } });
   s.querySelectorAll('[data-ptag]').forEach(i => i.onchange = () => { const t = db.tags[i.dataset.ptag]; t.parent = i.value || null; touch(t); save(); refresh(); });
-  s.querySelectorAll('[data-dcol]').forEach(b => b.onclick = async () => { const c = db.cols[b.dataset.dcol]; if (await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف')) { c.d = 1; touch(c); F.tri.delete('c:' + c.id); save(); refresh(); } });
+  s.querySelectorAll('[data-dcol]').forEach(b => b.onclick = async () => { const c = db.cols[b.dataset.dcol]; if (await ask(`تحذف مجموعة "${c.name}"؟ الألعاب نفسها ما تنحذف.`, 'حذف')) { dropPics(c.cover); c.cover = null; c.d = 1; touch(c); F.tri.delete('c:' + c.id); save(); refresh(); } });
   s.querySelectorAll('[data-dtag]').forEach(b => b.onclick = async () => {
     const t = db.tags[b.dataset.dtag];
     if (await ask(`تحذف هاشتاق "${t.name}"؟ الهاشتاقات اللي تحته تصير رئيسية.`, 'حذف')) {
@@ -1752,7 +1764,7 @@ function profileSheet(uid) {
       try { await navigator.clipboard.writeText(link); toast('انسخ الرابط، أرسله لصديقك'); } catch { await promptText('انسخ الرابط: ' + link); }
     });
     s.querySelector('#avf')?.addEventListener('change', e => { const f = e.target.files[0]; if (f) openSheet(avatarEditor(f), true); });
-    s.querySelector('#avd')?.addEventListener('click', async e => { e.stopPropagation(); if (!(await ask('تحذف صورتك؟', 'حذف'))) return; const { error } = await sb.from('profiles').update({ avatar: null }).eq('id', user.id); if (error) return toast('تعذّر الحذف'); toast('تم الحفظ ✓', true); loadSocial(true); });
+    s.querySelector('#avd')?.addEventListener('click', async e => { e.stopPropagation(); if (!(await ask('تحذف صورتك؟', 'حذف'))) return; const { error } = await sb.from('profiles').update({ avatar: null }).eq('id', user.id); if (error) return toast('تعذّر الحذف'); dropPics(`/avatars/${user.id}/avatar.jpg`, `/avatars/${user.id}/orig.jpg`); toast('تم الحفظ ✓', true); loadSocial(true); });
     s.querySelector('#avb')?.addEventListener('click', e => { const pen = $('#avp'); if (!pen || e.target.closest('#avd')) return; if (e.target.closest('#avp')) return openSheet(avatarEditor([p.avatar.replace(/avatar\.jpg.*$/, 'orig.jpg?v=' + now()), p.avatar]), true); pen.hidden = !pen.hidden; });
     const pf = s.querySelector('#pf2');
     if (pf) {
