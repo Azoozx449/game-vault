@@ -154,10 +154,10 @@ const JOBS: [string, number, (old: Any) => Promise<{ ids: number[]; total?: numb
     return { ids: Object.keys(won).sort().map((y) => won[y]), data: { won } };
   }],
 ];
-async function refreshLists(only?: string) {
+async function refreshLists() {
   const { data } = await sb.from("game_lists").select("*").like("key", "h:%"), have = new Map((data || []).map((x: Any) => [x.key, x])), log: Any = {};
   for (const [key, age, build] of JOBS) {
-    const old: Any = have.get(key); if (only ? only !== key : old && Date.now() - Date.parse(old.at) < age) continue;
+    const old: Any = have.get(key); if (old && Date.now() - Date.parse(old.at) < age) continue;
     // take the job, so two people opening the app together do not do it twice; when it fails it is tried again an hour later
     const again = new Date(Date.now() - age + 36e5).toISOString();
     if (old) { const { data: got } = await sb.from("game_lists").update({ at: again }).eq("key", key).eq("at", old.at).select("key"); if (!got?.length) continue; }
@@ -174,11 +174,16 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const token = (req.headers.get("Authorization") || "").replace("Bearer ", "");
   try {
-    // the dashboard's own test button (server key) may only refresh the shared lists
-    if (token.length > 20 && [Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), admin].includes(token)) return json({ log: await refreshLists((await req.json()).only) });
+    const b = await req.json();
+    // the app asks this when a list of the browse page is missing or old; only old lists are rebuilt, so anyone may ask. the work goes on after the answer
+    if (b.action === "home") {
+      // deno-lint-ignore no-explicit-any
+      const work = refreshLists(), rt = (globalThis as any).EdgeRuntime;
+      if (rt?.waitUntil && !b.wait) { rt.waitUntil(work); return json({ ok: true }); }
+      return json({ ok: true, log: await work });
+    }
     const { data: { user } } = await sb.auth.getUser(token);
     if (!user) return json({ error: "auth" }, 401);
-    const b = await req.json();
 
     if (b.action === "diag") return json({ keyLen: KEY.length, hex: /^[0-9a-f]+$/.test(KEY) });
 
@@ -226,14 +231,6 @@ Deno.serve(async (req) => {
       // deno-lint-ignore no-explicit-any
       const m = new Map((data || []).map((g: any) => [g.id, g]));
       return json({ results: ids.map((i) => m.get(i)).filter(Boolean), total });
-    }
-
-    // the app asks this when a list of the browse page is missing or old; the work goes on after the answer
-    if (b.action === "home") {
-      // deno-lint-ignore no-explicit-any
-      const work = refreshLists(), rt = (globalThis as any).EdgeRuntime;
-      if (rt?.waitUntil && !b.wait) { rt.waitUntil(work); return json({ ok: true }); }
-      return json({ ok: true, log: await work });
     }
 
     // same list as clicking a tag / genre / developer / publisher on rawg.io
