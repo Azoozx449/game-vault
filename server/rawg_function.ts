@@ -118,10 +118,6 @@ const JOBS: [string, number, (old: Any) => Promise<{ ids: number[]; total?: numb
     const l = (await pages({ dates: `${day(1)},${day(1000)}`, ordering: "-added", exclude_additions: "true" }, 4)).filter((x) => x.released > day());
     return { ids: (await store(l.map(toRow))).map((r) => r.id) };
   }],
-  ["h:tba", 3 * DAY, async () => {
-    const l = (await pages({ tba: "true", ordering: "-added", exclude_additions: "true" }, 1)).filter((x) => x.tba);
-    return { ids: (await store(l.map(toRow))).map((r) => r.id) };
-  }],
   ["h:top", 7 * DAY, async (old) => {
     const l = byMeta(await pages({ metacritic: "1,100", ordering: "-metacritic", exclude_additions: "true" }, 15)); await store(l.slice(0, 200).map(toRow));
     return { ids: l.slice(0, 200).map((x) => x.id), data: { th: places(l), prev: old?.ids || [] } };
@@ -136,9 +132,9 @@ const JOBS: [string, number, (old: Any) => Promise<{ ids: number[]; total?: numb
     const rows = [...save.values()].map(toRow); for (let i = 0; i < rows.length; i += 200) await store(rows.slice(i, i + 200));
     return { ids: [], data: { th, top, prev: old?.data?.top || {} } };
   }],
-  ["h:year", 3 * DAY, async (old) => {
+  ["h:year", 3 * DAY, async (old) => { // the critics' numbers for new games are mostly missing in RAWG, so this one goes by its players
     let y = new Date().getUTCFullYear(), l: Any[] = [];
-    for (; ; y--) { l = byMeta(await pages({ dates: `${y}-01-01,${y}-12-31`, metacritic: "1,100", ordering: "-metacritic", exclude_additions: "true" }, 1)); if (l.length >= 10 || l.length && y < new Date().getUTCFullYear()) break; if (y < 2020) break; }
+    for (; y > 2020; y--) { l = (await pages({ dates: `${y}-01-01,${y}-12-31`, ordering: "-added", exclude_additions: "true" }, 5)).filter((x) => (x.ratings_count || 0) >= 15 && x.rating).sort((a, b) => b.rating - a.rating).slice(0, 40); if (l.length >= 10) break; }
     await store(l.map(toRow)); return { ids: l.map((x) => x.id), data: { y, prev: old?.data?.y === y ? old.ids : [] } };
   }],
   ["h:ply", 7 * DAY, async (old) => {
@@ -163,7 +159,7 @@ async function refreshLists() {
     if (old) { const { data: got } = await sb.from("game_lists").update({ at: again }).eq("key", key).eq("at", old.at).select("key"); if (!got?.length) continue; }
     else { const { error } = await sb.from("game_lists").insert({ key, at: again }); if (error) continue; }
     try {
-      const v = await build(old); if (!v.ids.length && !Object.keys(v.data?.th || {}).length && key !== "h:tba") throw new Error("empty");
+      const v = await build(old); if (!v.ids.length && !Object.keys(v.data?.th || {}).length) throw new Error("empty");
       const { error } = await sb.from("game_lists").upsert({ key, ids: v.ids, total: v.total ?? v.ids.length, data: v.data || {}, at: new Date().toISOString() }); log[key] = error?.message || v.ids.length;
     } catch (e) { log[key] = String((e as Error).message || e); console.log("list", key, log[key]); }
   }
