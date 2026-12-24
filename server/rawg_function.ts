@@ -173,10 +173,11 @@ async function refreshLists(only?: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const token = (req.headers.get("Authorization") || "").replace("Bearer ", "");
-  const { data: { user } } = await sb.auth.getUser(token);
-  if (!user) return json({ error: "auth" }, 401);
-
   try {
+    // the dashboard's own test button (server key) may only refresh the shared lists
+    if (token.length > 20 && [Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"), admin].includes(token)) return json({ log: await refreshLists((await req.json()).only) });
+    const { data: { user } } = await sb.auth.getUser(token);
+    if (!user) return json({ error: "auth" }, 401);
     const b = await req.json();
 
     if (b.action === "diag") return json({ keyLen: KEY.length, hex: /^[0-9a-f]+$/.test(KEY) });
