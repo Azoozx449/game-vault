@@ -7,9 +7,9 @@ const q = v => { let t = '$gv$'; while (JSON.stringify(v).includes(t)) t = '$gv'
 const ins = (tbl, rows, skip = []) => {
   if (!rows?.length) return '';
   const cols = Object.keys(rows[0]).filter(c => !skip.includes(c)).map(c => `"${c}"`).join(',');
-  return `insert into ${tbl} (${cols}) select ${cols} from jsonb_populate_recordset(null::${tbl}, ${q(rows)}::jsonb) on conflict do nothing;\n`;
+  return `insert into ${tbl} (${cols}) overriding system value select ${cols} from jsonb_populate_recordset(null::${tbl}, ${q(rows)}::jsonb) on conflict do nothing;\n`;
 };
-const T = ['games', 'libraries', 'profiles', 'friends', 'mods', 'reviews', 'game_tags', 'shared_cols', 'shared_members', 'shared_items', 'lib_shares', 'col_looks', 'links', 'col_no', 'game_lists', 'game_players', 'theme_votes', 'theme_use', 'invites', 'theme_pubs', 'theme_ask', 'usage_days', 'app_config'];
+const T = ['games', 'libraries', 'profiles', 'friends', 'mods', 'reviews', 'game_tags', 'shared_cols', 'shared_members', 'shared_items', 'lib_shares', 'col_looks', 'links', 'col_no', 'game_lists', 'game_players', 'theme_votes', 'theme_use', 'invites', 'theme_pubs', 'theme_ask', 'usage_days', 'designs', 'polls', 'poll_votes', 'ideas', 'idea_votes', 'idea_bans', 'idea_notes', 'app_config'];
 process.stdout.write('begin;\nset local session_replication_role = replica; -- no triggers or foreign key order while loading\n'
   + ins('auth.users', db.auth_users, ['confirmed_at']) + ins('auth.identities', db.auth_identities, ['email'])
   + T.map(t => ins('public.' + t, db[t])).join('') + 'commit;\n');
