@@ -252,6 +252,7 @@ html{min-height:calc(100% + env(safe-area-inset-top))}body{min-height:100dvh;pad
 <header>
   <div class="top">
     <h1>تصفّح<small id="catCount"></small></h1>
+    <button class="pv9" id="voB">📣 صوتك</button>
     <button class="ib" id="cFind" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg></button>
     <button class="ib" id="cPly" aria-label="اللاعبين"></button>
     <button class="ib" id="cFilt" aria-label="فلتر"></button>
@@ -480,12 +481,46 @@ header.closed .top,header.closed .sbar{opacity:0;pointer-events:none}
 .use{border-top:1px solid var(--line);padding:12px 0}.ub{padding:11px 13px}.use .prog{display:block;margin:7px 0 5px;background:var(--bg)}.use .prog i{display:block;height:100%;border-radius:inherit}.use .i{width:20px;height:20px}.whyb{background:var(--bg);border-radius:12px;padding:9px 12px;font-size:13.500px;line-height:1.7;margin-top:8px}.whyb span{color:#e9b44c}.light .whyb span{color:#8a5b00}.use .warn{color:var(--red);font-weight:600;margin:6px 0 0;font-size:14px}
 .frs{display:flex;gap:13px;overflow-x:auto;margin:0 -16px;padding:4px 16px 6px;scrollbar-width:none}.frs::-webkit-scrollbar{display:none}.frs button{width:66px;flex:none;text-align:center;font-size:12.500px}.frs .av{margin:3px auto 7px;display:grid}.frs span:not(.av){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frs i{width:60px;height:60px;border-radius:50%;border:2px dashed var(--mute);display:grid;place-items:center;margin:2px auto 6px}.frs i .i{width:25px;height:25px}
 .fdh{display:flex;align-items:center;gap:7px;margin:18px 0 0}.fdh>span{flex:1;color:var(--mute);font-weight:600;font-size:14.500px}.fdh .chip{min-height:34px;font-size:13.500px;padding:4px 12px}
-.fd{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:11px 12px 12px;margin-top:11px}.fh{display:flex;align-items:center;gap:10px;width:100%;text-align:start;line-height:1.5}.fh .tx{flex:1;overflow-wrap:anywhere}.fh small{display:block;color:var(--mute);font-size:12.500px}.fd .rsc{background:#6a4cff;border-radius:7px;padding:2px 8px;font:700 13px/1.4 system-ui;color:#fff}.fi{position:relative;height:128px;border-radius:13px;background:var(--panel) center/cover;margin-top:9px;overflow:hidden;cursor:pointer}.fi:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0000 62%)}.fi>b{position:absolute;right:12px;left:62px;bottom:9px;color:#fff;text-align:right;line-height:1.35}.fi>b small{font-weight:500;opacity:.85;white-space:nowrap}.fa{position:absolute;left:9px;bottom:9px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}.fa.in{background:#2f9e5b}.fd p{margin:9px 2px 0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.fa{position:absolute;left:9px;bottom:9px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}.fa.in{background:#2f9e5b}
 .mrg{display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,#1b6ea8,#123f66);color:#fff;border-radius:16px;padding:9px 13px;margin-top:9px;cursor:pointer}.mrg>.i{width:32px;height:32px;flex:none}.mrg .tx{flex:1;line-height:1.45}.mrg .tx b,.mrg .tx small{display:block}.mrg small{opacity:.88;font-size:13px}.mrg button{width:44px;height:44px;margin:-4px -8px -4px 0;display:grid;place-items:center;font-weight:700;color:#fff}.mrg button{background:radial-gradient(circle,#fff3 0 13px,#0000 14px)}
 .fst{display:inline-grid;place-items:center;width:36px;height:36px;margin:-8px 2px -8px -10px}.fst svg{display:block}.chip svg[direction]{flex:none}
 .gbox.pv1{margin-top:10px}.seg3{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin-top:10px}.seg3 button{flex:1;min-height:40px;border-radius:9px;font-size:14px;color:var(--mute)}.seg3 .on{background:var(--ink);color:var(--bg);font-weight:700}
 @media(max-width:385px){.pv3{gap:4px}.vb{width:60px}.vb span{width:58px;height:58px}.vb span svg{width:42px;height:42px}.cir.g2,.cir.bg{right:-18px}.cir.g1{left:-18px}}
 .dz .sect.b{margin-top:2px!important}.cs{align-items:flex-start}.dsg .ar{stroke:var(--ink)}.dsg .ar .hd{fill:var(--ink)}
+/* 4.2 */
+.pv9{position:relative;display:none;align-items:center;gap:6px;background:linear-gradient(120deg,#8a3ab8,#4a35c8);color:#fff;border-radius:13px;height:42px;padding:0 12px;font-weight:700;font-size:15px;flex:none;box-shadow:0 3px 14px #7c3cff55;margin-inline-end:auto}header.home .pv9{display:flex}header.home .top h1{flex:none}.pv9.new:after{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2.500px solid var(--bg)}
+.ctl1{position:relative;padding:0;border:0;border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:var(--panel2);display:block;color:#fff}.ctl1 img,.ctl1 i{width:100%;height:100%;object-fit:cover;display:block}.ctl1:after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(#0000,#000c)}.ctl1 b{position:absolute;right:12px;bottom:8px;z-index:1;font-size:16px;text-shadow:0 1px 6px #000}.hreel .ctl1{width:158px;flex:none}.cg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:700px){.cg2{grid-template-columns:repeat(4,1fr)}}
+.allb{position:relative;display:flex;align-items:center;width:100%;height:118px;border-radius:20px;border:2px solid #6b5cff;overflow:hidden;margin-top:24px;padding:0 18px;color:#fff;text-align:start;background:#1c1650}.allb .aw{position:absolute;inset:-22px -12px;display:flex;gap:7px;transform:rotate(-7deg)}.allb .aw i{flex:1;border-radius:11px;background:#2a3458 center/cover}.allb .as{position:absolute;inset:0;background:linear-gradient(270deg,#2a1f7af5,#3a55c8b8 55%,#0a0e1c66)}.allb .tx{position:relative;flex:1;line-height:1.5}.allb .tx b{display:block;font-size:22px}.allb .tx small{font-size:14px;opacity:.93}.allb>.i{position:relative}
+.lk1{fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-inline-end:4px}.sq .bk9{position:absolute;inset:0}.sq.prv .bk9{filter:blur(13px) brightness(.8);transform:scale(1.18)}.sq .lkc{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:58px;height:58px;border-radius:19px;background:#ffffff26;border:1.500px solid #ffffff66;display:grid;place-items:center;color:#fff;z-index:2}.sq .lkc .lk1{margin:0}.sq .pvt{position:absolute;left:10px;bottom:10px;z-index:3;font-size:12px;color:#ddd}
+.tpr .bn:has(>u)>span{padding-left:50px}
+.rcd{background:var(--panel2);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:11px}.ri{position:relative;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--panel) center/cover;color:#fff;cursor:pointer;isolation:isolate}.ri:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(130% 118% at 100% 100%,#000e 0 34%,#0009 58%,#0000 82%)}.ri.op:before{background:linear-gradient(0deg,#000d 0 46%,#0000 88%)}.ri>.ou{position:absolute;top:10px;left:10px;background:#6a4cff;color:#fff;font:700 15px/1 system-ui;border-radius:9px;padding:7px 9px}
+.rt{padding:44px 12px 10px 96px;line-height:1.45}.rt>.nm{display:block;font-size:17px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px #000a}.rt .mor{opacity:.88;font-size:12.500px}.rw{display:flex;align-items:center;gap:9px;text-align:start;max-width:100%;padding:3px 0}.rw .tx{min-width:0;font-size:14px;overflow-wrap:anywhere}.rw small{display:block;font-size:12.500px;opacity:.88}.rsc{font-style:normal;background:#6a4cff;border-radius:7px;padding:1px 9px;font:700 13.500px/1.5 system-ui;color:#fff}
+.rq{position:absolute;left:10px;bottom:12px;background:#7c5cff;color:#fff;border-radius:12px;min-width:58px;min-height:42px;padding:0 13px;font-weight:700;font-size:15px}.rq.me{background:#1d1640d9;border:1.500px solid #8f78ff;line-height:1.25;color:#d9d0ff}.rq small{display:block;font-size:11px;font-weight:600}.ri.op .rq{bottom:66px}.ri .fa{left:10px;bottom:12px}.rnm{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:0 10px 11px}.rnm button{height:44px;border-radius:10px;background:#0d1120d9;color:#fff;font:700 13.500px/1 system-ui}.rnm .on{background:#7c5cff}
+.rcd>p{margin:0;padding:10px 13px 11px;font-size:14.500px;line-height:1.75;overflow-wrap:anywhere;white-space:pre-line}.rcd>p button{color:var(--acc2);font-weight:700}.roh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border-top:1px solid var(--line);font-size:14px;font-weight:600}.roh i{line-height:0;transition:transform .2s}.roh i.up{transform:rotate(180deg)}.roh .i{width:18px;height:18px}.av9{display:flex}.av9 .av{margin-inline-start:-8px}.av9 .av:first-child{margin:0}
+.rol{display:flex;align-items:center;gap:10px;padding:10px 13px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;cursor:pointer}.rol .tx{flex:1;min-width:0}.rol small{color:var(--mute);font-size:12.500px}.rol .bd3{display:block;overflow-wrap:anywhere;white-space:pre-line}
+.vhr{background:linear-gradient(120deg,#8a3ab8,#4a35c8);color:#f3ecff;border-radius:17px;padding:12px 16px;font-size:14.500px;line-height:1.6}.seg3 q{quotes:none;background:#e5484d;color:#fff;border-radius:9px;font-size:12px;padding:0 7px;font-weight:700}.seg3 q:before,.seg3 q:after{content:""}
+.wri{display:flex;align-items:center;gap:9px;width:100%;border:1.500px dashed var(--mute);border-radius:15px;padding:0 14px;min-height:50px;font-size:15px;margin-top:12px;cursor:pointer;text-align:start}.wri small{margin-inline-start:auto;color:var(--mute)}.wri .i:last-child:not(:first-child){margin-inline-start:auto}.wri .i{width:21px;height:21px;flex:none}
+.pol{margin-top:18px}.q2{display:flex;align-items:baseline;gap:10px;justify-content:space-between;margin-bottom:18px}.q2 b{font-size:17px}.q2 small{color:var(--mute);white-space:nowrap;font-size:13px}
+.pgr{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px}.pgr.one{grid-template-columns:1fr;gap:12px}@media(min-width:560px){.pgr{grid-template-columns:repeat(3,1fr)}.pgr.one{grid-template-columns:1fr 1fr}}.opt{position:relative;background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:4px 4px 5px}.opc{position:relative;padding:0;border:0;display:grid;place-items:center;width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:var(--panel)}.opc img{width:100%;height:100%;object-fit:cover;display:block}.pgr.fit .opc img,.pgr.one .opc img{object-fit:contain}.pgr.fit .opc{aspect-ratio:1/1;padding:6px;background:#171d31}.pgr.one .opc{aspect-ratio:auto;max-height:240px}.pgr.one .opc img{height:auto;max-height:240px}.wt{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc2);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}.otx{padding:10px;font-weight:700;font-size:16px;text-align:center;line-height:1.5}
+.rkn{position:absolute;top:-13px;right:50%;transform:translateX(50%);border-radius:12px;font-weight:700;font-size:13px;padding:2px 13px;z-index:2;display:none;white-space:nowrap}.r0 .rkn,.r1 .rkn,.r2 .rkn{display:block}.opt.r0{border-color:#ffc93d}.r0 .rkn{background:#ffc93d;color:#231a00}.opt.r1{border-color:#c9d3e6}.r1 .rkn{background:#c9d3e6;color:#1c2436}.opt.r2{border-color:#d08850}.r2 .rkn{background:#d08850;color:#2a1405}.light .opt.r1{border-color:#93a0b8}.opt.pk{outline:2px dashed var(--acc2);outline-offset:2px}
+.vv2{display:flex;gap:6px;margin-top:6px}.vv2>*{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;background:var(--panel);border:1.500px solid transparent;border-radius:12px;font-size:15px}.vv2 .on{border-color:#ffa52e;background:color-mix(in srgb,#ffa52e 17%,var(--panel))}.vv2 .of{border-color:#8794b3;background:color-mix(in srgb,#8794b3 24%,var(--panel))}.vcd .vv2>*{flex:none;min-width:84px}
+.fbx{background:var(--panel2);border-radius:16px;padding:10px 12px;margin-top:12px}.fbx small{color:var(--mute)}.fbx .row{margin-top:7px;flex-wrap:nowrap}.fbx .btn:first-child{flex:1}
+.vcd{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:11px 13px 12px;margin-top:10px}.vcd p{margin:8px 0;font-size:15px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-line}.vcd.yes{border-color:#e0a526}.vcd.warn{border-color:#d64545}.vcd.won{display:flex;align-items:center;gap:12px}.vcd.won .tx{line-height:1.55}.vcd.won .tx b{display:block}.vcd .vn3{color:var(--ink)}.wpc{width:104px;height:70px;border-radius:12px;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--panel)}.wpc img{width:100%;height:100%;object-fit:cover}.wpc.fit img{object-fit:contain}.wpc.big{width:100%;height:170px;margin-top:10px}.wpc.big img{object-fit:contain}
+.vhd{display:flex;align-items:center;gap:9px;line-height:1.4}.vhd .tx{flex:1;min-width:0;overflow-wrap:anywhere}.vhd small{color:var(--mute);font-size:12.500px}.anon{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--line);font-weight:700}.vst{text-decoration:none;border-radius:8px;font-size:12px;padding:2px 9px;font-weight:700;color:#fff;background:#3b62d0;white-space:nowrap}.vst.or{background:#b86a12}.vst.gn{background:#2f8f55}.vst.gr{background:#566080}.vst.pp{background:#6a4bd0}
+.ipc{display:block;width:100%;height:150px;border-radius:13px;background:var(--panel) center/cover;margin:4px 0 9px}.yh{display:flex;align-items:center;gap:11px;margin-top:9px;line-height:1.5}.yh b{display:block;color:#e0a526}.yh small{color:var(--mute)}.rpl{display:flex;align-items:flex-start;gap:8px;margin-top:6px}.skr{width:66px;height:70px;flex:none;object-fit:contain}.rpl.sm .skr{width:44px;height:46px}.rpl .bb{flex:1;background:var(--panel);border-radius:16px 4px 16px 16px;padding:10px 13px;font-size:14.500px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-line}.rpl .bb small{display:block;color:var(--mute);font-size:12.500px}
+.tml{display:flex;list-style:none;margin:12px 0 4px;padding:0}.tml li{flex:1;text-align:center;font-size:12.500px;color:var(--mute);position:relative;padding-top:22px}.tml li:before{content:"";position:absolute;top:3px;right:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--line);z-index:1}.tml li:after{content:"";position:absolute;top:9px;right:-50%;width:100%;height:3px;background:var(--line)}.tml li:first-child:after{display:none}.tml .d:before,.tml .c:before,.tml .d:after,.tml .c:after{background:#2f9e5b}.tml .c{color:var(--ink);font-weight:700}
+.ups{display:flex;gap:10px;margin-top:11px;align-items:center}.im2{position:relative;width:96px;height:72px;border-radius:12px;background:center/cover;flex:none}.im2 button{position:absolute;top:-9px;left:-9px;width:30px;height:30px;border-radius:50%;background:#e5484d;color:#fff}.pck{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pck.d5{grid-template-columns:repeat(5,1fr)}.pck button{background:var(--panel2);border:2px solid var(--line);border-radius:15px;padding:11px 6px;min-height:46px;font-weight:700;line-height:1.5}.pck .on{border-color:#7c5cff;background:color-mix(in srgb,#7c5cff 24%,var(--panel2))}.pck small{display:block;font-weight:500;color:var(--mute);font-size:13px}.rmx{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:#e5484d;color:#fff;display:grid;place-items:center;font-style:normal}.zm{display:grid;place-items:center;min-height:50dvh}.zm img{width:100%;max-height:78dvh;object-fit:contain;border-radius:14px}
+.bim{display:inline-grid;place-items:center;flex:none}.bim img{width:100%;height:100%;object-fit:contain;overflow:visible}.mdl{position:relative;display:inline-block;flex:none}.mdl .f{position:absolute;inset:0;width:100%;height:100%}.mdl .c{position:absolute;left:20.600%;width:58.500%;top:11.500%;height:63.200%}.mdl.p .c{left:20.200%;width:59.900%;top:5.800%;height:64.700%}
+.mds{display:flex;justify-content:center;gap:16px;margin:14px 0 4px}.mds button{position:relative;line-height:0;padding-bottom:9px}.mds i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;font:700 13px/20px system-ui;padding:0 9px}.lvh{text-align:center;line-height:1.7}.lvh h3{margin:6px 0 0;font-size:19px}.lvh .prog{display:block;margin:9px auto 4px;max-width:260px}.lvh .prog i{display:block;height:100%}.evr{display:flex;justify-content:space-around;margin:14px 0 16px;text-align:center}.evr small{display:block;color:var(--mute);font-size:12px;margin-top:4px}.evr .off .bim{filter:grayscale(1) brightness(.35);opacity:.6}.light .evr .off .bim{filter:grayscale(1);opacity:.28}
+.a3{display:flex;gap:7px;margin-top:9px}.a3 button{min-height:44px;border-radius:12px;font-weight:700;font-size:14px;padding:0 13px}.a3 .no{background:#3a2230;color:#ff9aa5}.vo,.btn.vo{background:#2a3568;color:#c3d0ff}.btn.vo{border:1.500px solid #5a74d8}.a3 .ok{flex:1;background:#2f8f55;color:#fff}.mnu{background:var(--panel);border-radius:14px;margin:6px 0 9px;overflow:hidden}.mnu button{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 13px;border-top:1px solid var(--line);font-size:14.500px;text-align:start}.mnu button:first-child{border:0}.mnu small{margin-inline-start:auto;color:var(--mute);font-size:12.500px}
+.p3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 13px}.p8{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0 13px}.p3 button,.p8 button,.p8>span{background:var(--panel2);border:2.500px solid transparent;border-radius:15px;padding:9px 3px 7px;text-align:center;font-size:12.500px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}.p8 img{width:50px;height:54px;object-fit:contain}.p3 .on{border-color:#ffc93d;background:color-mix(in srgb,#ffc93d 14%,var(--panel2))}.p8 .on{border-color:#ff8a3a;background:color-mix(in srgb,#ff8a3a 18%,var(--panel2))}
+.l4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px;text-align:center;font-size:12.500px;font-weight:600}.l4>div{background:var(--panel);border-radius:13px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}.light .l4>div>span:nth-child(2){filter:brightness(.6)}.stp{display:flex;align-items:center;gap:4px;color:var(--ink)}.stp button{width:26px;height:34px;border-radius:8px;background:var(--panel2);font-size:17px}.stp b{min-width:20px;font-size:16px}
+.fos{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fos button{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:8px 8px 11px;text-align:start;line-height:1.5}.fos b,.fos small{display:block;padding:0 4px}.fos small{color:var(--mute);font-size:12.500px}.fos .pr{height:112px;border-radius:12px;overflow:hidden;background:#171d31;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin-bottom:7px;color:#cfd6ea}.g-cat .pr{display:grid;grid-template-columns:1fr 1fr;gap:3px}.g-cat .pr img{width:100%;height:55px;object-fit:cover;display:block}.g-col .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.g-col u{height:38px}.g-cup .pr svg{height:84px;width:auto}.g-page .pr .i{width:52px;height:52px}
+.us3{display:grid;grid-template-columns:1fr 1fr;gap:9px}.us3>button{position:relative;border-radius:15px;overflow:hidden;aspect-ratio:3/2;background:#171d31;color:#fff;display:grid;place-items:center}.us3.cat>button>img{width:100%;height:100%;object-fit:cover}.us3>button>img{height:66%;margin-top:-22px}.us3.cat>button>img{margin:0}.us3>button:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,#000c)}.us3 b{position:absolute;right:10px;bottom:7px;z-index:1;font-size:14.500px}.us3 small{position:absolute;left:10px;bottom:9px;z-index:1;font-size:12px;color:#dfe5f7}.sb1{position:absolute;top:7px;left:7px;width:34px;height:34px;border-radius:11px;background:#0d1120cc;display:grid;place-items:center}.sb1 .i{width:19px;height:19px}.stb1{width:64px;height:64px;border-radius:50%;display:grid;place-items:center}.stb1 img,.stb1 svg{width:60%!important;height:60%!important;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.us3 .stb1{margin-top:-18px}
+.nowu{display:flex;align-items:center;gap:13px;background:var(--panel2);border:1.500px solid #2f9e5b;border-radius:18px;padding:8px;line-height:1.6}.nowu>img{width:170px;height:114px;object-fit:cover;border-radius:12px;background:#171d31}.nowu>img[src]{flex:none}.nowu small{color:#3fbf76;font-weight:700;display:block}.sm3{display:flex;align-items:center;gap:9px;margin:15px 2px 11px}.sm3 b{flex:1;font-size:16.500px}.sm3 small{color:var(--mute)}.chip.gold{background:#ffc93d;color:#231a00;border-color:#ffc93d;font-weight:700}.chip.gold .i{width:17px;height:17px}
+.ub1{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;border-radius:12px;margin-top:5px;background:#7c5cff;color:#fff;font-weight:700;font-size:14.500px}.ub1.u{background:#17382a;color:#6fe39c;border:1.500px solid #2f9e5b}.ub1.g{background:var(--panel);color:var(--mute)}.ub1.y{background:#ffc93d;color:#231a00}.opt.sel{border-color:#ffc93d}.bx9{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:2.500px solid #fff;background:#0009;display:grid;place-items:center;color:#231a00}.sel .bx9{background:#ffc93d;border-color:#ffc93d}.bx9 .i{width:20px;height:20px}.pgr:not(.one)>.opt{align-self:start}.sm3+.pgr{gap:10px}.sti img{width:66%;height:66%}
+.us3>button{padding:0;border:0}.us3.bdg>button{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px 11px}.us3.bdg>button>img{height:92px;margin:0 0 4px}.us3.bdg>button:after{display:none}.us3.bdg b,.us3.bdg small{position:static;text-align:center;line-height:1.5}.us3.bdg b{font-size:13.500px}.nowu.k>img{object-fit:contain;padding:6px}
+.cntr{background:#e5484d;color:#fff;border-radius:12px;min-width:26px;padding:0 8px;font:700 14px/26px system-ui;text-align:center}
 .addt{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 80px);max-width:520px;margin:auto;z-index:70;background:var(--panel2);border:1px solid var(--line);border-radius:21px;padding:13px;box-shadow:0 14px 44px #000b}.addt[hidden]{display:none}
 .addt .a1{display:flex;align-items:center;gap:10px}.addt .a1 b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.500px}.addt .un{color:var(--acc2);font-weight:600;min-height:38px;padding:0 6px}
 .addt .a2{display:flex;gap:7px;margin-top:9px}.addt .a2 button{flex:1 1 auto;padding:0 8px;white-space:nowrap;height:44px;border-radius:22px;background:var(--panel);display:flex;align-items:center;justify-content:center;gap:5px;font-size:13.500px}.addt .a2 button .i{width:20px;height:20px}.addt .a2 button.on{background:var(--ink);color:var(--bg);font-weight:600}
@@ -784,7 +819,7 @@ const ST_ICON = {
 const STAT = { done: ['أنهيتها', '#3aa55d'], play: ['باقي ما خلصتها', '#f39c32'], drop: ['ما راح أنهيها', '#d64545'], now: ['ألعبها الحين', '#2f7fe0'] };
 /* every change of a status goes through here: the date is used by the year page */
 function setSt(g, k) { g.st = k || undefined; if (k) g.stAt = now(); else delete g.stAt; touch(g); }
-const stIcon = (k, size = 22) => !STAT[k] ? '' : `<span class="sti" style="width:${size}px;height:${size}px;background:${STAT[k][1]}"><svg viewBox="0 0 24 24">${ST_ICON[k]}</svg></span>`;
+const stIcon = (k, size = 22) => !STAT[k] ? '' : `<span class="sti" style="width:${size}px;height:${size}px;background:${STAT[k][1]}">${useOf('st:' + k) ? artImg('st:' + k) : `<svg viewBox="0 0 24 24">${ST_ICON[k]}</svg>`}</span>`;
 const OWN_SVG = (c, on = true) => `<svg class="pad" viewBox="0 0 24 24" style="stroke:${c}"><path d="M3 9h18l-2 11H5z"/><path d="M7 9l4-6M17 9l-4-6"/><path d="M12 11.5v6M14 12.7c-.4-.6-1.1-.9-2-.9-1.2 0-2 .6-2 1.4 0 1.9 4 1 4 2.9 0 .8-.9 1.4-2 1.4-.9 0-1.7-.4-2-1"/><circle cx="19" cy="5" r="3.6" ${on ? 'fill="#3aa55d" stroke="#3aa55d"' : 'fill="#0008" stroke="#fff" stroke-width="1.3"'}/><path d="M17.4 5l1.1 1.1 2-2" stroke="#fff"/></svg>`;
 const ownIc = on => on ? OWN_SVG('#4cc9f0') : OWN_SVG('currentColor', false).replace('fill="#0008" stroke="#fff"', 'fill="none" stroke="currentColor"').replace('stroke="#fff"/></svg>', 'stroke="none"/></svg>');
 const PLAT = { ps: ['PlayStation', '#1f4fd6', '#ffffff'], xb: ['Xbox', '#111111', '#2fd15a'], ns: ['Switch', '#e4002b', '#ffffff'], pc: ['PC', '#111111', '#c9ccd4'] };
@@ -859,13 +894,13 @@ function countBy(fn) { let n = 0; for (const g of live(db.games)) if (fn(g)) n++
 const TECH = /^(steam-|full-controller|partial-controller|controller-support|in-app-purchases|captions-available|includes-level-editor|commentary-available|stats$|valve-anti|remote-play|cross-platform-multiplayer$|tracked-controller|family-sharing|achievements?$|cloud-saves?$|trading-cards|overlay|exclusive|true-exclusive|console|playstation-|xbox-|nintendo-|epic-games|gog$|denuvo)/;
 const L = { at: 0, asked: 0, m: {} }; try { L.m = JSON.parse(localStorage.getItem('gv-lists')) || {}; } catch {}
 const LAGE = { 'h:up': 1, 'h:top': 7, 'h:gen': 7, 'h:year': 3, 'h:ply': 7, 'h:goty': 2 };
-const cfg = k => S.cfg[k] ?? { star: 100, rank: 30, themes: [], slots: 5, pubs: 1 }[k];
+const cfg = k => S.cfg[k] ?? { star: 100, rank: 30, themes: [], slots: 5, pubs: 1, use: {}, bdg: {} }[k];
 async function loadLists(force) {
   if (!user || (!force && now() - L.at < 6e5)) return; L.at = now();
   try {
     const [l, c, p] = await Promise.all([sb.from('game_lists').select('key,ids,data,at').like('key', 'h:%'), sb.from('app_config').select('key,val'), sb.rpc('players_all')]);
     if (l.data?.length) { L.m = Object.fromEntries(l.data.map(x => [x.key, x])); try { localStorage.setItem('gv-lists', JSON.stringify(L.m)); } catch {} }
-    if (c.data) { S.cfg = Object.fromEntries(c.data.map(x => [x.key, x.val])); applyTheme(); }
+    if (c.data) { S.cfg = Object.fromEntries(c.data.map(x => [x.key, x.val])); applyTheme(); loadUse(); }
     if (p.data) S.players = new Map(p.data.map(x => [x.g, x]));
     if (Object.entries(LAGE).some(([k, d]) => !L.m[k] || now() - Date.parse(L.m[k].at) > d * 864e5) && now() - L.asked > 36e5) { L.asked = now(); sb.functions.invoke('rawg', { body: { action: 'home' } }).then(() => setTimeout(() => loadLists(true), 45000), () => { }); }
     await fetchRows(['h:up', 'h:goty', 'h:top', 'h:ply', 'h:year'].flatMap(k => (L.m[k]?.ids || []).slice(0, 60)));
@@ -1114,7 +1149,7 @@ function card(g, opt = {}) {
   const c = `<button class="card ${opt.cls || ''} ${tiny ? 'tiny' : comp ? 'comp' : ''}" data-game="${esc(g.id)}">
     <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(g.name)}${covBits(opt.noQuick ? { st: g.st } : g, g.rawg ? normRow(g) : null, { tiny })}</div>
     ${opt.marked ? '<span class="mk">✓</span>' : ''}${opt.extra || ''}
-    <div class="bd"><b>${esc(g.name)}</b>${!tiny && !comp && g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
+    <div class="bd"><b dir="auto">${esc(g.name)}</b>${!tiny && !comp && g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}
     ${opt.badges || (tg.length ? `<div class="tg">${tg.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : '')}</div></button>`;
   return opt.frame ? `<div class="frame" style="${opt.frame}">${c}</div>` : c;
 }
@@ -1189,8 +1224,8 @@ const inMy = c => c.owner === user?.id ? 'owner' : memOf(c).find(m => m.member =
 const invites = () => S.cols.filter(c => inMy(c) === 'pending');
 const noOf = (cid, uid) => S.no.filter(x => x.col === cid && x.user_id === uid).map(x => x.game);
 
-function square(attr, key, look, games, title, sub) {
-  return `<button class="sq" ${attr} style="border-color:${esc(look.color || '#33384d')}">${backdrop(key, look, games)}<div class="sh2"></div><div class="sqt"><b>${title}</b><span>${sub}</span></div></button>`;
+function square(attr, key, look, games, title, sub, priv) {
+  return `<button class="sq ${priv ? 'prv' : ''}" ${attr} style="border-color:${esc(look.color || '#33384d')}"><div class="bk9">${backdrop(key, look, games)}</div><div class="sh2"></div>${priv ? `<span class="lkc">${lockI(30)}</span><small class="pvt">مجموعة خاصة</small>` : ''}<div class="sqt"><b>${title}</b><span>${sub}</span></div></button>`;
 }
 const colGames = id => live(db.games).filter(g => (g.cols || []).includes(id));
 const shGames = id => (S.shared.get(id)?.items || []).map(x => x.row).filter((r, i, a) => a.findIndex(y => y.id === r.id) === i);
@@ -1282,42 +1317,58 @@ function bellSheet() {
   $('#sheet').innerHTML = head('الدعوات') + (r.in ? '' : '<p class="mute">ما عندك دعوات تنتظر ردك.</p>') + reqBlock(r); bindReq();
 }
 /* ---------- friends: who they are, what waits for me, and what everyone did lately ---------- */
-const FEED = { friends: null, all: null, k: 'friends' };
+const FEED = { k: 'all', t: 'all', num: 0, oth: new Set(), long: new Set() }, fkey = () => FEED.k + ':' + FEED.t;
 const ago = t => { const m = Math.max(0, Math.round((now() - Date.parse(t)) / 6e4)), h = Math.round(m / 60), d = Math.round(h / 24); return m < 1 ? 'الحين' : m < 60 ? 'قبل ' + plu(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : h < 24 ? 'قبل ' + plu(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : d === 1 ? 'أمس' : d < 30 ? 'قبل ' + plu(d, 'يوم', 'يومين', 'أيام', 'يوم') : new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long' }); };
 /* a rating and "finished" of the same game by the same person on one day are one piece of news */
 function joinFeed(l) {
-  const o = []; for (const x of l) { const y = o.find(y => y.u === x.u && y.g === x.g && y.k !== x.k && ['rev', 'st'].includes(y.k) && ['rev', 'st'].includes(x.k) && y.n === 1 && x.n === 1 && Math.abs(Date.parse(y.at) - Date.parse(x.at)) < 864e5); if (y) { y.v = { ...x.v, ...y.v }; y.k = 'rev'; } else o.push({ ...x, v: { ...x.v } }); } return o;
+  const rev = new Map(l.filter(x => x.k === 'rev').map(x => [x.g, x])), out = [], seen = new Set();
+  for (const x of l) { const id = [x.k, x.u, x.g, x.at].join(); if (seen.has(id)) continue; seen.add(id); const r = x.k === 'st' && x.n === 1 && rev.get(x.g); if (r && r.o[0].u === x.u && Math.abs(Date.parse(r.at) - Date.parse(x.at)) < 864e5) { r.st = x.v.st; continue; } out.push(x); } return out;
 }
+const feedClear = () => { for (const k of Object.keys(FEED)) if (k.includes(':')) delete FEED[k]; };
 async function loadFeed(k, more) {
-  const f = FEED[k]; if (!user || f?.busy) return; const old = more ? f?.l || [] : []; FEED[k] = { ...(f || {}), busy: 1 };
-  const { data, error } = await sb.rpc('feed', { scope: k, before: more ? f.last : null }); if (error || !data) FEED[k] = { l: old, err: 1, at: now() }; else FEED[k] = { l: joinFeed([...old, ...data]), last: data.at(-1)?.at, more: data.length >= 40, at: now() };
+  const f = FEED[k], [scope, kind] = k.split(':'); if (!user || f?.busy) return; const old = more ? f?.l || [] : []; FEED[k] = { ...(f || {}), busy: 1 };
+  const { data, error } = await sb.rpc('feed2', { scope, kind, before: more ? f.last : null }); if (error || !data) FEED[k] = { l: old, err: 1, at: now() }; else FEED[k] = { l: joinFeed([...old, ...data]), last: data.at(-1)?.at, more: data.length >= 40, at: now() };
   const el = $('#feed'); if (el) drawFeed(el);
 }
+/* one card for a game: the picture fills it, the newest person on it, everybody else under the arrow */
+function gameNews(x) {
+  const p = x.o[0], note = !!p.b && FEED.t !== 'rate', my = user && myRev(x.g), a = revAgg(x.g), rest = x.o.slice(1).filter(y => note ? y.b || FEED.t === 'all' : y.s != null || FEED.t === 'all'), op = FEED.oth.has(x.g), num = FEED.num === x.g, u = crop(x.img), sc = v => v != null ? ` <em class="rsc">${v}</em>` : '';
+  const words = note ? (x.st === 'done' ? ' أنهاها' : '') : p.s != null ? (x.st === 'done' ? ' أنهاها وقيّمها' : x.st === 'now' ? ' يلعبها وقيّمها' : ' قيّمها') : ' علّق عليها', cut = note && p.b.length > 150 && !FEED.long.has(x.g), slot = my?.score == null ? 0 : Math.max(10, Math.floor(my.score / 10) * 10);
+  const btn = note ? `<button class="rq ${my?.body ? 'me' : ''}" data-rn="${x.g}">${my?.body ? 'تعليقك' : 'علّق'}</button>` : `<button class="rq ${my?.score != null ? 'me' : ''}" data-rq="${x.g}">${my?.score != null ? `<small>تقييمك</small>${my.score}` : 'قيّم'}</button>`;
+  return `<div class="rcd"><div class="ri ${num ? 'op' : ''}" data-fg="${x.g}" role="button" ${u ? `style="background-image:url('${esc(u)}')"` : ''}>${a ? `<span class="ou" title="تقييم ربعنا">${a.avg}</span>` : ''}<div class="rt"><b class="nm" dir="auto">${esc(x.name)}</b><button class="rw" data-openp="${esc(p.u)}">${avatar(p.u, 34)}<span class="tx"><span><b>${esc(unOf(p.u))}</b>${words}${sc(p.s)}</span><small>${ago(p.at)}</small></span></button></div>${btn}
+    ${num ? `<div class="rnm" role="group" aria-label="تقييمي">${Array.from({ length: 10 }, (_, i) => (i + 1) * 10).map(v => `<button data-rv="${v}" class="${v === slot ? 'on' : ''}">${v}</button>`).join('')}</div>` : ''}</div>
+    ${note ? `<p dir="auto">${esc(cut ? p.b.slice(0, 140).trimEnd() + '… ' : p.b)}${cut ? `<button data-rl="${x.g}">المزيد</button>` : ''}</p>` : ''}
+    ${rest.length ? `<button class="roh" data-ro="${x.g}" aria-expanded="${op}"><span class="av9">${rest.slice(0, 3).map(y => avatar(y.u, 22)).join('')}</span>${note ? 'علّق' : FEED.t === 'all' && rest.some(y => y.s == null) ? 'تفاعل' : 'قيّمها'} ${rest.length === 1 ? 'واحد' : rest.length === 2 ? 'اثنين' : rest.length} غيره<i class="${op ? 'up' : ''}">${icon('M6 9l6 6 6-6')}</i></button>` : ''}
+    ${op ? rest.map(y => `<div class="rol" data-openp="${esc(y.u)}" role="button">${avatar(y.u, 30)}<span class="tx"><span><b>${esc(unOf(y.u))}</b>${y.b && FEED.t !== 'rate' ? sc(y.s) : ''} <small>${ago(y.at)}</small></span>${y.b && FEED.t !== 'rate' ? `<span class="bd3" dir="auto">${esc(y.b)}</span>` : ''}</span>${y.b && FEED.t !== 'rate' ? '' : sc(y.s)}</div>`).join('') : ''}</div>`;
+}
 function feedRow(x) {
-  const v = x.v || {}, done = v.st === 'done', now2 = v.st === 'now', many = x.n > 1, sc = v.s != null ? ` <span class="rsc">${v.s}</span>` : '', gms = gm(x.n), u = crop(x.img);
-  const t = x.k === 'rev' ? (v.s != null ? `${done ? 'أنهاها وقيّمها' : now2 ? 'يلعبها الحين وقيّمها' : 'قيّمها'}${sc}` : 'علّق عليها') : x.k === 'st' ? (done ? (many ? `أنهى ${gms}` : 'أنهاها') : many ? `يلعب ${gms} الحين` : 'يلعبها الحين') : x.k === 'wish' ? (many ? `حط ${gms} في مرغوباته` : 'حطها في مرغوباته') : many ? `أضاف ${gms} لمركزه` : 'أضافها لمركزه', mine = inLib({ id: x.g });
-  return `<div class="fd"><button class="fh" data-openp="${esc(x.u)}">${avatar(x.u, 38)}<span class="tx"><span><b>${esc(pName(x.u))}</b> ${t}</span><small>${ago(x.at)}</small></span></button><div class="fi" data-fg="${x.g}" role="button" ${u ? `style="background-image:url('${esc(u)}')"` : ''}><b class="nm" dir="auto">${esc(x.name)}${many ? ` <small>و${gm(x.n - 1)} غيرها</small>` : ''}</b><button class="fa ${mine ? 'in' : ''}" data-fadd="${x.g}" aria-label="${mine ? 'موجودة عندك' : 'أضف لمكتبتي'}">${icon(mine ? 'M5 12l5 5 9-10' : 'M12 5v14M5 12h14')}</button></div>${v.b ? `<p dir="auto">"${esc(v.b)}"</p>` : ''}</div>`;
+  if (x.k === 'rev') return gameNews(x);
+  const v = x.v || {}, done = v.st === 'done', many = x.n > 1, gms = gm(x.n), u = crop(x.img), mine = inLib({ id: x.g });
+  const t = x.k === 'st' ? (done ? (many ? `أنهى ${gms}` : 'أنهاها') : many ? `يلعب ${gms} الحين` : 'يلعبها الحين') : x.k === 'wish' ? (many ? `حط ${gms} في مرغوباته` : 'حطها في مرغوباته') : many ? `أضاف ${gms} لمركزه` : 'أضافها لمركزه';
+  return `<div class="rcd"><div class="ri" data-fg="${x.g}" role="button" ${u ? `style="background-image:url('${esc(u)}')"` : ''}><div class="rt"><b class="nm" dir="auto">${esc(x.name)}</b>${many ? `<small class="mor">و${gm(x.n - 1)} غيرها</small>` : ''}<button class="rw" data-openp="${esc(x.u)}">${avatar(x.u, 34)}<span class="tx"><span><b>${esc(unOf(x.u))}</b> ${t}</span><small>${ago(x.at)}</small></span></button></div><button class="fa ${mine ? 'in' : ''}" data-fadd="${x.g}" aria-label="${mine ? 'موجودة عندك' : 'أضف لمكتبتي'}">${icon(mine ? 'M5 12l5 5 9-10' : 'M12 5v14M5 12h14')}</button></div></div>`;
 }
 function drawFeed(el) {
-  const f = FEED[FEED.k], l = (f?.l || []).filter(x => !P().hidden[x.g]);
-  el.innerHTML = !f || (f.busy && !l.length) ? '<p class="mute">جاري التحميل…</p>' : f.err && !l.length ? '<p class="mute">تعذّر التحميل، حاول مرة ثانية.</p>' : (l.map(feedRow).join('') || `<p class="calm">${FEED.k === 'friends' ? (friendIds().length ? 'ما فيه جديد من ربعك للحين.' : 'إذا صار عندك أصدقاء، تشوف هنا وش يلعبون وكيف يقيّمون.') : 'ما فيه جديد للحين.'}</p>`) + (f.more ? '<button class="btn sec" id="fdM" style="width:100%;margin-top:12px">أقدم</button>' : '');
-  el.querySelectorAll('[data-openp]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openp), true));
+  const f = FEED[fkey()], l = (f?.l || []).filter(x => !P().hidden[x.g]), none = { all: 'ما فيه جديد', rate: 'ما فيه تقييمات', note: 'ما فيه تعليقات' }[FEED.t];
+  el.innerHTML = !f || (f.busy && !l.length) ? '<p class="mute">جاري التحميل…</p>' : f.err && !l.length ? '<p class="mute">تعذّر التحميل، حاول مرة ثانية.</p>' : (l.map(feedRow).join('') || `<p class="calm">${FEED.k === 'friends' && !friendIds().length ? 'إذا صار عندك أصدقاء، تشوف هنا وش يلعبون وكيف يقيّمون.' : none + (FEED.k === 'friends' ? ' من ربعك للحين.' : ' للحين.')}</p>`) + (f.more ? '<button class="btn sec" id="fdM" style="width:100%;margin-top:12px">أقدم</button>' : '');
+  const on = (a, f2) => el.querySelectorAll(`[data-${a}]`).forEach(b => b.onclick = e => { e.stopPropagation(); f2(b.dataset[a], b, e); }), flip = (s, id) => { s.has(id) ? s.delete(id) : s.add(id); drawFeed(el); };
+  on('openp', id => openSheet(profileSheet(id), true)); on('ro', id => flip(FEED.oth, +id)); on('rl', id => flip(FEED.long, +id));
+  on('rq', id => { FEED.num = FEED.num === +id ? 0 : +id; drawFeed(el); }); on('rn', id => openSheet(commentSheet(+id), true));
+  on('rv', async v => { const id = FEED.num; FEED.num = 0; const p = saveRev(id, { score: +v }); drawFeed(el); if (await p) toast(`قيّمتها ${v} ✓`, true); else drawFeed(el); });
   const row = async id => { if (!rowCache.has(id)) await fetchRows([id]); return rowCache.get(id); };
-  el.querySelectorAll('[data-fg]').forEach(b => b.onclick = async e => {
-    const a = e.target.closest('[data-fadd]'), id = +b.dataset.fg; if (!a || inLib({ id })) { if (await row(id)) openSheet(catSheet(id), true); return; }
-    a.disabled = true; const r = await row(id); if (!r) return toast('تعذّر التحميل'); if (!inLib(r)) { FRESH.add(id); addedToast(await addGame(r), () => drawFeed(el)); } drawFeed(el);
-  });
-  el.querySelector('#fdM')?.addEventListener('click', e => { e.target.disabled = true; loadFeed(FEED.k, true); });
+  on('fg', async id => { id = +id; if (await row(id)) openSheet(catSheet(id), true); });
+  on('fadd', async (i, a) => { const id = +i; if (inLib({ id })) return await row(id) && openSheet(catSheet(id), true); a.disabled = true; const r = await row(id); if (!r) return toast('تعذّر التحميل'); if (!inLib(r)) { FRESH.add(id); addedToast(await addGame(r), () => drawFeed(el)); } drawFeed(el); });
+  el.querySelector('#fdM')?.addEventListener('click', e => { e.target.disabled = true; loadFeed(fkey(), true); });
 }
 function friendsSheet() {
-  if (!user) return openSheet(settingsSheet);
-  const r = reqRows(), fs = friendIds().sort((a, b) => pName(a).localeCompare(pName(b))), s = $('#sheet'), k = FEED.k; s.classList.add('full');
+  if (!user) return openSheet(settingsSheet); if (!FEED.set) { FEED.set = 1; FEED.k = friendIds().length ? 'friends' : 'all'; }
+  const r = reqRows(), fs = friendIds().sort((a, b) => pName(a).localeCompare(pName(b))), s = $('#sheet'), k = fkey(); s.classList.add('full');
   s.innerHTML = head('الأصدقاء') + `<div class="frs"><button id="frI"><i>${icon('M12 5v14M5 12h14')}</i>ادعُ</button>${fs.map(id => `<button data-openf="${esc(id)}">${avatar(id, 58)}<span>${esc(pName(id))}</span></button>`).join('')}</div>
     ${r.in || r.out ? `<div class="reqs">${reqBlock(r)}</div>` : ''}
-    <div class="fdh"><span>آخر التفاعلات</span><button class="chip ${k === 'friends' ? 'on' : ''}" data-fk="friends">👥 أصدقاء</button><button class="chip ${k === 'all' ? 'on' : ''}" data-fk="all">🌍 مجتمع</button></div><div id="feed"></div>`;
+    <div class="fdh"><span>آخر التفاعلات</span><button class="chip ${FEED.k === 'friends' ? 'on' : ''}" data-fk="friends">👥 أصدقاء</button><button class="chip ${FEED.k === 'all' ? 'on' : ''}" data-fk="all">🌍 مجتمع</button></div>
+    <div class="seg3" role="group" aria-label="نوع التفاعلات">${[['all', 'كل شي'], ['rate', 'تقييم'], ['note', 'تعليقات']].map(([v, n]) => `<button data-ft="${v}" class="${FEED.t === v ? 'on' : ''}">${n}</button>`).join('')}</div><div id="feed"></div>`;
   bindReq(); drawFeed($('#feed'));
   s.querySelectorAll('[data-openf]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openf), true));
-  s.querySelectorAll('[data-fk]').forEach(b => b.onclick = () => { FEED.k = b.dataset.fk; refresh(); }); s.querySelector('#frI').onclick = () => openSheet(inviteSheet(), true);
+  s.querySelectorAll('[data-fk]').forEach(b => b.onclick = () => { FEED.k = b.dataset.fk; refresh(); }); s.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => { FEED.t = b.dataset.ft; FEED.num = 0; refresh(); }); s.querySelector('#frI').onclick = () => openSheet(inviteSheet(), true);
   if (!FEED[k] || (!FEED[k].busy && now() - (FEED[k].at || 0) > 6e4)) loadFeed(k);
 }
 /* a new link every time: it works for three people or one day, then ends */
@@ -1333,7 +1384,7 @@ function inviteSheet() {
       const { data } = await sb.from('profiles').select('id,username,display_name,avatar,color,mark,privacy').or(`username.ilike.%${q}%,display_name.ilike.%${q}%`).neq('id', user.id).limit(10);
       for (const x of data || []) S.profs.set(x.id, { ...S.profs.get(x.id), ...x });
       const box = $('#usr'); if (!box) return;
-      box.innerHTML = (data || []).map(x => { const rl = relation(x.id); return `<div class="frow" data-openu="${esc(x.id)}">${avatar(x.id, 40)}<span class="tx"><b>${esc(pName(x.id))}</b><small>${{ friend: 'صديقك', sent: 'أرسلت له طلب', got: 'يبي يصير صديقك' }[rl] || (x.username ? '@' + esc(x.username) : '')}</small></span>${rl ? '' : `<button class="btn sm" data-addf="${esc(x.id)}">أضف</button>`}</div>`; }).join('') || '<p class="mute">ما لقيت أحد.</p>';
+      box.innerHTML = (data || []).map(x => { const rl = relation(x.id); return `<div class="frow" data-openu="${esc(x.id)}">${avatar(x.id, 40)}<span class="tx"><b>${esc(pName(x.id))}</b><small>${{ friend: 'صديقك', sent: 'أرسلت له طلب', got: 'يبي يصير صديقك' }[rl] || (x.username ? ISO('@' + esc(x.username)) : '')}</small></span>${rl ? '' : `<button class="btn sm" data-addf="${esc(x.id)}">أضف</button>`}</div>`; }).join('') || '<p class="mute">ما لقيت أحد.</p>';
       box.querySelectorAll('[data-openu]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openu), true));
       box.querySelectorAll('[data-addf]').forEach(b => b.onclick = async ev => { ev.stopPropagation(); b.disabled = true; const { error } = await sb.from('friends').insert({ requester: user.id, addressee: b.dataset.addf }); toast(error ? 'تعذّر الإرسال' : 'انرسل طلب الصداقة ✓', !error); if (!error) b.remove(); loadSocial(true); });
     };
@@ -1343,7 +1394,7 @@ function colsView() {
   const mine = live(db.cols).sort(sortAr), fr = S.cols.filter(c => inMy(c) !== 'pending'), my = F.colsTab !== 'fr';
   $('#count').textContent = my ? cmn(mine.length) : `${cmn(fr.length)} مع الأصدقاء`;
   $('#grid').className = 'grid sqs';
-  $('#grid').innerHTML = my ? mine.map(c => { const g = colGames(c.id); return square(`data-col="${esc(c.id)}"`, 'c:' + c.id, effLook('c:' + c.id, c), g, `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, `${gm(g.length)}`); }).join('') + '<button class="sq add" id="newCol2"><span>＋</span><b>إنشاء مجموعة</b></button>'
+  $('#grid').innerHTML = my ? mine.map(c => { const g = colGames(c.id); return square(`data-col="${esc(c.id)}"`, 'c:' + c.id, effLook('c:' + c.id, c), g, esc(c.name), `${gm(g.length)}`, c.priv); }).join('') + '<button class="sq add" id="newCol2"><span>＋</span><b>إنشاء مجموعة</b></button>'
     : fr.map(c => square(`data-scol="${esc(c.id)}"`, 's:' + c.id, effLook('s:' + c.id, c.look), shGames(c.id), `👥 ${esc(c.name)}`, esc(colState(c)))).join('');
   if (!my && !fr.length) { $('#empty').hidden = false; $('#empty').innerHTML = `<p>${user ? 'ما فيه مجموعات بينك وبين أصدقائك للحين. ادخل أي مجموعة من "لي" واضغط شارك.' : 'سجّل دخولك عشان تطلع مجموعات أصدقائك.'}</p>`; }
   const need = S.cols.filter(c => !S.shared.has(c.id));
@@ -1397,7 +1448,7 @@ function colHead() {
     return `<div class="sub2 ${fr ? 'fr' : ''}">${t('fr', '<svg viewBox="0 0 24 24"><circle cx="9" cy="7.500" r="3.700"/><path d="M2.500 20v-1.500a4.500 4.500 0 0 1 4.500-4.500h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4a3.700 3.700 0 0 1 0 7M18 14.300a4.500 4.500 0 0 1 3.500 4.200V20"/></svg>', 'الأصدقاء', bell(reqIn().length) + (fr ? '<span class="plusb"></span>' : ''))}${t('me', '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="4"/><path d="M5 20.500v-1.500a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1.500"/></svg>', 'لي')}</div>` + clipBar(false);
   }
   const c = db.cols[F.col]; if (!c) return '';
-  return colBox('c:' + c.id, effLook('c:' + c.id, c), colGames(c.id), `${c.priv ? '🔒 ' : ''}${esc(c.name)}`, [gm(colGames(c.id).length), c.desc].filter(Boolean).join(' · '),
+  return colBox('c:' + c.id, effLook('c:' + c.id, c), colGames(c.id), `${c.priv ? lockI(21) : ''}${esc(c.name)}`, [gm(colGames(c.id).length), c.desc].filter(Boolean).join(' · '),
     '<button class="btn sm" id="colAdd">＋ أضف من المركز</button><button class="btn sec sm" id="colShare">شارك</button><button class="btn sec sm" id="colCopy">نسخ</button><button class="btn sec sm" id="colEdit">تعديل</button>') + clipBar(true);
 }
 function sharedHead() {
@@ -1467,12 +1518,12 @@ function lookEditor({ own = '', fresh = false, sh = '' }) {
             ${k.cover ? `<div class="seg" style="margin-top:8px"><button type="button" data-cm="bg" class="${k.coverMode !== 'cover' ? 'on' : ''}">خلفية والألعاب تتحرك فوقها</button><button type="button" data-cm="cover" class="${k.coverMode === 'cover' ? 'on' : ''}">غطاء كامل</button></div>` : ''}</div>
           ${k.cover && k.coverMode === 'cover' ? '' : `<div><h4>حركة الصفوف</h4><div class="seg"><button type="button" data-dir="one" class="${k.dir !== 'alt' ? 'on' : ''}">اتجاه واحد</button><button type="button" data-dir="alt" class="${k.dir === 'alt' ? 'on' : ''}">متعاكسة</button></div></div>
           <div><h4>الألعاب اللي تتحرك</h4><div class="seg"><button type="button" data-pk="0" class="${pick ? '' : 'on'}">عشوائي</button><button type="button" data-pk="1" class="${pick ? 'on' : ''}">أنا أختار</button></div>
-            ${pick ? (games.length ? `<p class="mute" style="margin:8px 0 6px">${k.pick?.length ? `اخترت ${k.pick.length} من ${games.length}${k.pick.length > 24 ? '، ويتحرك أول 24' : ''}` : 'اضغط الألعاب اللي تبيها تتحرك'}</p><div class="grid g-t" id="pkg" style="max-height:300px;overflow:auto">${games.map(g => `<button type="button" class="card tiny" data-pg2="${esc(gkey(g))}"><div class="im" ${g.img || g.thumb ? `style="background-image:url('${esc(thumbS(g))}')"` : ''}>${g.img || g.thumb ? '' : initials(g.name)}</div>${k.pick?.includes(gkey(g)) ? '<span class="mk">✓</span>' : ''}<div class="bd"><b>${esc(g.name)}</b></div></button>`).join('')}</div>` : '<p class="mute">أضف ألعاب للمجموعة أول.</p>') : ''}</div>`}
+            ${pick ? (games.length ? `<p class="mute" style="margin:8px 0 6px">${k.pick?.length ? `اخترت ${k.pick.length} من ${games.length}${k.pick.length > 24 ? '، ويتحرك أول 24' : ''}` : 'اضغط الألعاب اللي تبيها تتحرك'}</p><div class="grid g-t" id="pkg" style="max-height:300px;overflow:auto">${games.map(g => `<button type="button" class="card tiny" data-pg2="${esc(gkey(g))}"><div class="im" ${g.img || g.thumb ? `style="background-image:url('${esc(thumbS(g))}')"` : ''}>${g.img || g.thumb ? '' : initials(g.name)}</div>${k.pick?.includes(gkey(g)) ? '<span class="mk">✓</span>' : ''}<div class="bd"><b dir="auto">${esc(g.name)}</b></div></button>`).join('')}</div>` : '<p class="mute">أضف ألعاب للمجموعة أول.</p>') : ''}</div>`}
         </div>
         ${sh ? '' : `<div class="set"><label class="lbl"><input type="checkbox" id="cpv" ${c.priv ? 'checked' : ''}><span><b>مجموعة خاصة</b><br><span class="mute">${c.priv ? 'ما يشوفها إلا أنت واللي تشاركها معه.' : 'مطفي: تطلع لأي أحد يقدر يشوف ملفك.'}</span></span></label>
           ${c.priv ? `<div><h4>مين يشوفها (${who.length})</h4>${who.map(f => `<div class="li"><span style="flex:1">${avatar(f, 24)} ${esc(pName(f))}</span><button type="button" class="chip" data-crm="${esc(f)}">حذف</button></div>`).join('') || '<span class="mute">أنت بس.</span>'}</div>
             ${friendIds().some(f => !who.includes(f)) ? `<div><h4>أضف شخص</h4><div class="pf">${friendIds().filter(f => !who.includes(f)).map(f => `<button type="button" class="chip" data-cf="${esc(f)}">＋ ${avatar(f, 20)} ${esc(pName(f))}</button>`).join('')}</div></div>` : ''}` : ''}</div>`}
-        ${sh && c0.kind === 'merge' ? (hid => `<div class="set"><b>ألعاب غير مرغوبة (${hid.length})</b>${hid.length ? `<span class="mute">مخفية عنك في هذي المجموعة بس. اضغط أي لعبة ترجع.</span><div class="grid g-t">${hid.map(({ row: g }) => `<button type="button" class="card tiny" data-unno="${esc(g.id)}"><div class="im" ${g.img || g.thumb ? `style="background-image:url('${esc(thumbS(g))}')"` : ''}>${g.img || g.thumb ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b></div></button>`).join('')}</div>` : '<span class="mute">ما فيه. على ألعاب صديقك زر أسود، اضغطه وتختفي اللعبة عنك.</span>'}</div>`)(hiddenIn(c0)) : ''}
+        ${sh && c0.kind === 'merge' ? (hid => `<div class="set"><b>ألعاب غير مرغوبة (${hid.length})</b>${hid.length ? `<span class="mute">مخفية عنك في هذي المجموعة بس. اضغط أي لعبة ترجع.</span><div class="grid g-t">${hid.map(({ row: g }) => `<button type="button" class="card tiny" data-unno="${esc(g.id)}"><div class="im" ${g.img || g.thumb ? `style="background-image:url('${esc(thumbS(g))}')"` : ''}>${g.img || g.thumb ? '' : initials(g.name)}</div><div class="bd"><b dir="auto">${esc(g.name)}</b></div></button>`).join('')}</div>` : '<span class="mute">ما فيه. على ألعاب صديقك زر أسود، اضغطه وتختفي اللعبة عنك.</span>'}</div>`)(hiddenIn(c0)) : ''}
         ${sh ? `<div class="set"><b>المشاركة برا</b>${outRow('shared', sh)}</div>` : ''}
         <button class="btn" id="cesv" style="width:100%;margin-top:12px">${fresh ? 'إنشاء' : 'حفظ'}</button></form>
         ${own ? '<div class="blk"><button class="btn sec danger" id="cdel" style="width:100%">حذف المجموعة</button></div>' : ''}`;
@@ -2039,9 +2090,237 @@ async function bulkAdd() {
   for (const g of live(db.games)) if (g.rawg && !g.img?.includes('/storage/')) await enrich(g);
 }
 
+/* ---------- drawings: art.json is the same for everyone; a design the founder picks comes from the server ---------- */
+const ART = { m: {}, des: {}, u: new Map() }; try { ART.des = JSON.parse(localStorage.getItem('gv-des')) || {}; } catch {}
+const useOf = slot => { const id = cfg('use')[slot]; return id && id !== 'def' && ART.des[id] ? id : ''; };
+function picSrc(key, data) { // a picture, not markup: nothing inside a drawing can run or clash with the page
+  if (!data) return ''; if (data[0] !== '<') return data;
+  if (ART.u.get(key)?.d !== data) ART.u.set(key, { d: data, u: URL.createObjectURL(new Blob([data], { type: 'image/svg+xml' })) }); return ART.u.get(key).u;
+}
+const artSrc = slot => { const id = useOf(slot); return id ? picSrc(id, ART.des[id]) : picSrc(slot, ART.m[slot]); };
+const artImg = (slot, cls = '') => { const u = artSrc(slot); return u ? `<img src="${esc(u)}" class="${cls}" alt="" draggable="false">` : `<i class="${cls}"></i>`; };
+const desImg = (id, slot, cls = '') => { const u = id === 'def' ? picSrc(slot, ART.m[slot]) : picSrc(id, ART.des[id]); return u ? `<img src="${esc(u)}" class="${cls}" alt="" draggable="false">` : `<i class="${cls} wt"></i>`; };
+const redrawAll = () => { if (!$('#ov').hidden && stack.length) refresh(); if (view === 'cat') drawCat(); };
+async function loadArt() { try { const r = await fetch('art.json'); if (r.ok) { ART.m = await r.json(); redrawAll(); } } catch {} }
+async function loadDes(ids) {
+  const need = [...new Set(ids)].filter(i => i && i !== 'def' && !ART.des[i]); if (!need.length || !user) return 0;
+  const { data } = await sb.from('designs').select('id,data').in('id', need); for (const x of data || []) ART.des[x.id] = x.data;
+  const keep = new Set(Object.values(cfg('use'))); try { localStorage.setItem('gv-des', JSON.stringify(Object.fromEntries(Object.entries(ART.des).filter(([k]) => keep.has(k))))); } catch {} return (data || []).length;
+}
+const loadUse = () => loadDes(Object.values(cfg('use'))).then(n => { if (n) redrawAll(); }, () => { });
+const CATS = [['أكشن', 'action'], ['أدوار', 'role-playing-games-rpg'], ['عالم مفتوح', 'open-world'], ['تصويب', 'shooter'], ['سولز لايك', 'souls-like'], ['رعب', 'horror'], ['مغامرات', 'adventure'], ['سباق', 'racing'], ['قتال', 'fighting'], ['ألغاز', 'puzzle'], ['منصات', 'platformer'], ['استراتيجية', 'strategy'], ['رياضة', 'sports'], ['محاكاة', 'simulation'], ['بقاء', 'survival']];
+const catTile = ([n, s]) => `<button class="ctl1" data-pg="${s}" data-l="${n}">${artImg('cat:' + n)}<b>${n}</b></button>`;
+const lockI = z => `<svg class="i lk1" viewBox="0 0 24 24" style="width:${z}px;height:${z}px"><rect x="5" y="11" width="14" height="9.500" rx="2.600"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 14.700v2"/></svg>`;
+/* badges: three kinds, four levels; the level decides the drawing, the frame shows only in the profile */
+const BK = { idea: ['فكرته جامدة', 'فكرة'], fix: ['صيّاد الأخطاء', 'بلاغ'], tidy: ['أبو الترتيب', 'اقتراح'] }, BL = ['برونزي', 'فضي', 'ذهبي', 'بلاتينيوم'], BC = ['#d58a55', '#b9c4d8', '#ffc93d', '#8fdcff'];
+const bLim = k => cfg('bdg')[k] || [1, 3, 7, 15], bLev = (k, n) => bLim(k).filter(x => n >= x).length; // 0 = nothing yet
+const bImg = (k, l, z) => `<span class="bim" style="width:${z}px;height:${z}px">${artImg(`b:${k}${Math.max(1, l)}`)}</span>`;
+const medal = (k, l, z) => `<span class="mdl ${l === 4 ? 'p' : ''}" style="width:${z}px;height:${Math.round(z * 1.03)}px">${artImg('m:' + l, 'f')}${artImg(`b:${k}${l}`, 'c')}</span>`;
+const bOf = id => { const o = { ...(S.voice?.bdg?.[id] || {}) }; if (id === user?.id) for (const x of S.voice?.mine || []) if (x.st === 'live' && x.hide && x.kind) o[x.kind] = (o[x.kind] || 0) + 1; return o; };
+const bRow = id => { const o = bOf(id), l = Object.keys(BK).map(k => [k, bLev(k, o[k] || 0)]).filter(x => x[1]); return l.length ? `<div class="mds">${l.map(([k, v]) => `<button data-bdg="${k}" aria-label="${BK[k][0]}، ${BL[v - 1]}، ${o[k]}">${medal(k, v, 66)}<i>${o[k]}</i></button>`).join('')}</div>` : ''; };
+function badgeSheet(id, k) {
+  return () => {
+    const n = bOf(id)[k] || 0, l = bLev(k, n), nx = bLim(k)[l], mine = id === user.id, list = mine ? (S.voice.mine || []).filter(x => x.st === 'live' && x.kind === k) : (S.voice.ideas || []).filter(x => x.st === 'live' && x.u === id && x.kind === k);
+    $('#sheet').innerHTML = head(mine ? 'أفكاري' : `أفكار ${esc(pName(id))}`) + `<div class="lvh">${l ? medal(k, l, 122) : ''}<h3>${BK[k][0]}${l ? ` · <span style="color:${BC[l - 1]}">${BL[l - 1]}</span>` : ''}</h3>${nx ? `<span class="prog"><i style="width:${n * 100 / nx}%"></i></span><small class="mute">باقي ${nx - n} ${mine ? 'وتوصل' : 'ويوصل'} ${BL[l]}</small>` : '<small class="mute">أعلى مستوى 👑</small>'}</div>
+      <div class="evr">${BL.map((t, i) => `<div class="${i < l ? '' : 'off'}">${bImg(k, i + 1, 58)}<small>${t}</small></div>`).join('')}</div>${list.map(x => `<div class="vcd"><div class="vhd"><span class="tx"><small>${ago(x.upd)}</small></span>${x.ver ? `<s class="vst gn">نزلت في ${esc(x.ver)}</s>` : ''}</div><p dir="auto">${esc(x.b)}</p></div>`).join('')}`;
+  };
+}
+/* ---------- your voice is heard: polls, ideas, and the ideas that came out ---------- */
+const VC = { t: 0, all: {}, pick: 0, busy: 0 }, VN = 'صوتك مسموع';
+const KINDW = { idea: 'فكرته جامدة', fix: 'صيّاد الأخطاء', tidy: 'أبو الترتيب' }, STK = [['yes1', 'جامد'], ['yes2', 'كفو'], ['yes3', 'مبهر'], ['yes4', 'ضحّكتني'], ['yes5', 'حبيتها'], ['yes6', 'ملك'], ['yes7', 'تصفيق'], ['yes8', 'مبروك']], STN = [['no1', 'خلّها بعدين'], ['no2', 'معليش'], ['no3', 'كمّل، قربت']];
+async function loadVoice() {
+  if (!user) return; const { data } = await sb.rpc('voice'); if (!data) return; S.voice = data; voDot();
+  await loadDes(data.polls.flatMap(p => p.opts.filter(o => !o.t).map(o => o.i))).catch(() => 0); if (stack.at(-1)?.voice || stack.at(-1)?.box) refresh();
+}
+/* a dot when there is a new poll, or an answer to something I sent */
+const voNew = () => { const v = S.voice, t = P().voAt || 0; return !!v && (v.polls.some(p => !p.done && Date.parse(p.until) > now() && Date.parse(p.at) > t) || v.mine.some(x => x.st !== 'new' && Date.parse(x.upd) > t) || v.notes.some(x => Date.parse(x.at) > t)); };
+function voDot() { const b = $('#voB'); if (b) b.classList.toggle('new', voNew()); const g = $('#setBtn'); if (g) { g.querySelector('.dotn')?.remove(); if (S.mod && S.voice?.box) g.insertAdjacentHTML('beforeend', '<span class="dotn"></span>'); } }
+const left = t => { const h = Math.ceil((Date.parse(t) - now()) / 36e5); return h <= 0 ? 'انتهى' : h < 24 ? 'باقي ' + plu(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : 'باقي ' + plu(Math.round(h / 24), 'يوم', 'يومين', 'أيام', 'يوم'); };
+const pn = (p, i) => p.n[i] || [0, 0], pOrder = p => p.opts.map((o, i) => [o, i]).sort((a, b) => { const x = pn(p, a[0].i), y = pn(p, b[0].i); return (y[0] - y[1]) - (x[0] - x[1]) || y[0] - x[0] || a[1] - b[1]; }).map(x => x[0]);
+const optPic = (p, o) => o.t ? `<span class="otx">${esc(o.t)}</span>` : desImg(o.i, p.slot || '');
+const RK = ['الأول', 'الثاني', 'الثالث'];
+function pollCard(p) {
+  const end = Date.parse(p.until) <= now(), l = p.done ? p.opts.filter(o => o.i === p.done) : pOrder(p), wide = !!p.slot?.startsWith('cat:'), pk = VC.pick === p.id;
+  if (p.done) { const [a, b] = pn(p, p.done); return `<div class="vcd won"><div class="wpc ${wide ? '' : 'fit'}">${optPic(p, l[0] || {})}</div><span class="tx"><small class="mute">${esc(p.q)}</small><b>فاز وصار الرسمي 🎉</b><small class="mute vn3">${vic('vR', 20)} ${a} &nbsp; ${vic('vM', 20)} ${b}</small></span></div>`; }
+  return `<div class="pol" data-pol="${p.id}"><div class="q2"><b>${esc(p.q)}</b><small>${left(p.until)}</small></div><div class="pgr ${wide ? '' : 'fit'}">${l.map((o, i) => { const [a, b] = pn(p, o.i), m = p.me[o.i], r = i < 3 && a > 0 && a > b ? i : -1; return `<div class="opt ${r >= 0 ? 'r' + r : ''} ${pk ? 'pk' : ''}" data-op="${esc(o.i)}"><span class="rkn">${r >= 0 ? RK[r] : ''}</span><button class="opc" data-zoom aria-label="كبّر الصورة">${optPic(p, o)}</button><div class="vv2"><button data-pv="1" class="${m === 1 ? 'on' : ''}" aria-label="رهيب" aria-pressed="${m === 1}">${vic('vR', 25)}<b>${a}</b></button><button data-pv="-1" class="${m === -1 ? 'of' : ''}" aria-label="ماش" aria-pressed="${m === -1}">${vic('vM', 25)}<b>${b}</b></button></div></div>`; }).join('')}</div>
+    ${S.mod ? `<div class="fbx"><small>${pk ? 'اضغط الشكل اللي تعتمده' : end ? 'انتهى التصويت، والقرار لك' : 'لك أنت بس'}</small><div class="row">${pk ? '<button class="btn sec" data-pe="x">إلغاء</button>' : `<button class="btn ok" data-pe="1">اعتمد الأول</button><button class="btn sec" data-pe="p">أختار غيره</button><button class="btn sec danger" data-pe="0" aria-label="احذف التصويت">${icon(TRASHP)}</button>`}</div></div>` : ''}</div>`;
+}
+/* the card climbs one place at a time and the one above comes down */
+async function climb(p) {
+  const g = document.querySelector(`[data-pol="${p.id}"] .pgr`); if (!g || VC.busy) return; const want = () => pOrder(p).map(o => o.i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; VC.busy = 1;
+  const rank = () => [...g.children].forEach((e, i) => { const [a, b] = pn(p, e.dataset.op), r = i < 3 && a > 0 && a > b ? i : -1; e.classList.remove('r0', 'r1', 'r2'); if (r >= 0) e.classList.add('r' + r); e.querySelector('.rkn').textContent = r >= 0 ? RK[r] : ''; });
+  for (let guard = 0; guard < 80 && g.isConnected; guard++) {
+    const w = want(), c = [...g.children]; let i = c.findIndex((e, k) => k && w.indexOf(e.dataset.op) < w.indexOf(c[k - 1].dataset.op)); if (i < 0) break;
+    const a = c[i], b = c[i - 1], up = VC.last === b.dataset.op ? b : a, r0 = [a, b].map(e => e.getBoundingClientRect()); g.insertBefore(a, b); rank(); if (calm) continue;
+    const r1 = [a, b].map(e => e.getBoundingClientRect()); await Promise.all([a, b].map((e, k) => { const dx = r0[k].left - r1[k].left, dy = r0[k].top - r1[k].top, u = e === up; e.style.zIndex = u ? 3 : 1; const s = u ? 1.045 : 1;
+      return e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: `translate(${dx / 2}px,${dy / 2}px) scale(${s})`, boxShadow: u ? '0 14px 30px #000b' : 'none' }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.then(() => { e.style.zIndex = ''; }, () => { }); }));
+  }
+  rank(); VC.busy = 0; if (VC.again) { VC.again = 0; climb(p); }
+}
+async function pollVote(p, o, v, el) {
+  const was = p.me[o], on = was === v, n = p.n[o] ||= [0, 0]; if (was === 1) n[0]--; if (was === -1) n[1]--; if (on) delete p.me[o]; else { p.me[o] = v; n[v === 1 ? 0 : 1]++; }
+  const [a, b] = el.querySelectorAll('[data-pv]'); a.className = p.me[o] === 1 ? 'on' : ''; b.className = p.me[o] === -1 ? 'of' : ''; a.querySelector('b').textContent = n[0]; b.querySelector('b').textContent = n[1];
+  VC.last = o; clearTimeout(VC.tm); VC.tm = setTimeout(() => VC.busy ? VC.again = 1 : climb(p), 1000); // stays under the finger for a second
+  const { data } = await sb.rpc('poll_vote', { p: p.id, o, val: on ? 0 : v }); if (!data) { toast('التصويت انتهى أو تعذّر الحفظ'); loadVoice(); }
+}
+const zoomSheet = (html, t) => () => { $('#sheet').classList.add('full'); $('#sheet').innerHTML = head(esc(t || 'الصورة')) + `<div class="zm">${html}</div>`; };
+const IMGS = new Map();
+function ideaPics(root) { root.querySelectorAll('[data-ipic]').forEach(async b => { const id = +b.dataset.ipic; if (!IMGS.has(id)) { const { data } = await sb.rpc('idea_img', { i: id }); IMGS.set(id, data || ''); } const u = IMGS.get(id); if (!u || !/^data:image\/(jpeg|png|webp);/.test(u)) return b.remove(); b.style.backgroundImage = `url("${u}")`; b.onclick = e => { e.stopPropagation(); openSheet(zoomSheet(`<img src="${u}" alt="">`, 'صورة الاقتراح'), true); }; }); }
+const ipic = x => x.pic ? `<button class="ipc" data-ipic="${x.id}" aria-label="صورة الاقتراح"></button>` : '';
+const who = (id, t, end = '') => `<div class="vhd" ${id ? `data-openp="${esc(id)}" role="button"` : ''}>${id ? avatar(id, 32) : '<span class="av anon">؟</span>'}<span class="tx"><b>${id ? esc(unOf(id)) : 'لاعب مخفي'}</b> <small>${t}</small></span>${end}</div>`;
+const ISTAT = { new: ['وصلت', 'bl'], vote: ['في التصويت', 'bl'], ok: ['اعتمدت', 'or'], live: ['نزلت ✓', 'gn'], no: ['ما ناسبتنا الحين', 'gr'] };
+function myIdea(x) {
+  const yes = x.st === 'ok' || x.st === 'live', at = { new: 0, vote: 0, ok: 1, live: 2 }[x.st];
+  return `<div class="vcd ${yes ? 'yes' : ''}"><div class="vhd"><s class="vst ${ISTAT[x.st][1]}">${ISTAT[x.st][0]}</s><span class="tx"><small>${ago(x.at)}${x.hide ? ' · مخفي عن اللاعبين' : ''}</small></span>${x.st === 'vote' ? `<span class="vn3">${vic('vR', 22)}<b>${x.l}</b></span>` : ''}${x.st === 'new' || x.st === 'no' ? `<button class="ib sm danger" data-idel="${x.id}" aria-label="احذف الاقتراح">${icon(TRASHP)}</button>` : ''}</div>
+    ${yes ? `<div class="yh">${bImg(x.kind || 'idea', 2, 54)}<span class="tx"><b>${x.st === 'live' ? `كسبت شارة "${KINDW[x.kind] || ''}"` : 'فكرتك جامدة، واعتمدناها!'}</b><small>${x.st === 'live' ? `نزلت في ${esc(x.ver || '')}` : `لما تنزل تكسب شارة "${KINDW[x.kind] || ''}"`}</small></span></div>` : ''}<p dir="auto">${esc(x.b)}</p>${ipic(x)}
+    ${x.msg || x.stk ? `<div class="rpl">${x.stk ? artImg(x.stk, 'skr') : ''}<span class="bb"><span dir="auto">${esc(x.msg || (([...STK, ...STN].find(y => y[0] === x.stk) || [])[1] || ''))}</span><small>من مصمم التطبيق</small></span></div>` : ''}
+    ${x.st === 'no' ? '' : `<ul class="tml">${['وصلت', 'اعتمدت', 'نزلت'].map((n, i) => `<li class="${i < at ? 'd' : i === at ? 'c' : ''}">${n}</li>`).join('')}</ul>`}${yes && x.hide ? `<button class="btn sec sm" data-ishow="${x.id}">أظهر اسمي مع فكرتي</button>` : ''}</div>`;
+}
+function voicePage() {
+  const f = () => {
+    const s = $('#sheet'), v = S.voice; s.classList.add('full'); const tabs = ['اختاروا معنا', 'اقتراحاتكم', 'من أفكاركم'];
+    let h = head(`📣 ${VN}`) + `<div class="vhr">شاركنا في تحسين التطبيق، ورأيك يفرق</div><div class="seg3" role="group">${tabs.map((n, i) => `<button data-vt="${i}" class="${VC.t === i ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+    if (!v) h += '<p class="mute">جاري التحميل…</p>';
+    else if (VC.t === 0) { const run = v.polls.filter(p => !p.done), won = v.polls.filter(p => p.done); h += (S.mod ? `<button class="wri" id="npl">${icon('M12 5v14M5 12h14')} تصويت جديد<small>لك أنت بس</small></button>` : '') + (run.map(pollCard).join('') || `<p class="calm">ما فيه تصويت الحين. إذا نزل واحد يطلع لك هنا، ونقطة حمراء على الزر.</p>`) + (won.length ? `<div class="sect b"><span>اللي خلصت</span></div>${won.map(pollCard).join('')}` : ''); }
+    else if (VC.t === 1) { const l = v.ideas.filter(x => x.st === 'vote').sort((a, b) => b.l - a.l); h += (v.ban ? '<p class="calm">إرسال الاقتراحات موقّف عندك الحين.</p>' : `<button class="wri" id="nid">${icon('M12 5v14M5 12h14')} عندك فكرة؟ اكتبها هنا${icon('M4 8h3l2-3h6l2 3h3v11H4zM12 10.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')}</button>`) + v.notes.filter(n => now() - Date.parse(n.at) < 30 * 864e5).map(n => `<div class="vcd warn"><b>⚠️ تنبيه من مصمم التطبيق</b><p dir="auto">${esc(n.b)}</p><small class="mute">${ago(n.at)}</small></div>`).join('')
+      + (v.mine.length ? `<div class="sect b"><span>اقتراحاتي</span></div>${(VC.all.m ? v.mine : v.mine.slice(0, 3)).map(myIdea).join('')}${v.mine.length > 3 && !VC.all.m ? `<button class="chip" id="mal">عرض الكل (${v.mine.length})</button>` : ''}` : '') + (l.length ? `<div class="sect b"><span>في التصويت</span></div>${l.map(x => `<div class="vcd">${who(x.u, ago(x.at))}<p dir="auto">${esc(x.b)}</p>${ipic(x)}${x.own ? `<div class="vv2"><span class="on">${vic('vR', 25)}<b>${x.l}</b></span></div>` : `<div class="vv2" data-iv="${x.id}"><button data-v="1" class="${x.me === 1 ? 'on' : ''}" aria-label="رهيب">${vic('vR', 25)}<b>${x.l}</b></button><button data-v="-1" class="${x.me === -1 ? 'of' : ''}" aria-label="ماش">${vic('vM', 25)}</button></div>`}</div>`).join('')}` : v.mine.length ? '' : '<p class="calm">اكتب أي شي تتمنى يصير في التطبيق. يوصل لمصمم التطبيق أول، ويرد عليك هنا.</p>'); }
+    else { const l = v.ideas.filter(x => x.st === 'live'); h += l.map(x => `<div class="vcd">${who(x.u, x.ver ? `نزلت في ${esc(x.ver)}` : ago(x.upd), x.kind ? bImg(x.kind, x.u ? bLev(x.kind, bOf(x.u)[x.kind] || 0) : 1, 40) : '')}<p dir="auto">${esc(x.b)}</p>${ipic(x)}</div>`).join('') || '<p class="calm">هنا تطلع كل فكرة نزلت في التطبيق، ومعها اسم صاحبها. ممكن تكون أول واحد.</p>'; }
+    s.innerHTML = h; ideaPics(s); s.querySelectorAll('[data-vt]').forEach(b => b.onclick = () => { VC.t = +b.dataset.vt; refresh(); s.scrollTop = 0; }); if (!v) return;
+    s.querySelector('#npl')?.addEventListener('click', () => openSheet(newPoll(), true)); s.querySelector('#nid')?.addEventListener('click', () => openSheet(ideaForm(), true)); s.querySelector('#mal')?.addEventListener('click', () => { VC.all.m = 1; refresh(); });
+    s.querySelectorAll('[data-openp]').forEach(b => b.onclick = () => openSheet(profileSheet(b.dataset.openp), true));
+    s.querySelectorAll('[data-idel]').forEach(b => b.onclick = async () => { if (await ask('تحذف اقتراحك؟', 'حذف')) { await sb.rpc('idea_del', { i: +b.dataset.idel }); loadVoice(); } });
+    s.querySelectorAll('[data-ishow]').forEach(b => b.onclick = async () => { b.disabled = true; const { data } = await sb.rpc('idea_show', { i: +b.dataset.ishow, hidden: false }); toast(data ? 'صار اسمك يطلع مع فكرتك ✓' : 'تعذّر الحفظ', !!data); loadVoice(); });
+    s.querySelectorAll('[data-iv]').forEach(d => d.querySelectorAll('button').forEach(b => b.onclick = async () => { const x = v.ideas.find(y => y.id === +d.dataset.iv), n = +b.dataset.v, on = x.me === n; if (x.me === 1) x.l--; if (!on && n === 1) x.l++; x.me = on ? null : n; refresh(); const { data } = await sb.rpc('idea_vote', { i: x.id, val: on ? 0 : n }); if (!data) { toast('تعذّر الحفظ'); loadVoice(); } }));
+    s.querySelectorAll('[data-pol]').forEach(d => { const p = v.polls.find(x => x.id === +d.dataset.pol), end = Date.parse(p.until) <= now();
+      d.querySelectorAll('[data-op]').forEach(el => { el.querySelector('[data-zoom]').onclick = () => { if (VC.pick === p.id) return finish(p, el.dataset.op); const o = p.opts.find(x => x.i === el.dataset.op); if (!o.t) openSheet(zoomSheet(desImg(o.i, p.slot || ''), p.q), true); }; el.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => VC.pick === p.id ? finish(p, el.dataset.op) : end ? toast('انتهى التصويت') : pollVote(p, el.dataset.op, +b.dataset.pv, el)); });
+      d.querySelectorAll('[data-pe]').forEach(b => b.onclick = async () => { const k = b.dataset.pe; if (k === 'p' || k === 'x') { VC.pick = k === 'p' ? p.id : 0; return refresh(); } if (k === '1') return finish(p, pOrder(p)[0].i); if (await ask('تحذف التصويت كله؟ تروح أصواته.', 'حذف')) { await sb.rpc('poll_end', { p: p.id, win: null }); loadVoice(); } }); });
+    if (voNew()) { setPref('voAt', now()); voDot(); }
+  };
+  f.voice = 1; if (now() - (VC.at || 0) > 15e3) { VC.at = now(); loadVoice(); } return f;
+}
+async function finish(p, win) {
+  const [a] = await choose(`<b style="font-size:18px">تعتمد هذا الشكل؟</b><div class="wpc big">${optPic(p, p.opts.find(o => o.i === win))}</div><p class="mute" style="margin:6px 0 12px">${p.slot ? 'يتبدل عند الكل على طول، ويخلص التصويت.' : 'يخلص التصويت ويطلع إنه فاز.'}</p><div class="row" style="flex-wrap:nowrap"><button class="btn ok" data-a="y" style="flex:1">اعتمد</button><button class="btn sec" data-a="n">إلغاء</button></div>`); if (a !== 'y') return;
+  const { data } = await sb.rpc('poll_end', { p: p.id, win }); VC.pick = 0; if (!data) return toast('تعذّر الحفظ'); if (p.slot) S.cfg.use = { ...cfg('use'), [p.slot]: win }; toast('تم ✓', true); loadVoice(); loadUse();
+}
+/* a picture made small enough to keep with the idea itself, so nobody can find it before the founder shows it */
+async function smallPic(file, side = 1000, max = 400000) {
+  const img = await createImageBitmap(file); for (let z = side, q = .82; ; z *= .8, q -= .06) { const k = Math.min(1, z / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); const u = c.toDataURL('image/jpeg', q); if (u.length < max || z < 200) return u; }
+}
+function ideaForm() {
+  let t = '', pic = '', hide = false;
+  return () => {
+    const s = $('#sheet'); s.innerHTML = head('اكتب اقتراحك') + `<textarea id="idT" rows="5" maxlength="600" placeholder="وش تتمنى يصير في التطبيق؟" dir="auto">${esc(t)}</textarea>
+      <div class="ups">${pic ? `<span class="im2" style="background-image:url('${pic}')"><button id="idX" aria-label="شيل الصورة">✕</button></span>` : ''}<label class="wri" style="flex:1;margin:0">${icon('M4 8h3l2-3h6l2 3h3v11H4zM12 10.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')} ${pic ? 'بدّل الصورة' : 'أضف صورة'}<input type="file" accept="image/*" id="idP" hidden></label></div>
+      <div class="sect b"><span>مين يشوف اسمك؟</span></div><div class="pck"><button data-h="0" class="${hide ? '' : 'on'}">الكل<small>يطلع ${esc(unOf(user.id))}</small></button><button data-h="1" class="${hide ? 'on' : ''}">مخفي عن اللاعبين<small>يطلع "لاعب مخفي"</small></button></div>
+      <button class="btn" id="idS" style="width:100%;min-height:52px;margin-top:16px">أرسل لمصمم التطبيق</button>`;
+    const box = s.querySelector('#idT'); box.oninput = () => { t = box.value; };
+    s.querySelector('#idP').onchange = async e => { try { pic = await smallPic(e.target.files[0]); refresh(); } catch { toast('ما قدرت أفتح الصورة'); } }; s.querySelector('#idX')?.addEventListener('click', () => { pic = ''; refresh(); });
+    s.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { hide = b.dataset.h === '1'; refresh(); });
+    s.querySelector('#idS').onclick = async e => { if (t.trim().length < 3) return toast('اكتب فكرتك أول'); const b = e.target; b.disabled = true; const { data, error } = await sb.rpc('idea_add', { b: t, pic: pic || null, hidden: hide }); if (data === 'ok') { toast('وصلت ✓ نرد عليك هنا', true); VC.t = 1; await loadVoice(); return back(); } b.disabled = false; toast(data === 'lim' ? '3 اقتراحات في اليوم، كمّل بكرة' : data === 'ban' ? 'إرسال الاقتراحات موقّف عندك الحين' : 'تعذّر الإرسال، حاول مرة ثانية'); if (error) console.warn(error.message); };
+  };
+}
+/* founder: a question of his own, with pictures or words */
+const daysRow = d => `<div class="sect b"><span>كم يوم؟</span></div><div class="pck d5">${[1, 2, 3, 5, 7].map(x => `<button data-dy="${x}" class="${d === x ? 'on' : ''}">${x}</button>`).join('')}</div>`;
+function newPoll() {
+  let q = '', days = 3, l = [];
+  return () => {
+    const s = $('#sheet'); s.innerHTML = head('تصويت جديد') + `<input id="npQ" maxlength="120" placeholder="السؤال، مثل: وش رأيكم في هالشكل؟" value="${esc(q)}"><div class="pgr" style="margin-top:12px">${l.map((o, i) => `<div class="opt"><button class="opc" data-rm="${i}" aria-label="شيله">${o.d ? `<img src="${o.d}" alt="">` : `<span class="otx">${esc(o.t)}</span>`}<i class="rmx">✕</i></button></div>`).join('')}</div>
+      <div class="ups"><label class="wri" style="flex:1;margin:0">أضف صور<input type="file" accept="image/*" multiple id="npP" hidden></label><button class="wri" style="flex:1;margin:0" id="npT">أضف كلام</button></div>${daysRow(days)}<button class="btn" id="npS" style="width:100%;min-height:52px;margin-top:16px" ${l.length < 2 ? 'disabled' : ''}>${icon(MEGA)} نزّل تصويت</button>`;
+    s.querySelector('#npQ').oninput = e => { q = e.target.value; }; s.querySelectorAll('[data-dy]').forEach(b => b.onclick = () => { days = +b.dataset.dy; refresh(); }); s.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { l.splice(+b.dataset.rm, 1); refresh(); });
+    s.querySelector('#npP').onchange = async e => { for (const f of [...e.target.files].slice(0, 20)) try { l.push({ d: await smallPic(f) }); } catch { toast('صورة ما انفتحت'); } refresh(); }; s.querySelector('#npT').onclick = async () => { const t = (await promptText('الخيار')).trim(); if (t) { l.push({ t: t.slice(0, 80) }); refresh(); } };
+    s.querySelector('#npS').onclick = async e => { if (q.trim().length < 2) return toast('اكتب السؤال'); e.target.disabled = true; const opts = []; for (const [i, o] of l.entries()) { if (o.t) opts.push({ i: 't' + i, t: o.t }); else { const { data } = await sb.rpc('design_add', { g: 'poll', s: 'poll', n: q.slice(0, 60), d: o.d }); if (!data) { e.target.disabled = false; return toast('تعذّر رفع الصور'); } ART.des[data] = o.d; opts.push({ i: data }); } } await sendPoll(q, opts, '', days); };
+  };
+}
+async function sendPoll(q, opts, slot, days) { const { data } = await sb.rpc('poll_new', { q, opts, slot, days }); if (!data) { toast('تعذّر الحفظ'); return false; } toast('نزل التصويت للكل ✓', true); VC.t = 0; await loadVoice(); closeSheet(); openSheet(voicePage()); return true; }
+/* ---------- founder: ideas box, badge limits, design gallery ---------- */
+function boxPage() {
+  let t = 0, l = null, menu = 0, no = false; const load = async () => { const { data } = await sb.rpc('ideas_box'); l = data || []; if (S.voice) S.voice.box = l.filter(x => x.st === 'new').length; voDot(); if (stack.at(-1) === f) refresh(); };
+  const f = () => {
+    const s = $('#sheet'), by = k => (l || []).filter(x => k.includes(x.st)), G = [['new'], ['vote'], ['ok', 'live']], NM = ['جديد', 'في التصويت', 'معتمدة']; s.classList.add('full');
+    const list = no ? by(['no']) : t === 2 ? [...by(['ok']), ...by(['live'])] : by(G[t]), n = [by(['new']).length, by(['vote']).length, by(['ok']).length];
+    s.innerHTML = head('صندوق الاقتراحات') + `<div class="seg3" role="group">${NM.map((x, i) => `<button data-bt="${i}" class="${t === i && !no ? 'on' : ''}">${x}${n[i] ? ` <q>${n[i]}</q>` : ''}</button>`).join('')}</div>${!l ? '<p class="mute">جاري التحميل…</p>' : list.map(x => `<div class="vcd">${who(x.u, ago(x.at), `${x.hide ? '<s class="vst pp">مخفي عن اللاعبين</s>' : ''}<button class="ib sm" data-mn="${x.id}" aria-label="خيارات">⋯</button>`)}<p dir="auto">${esc(x.b)}</p>${ipic(x)}
+      ${menu === x.id ? `<div class="mnu"><button data-wn="${esc(x.u)}">⚠️ أحذّره<small>توصله رسالة منك</small></button><button data-bn="${esc(x.u)}" data-on="${x.ban ? '' : 1}" class="danger">🚫 ${x.ban ? 'رجّع له الاقتراحات' : 'أمنعه من الاقتراحات'}<small>${x.ban ? 'ممنوع الحين' : 'وتقدر ترجّعه'}</small></button><button data-dl="${x.id}" class="danger">${icon(TRASHP)} أحذف الاقتراح</button></div>` : ''}
+      ${x.st === 'vote' ? `<div class="vv2"><span>${vic('vR', 25)}<b>${x.l}</b></span><span>${vic('vM', 25)}<b>${x.d}</b></span></div>` : ''}${x.kind && (x.st === 'ok' || x.st === 'live') ? `<div class="yh sm">${bImg(x.kind, 2, 34)}<small>${KINDW[x.kind]}${x.st === 'live' ? ` · نزلت في ${esc(x.ver || '')}` : ''}</small></div>` : ''}${x.msg ? `<div class="rpl sm">${x.stk ? artImg(x.stk, 'skr') : ''}<span class="bb"><span dir="auto">${esc(x.msg)}</span></span></div>` : ''}
+      ${x.st === 'new' || x.st === 'vote' ? `<div class="a3"><button class="no" data-ac="no" data-id="${x.id}">رفض</button>${x.st === 'new' ? `<button class="vo" data-ac="vote" data-id="${x.id}">للتصويت</button>` : ''}<button class="ok" data-ac="ok" data-id="${x.id}">فكرتك جامدة، اعتمد</button></div>` : x.st === 'ok' ? `<div class="a3"><button class="ok" data-ac="live" data-id="${x.id}">✓ نزلت بالتحديث</button><button class="vo" data-ac="new" data-id="${x.id}">تراجع</button></div>` : x.st === 'no' ? `<div class="a3"><button class="vo" data-ac="new" data-id="${x.id}">رجّعها جديدة</button></div>` : '<small class="mute">ظهرت للكل في "من أفكاركم"</small>'}</div>`).join('') || `<p class="calm">${no ? 'ما رفضت شي.' : ['ما فيه اقتراحات جديدة.', 'ما فيه اقتراح في التصويت.', 'ما اعتمدت شي للحين.'][t]}</p>`}${l && by(['no']).length ? `<button class="chip" id="bxN" style="margin-top:12px">${no ? 'رجوع' : `المرفوضة (${by(['no']).length})`}</button>` : ''}`;
+    ideaPics(s); const on = (a, g) => s.querySelectorAll(`[data-${a}]`).forEach(b => b.onclick = e => { e.stopPropagation(); g(b.dataset[a], b); }), it = id => l.find(x => x.id === +id);
+    on('bt', i => { t = +i; no = false; refresh(); }); on('openp', id => openSheet(profileSheet(id), true)); on('mn', id => { menu = menu === +id ? 0 : +id; refresh(); }); s.querySelector('#bxN')?.addEventListener('click', () => { no = !no; refresh(); });
+    on('wn', async id => { const m = (await promptText('وش تقول له؟')).trim(); if (m.length < 2) return; const { data } = await sb.rpc('idea_warn', { who: id, m: m.slice(0, 400) }); toast(data ? 'وصلته رسالتك ✓' : 'تعذّر الإرسال', !!data); menu = 0; refresh(); });
+    on('bn', async (id, b) => { const stop = !!b.dataset.on; if (stop && !(await ask(`تمنع ${unOf(id)} من إرسال الاقتراحات؟`, 'أمنعه'))) return; await sb.rpc('idea_ban', { who: id, stop }); menu = 0; load(); }); on('dl', async id => { if (await ask('تحذف الاقتراح نهائيًا؟ ما يرجع.', 'حذف')) { await sb.rpc('idea_del', { i: +id }); load(); } });
+    on('ac', async (k, b) => { const x = it(b.dataset.id); if (k === 'ok' || k === 'vote') return openSheet(okSheet(x, load), true); if (k === 'no') return openSheet(noSheet(x, load), true); const vr = k === 'live' ? VER : null; if (vr && !(await ask(`تأكد إنها نزلت فعلًا في نسخة ${VER}. تظهر للكل باسم صاحبها، ويكسب شارته.`, 'نزلت'))) return; b.disabled = true; const { data } = await sb.rpc('idea_act', { i: x.id, act: k, vr }); toast(data ? k === 'live' ? 'ظهرت للكل، وكسب شارته ✓' : 'رجعت جديدة' : 'تعذّر الحفظ', !!data); load(); loadVoice(); });
+  };
+  f.box = 1; load(); return f;
+}
+const actIdea = async (x, act, k, s, m, done) => { const { data } = await sb.rpc('idea_act', { i: x.id, act, k, s, m }); if (!data) return toast('تعذّر الحفظ'); toast(act === 'no' ? 'انرسل ردك' : act === 'vote' ? 'نزل للتصويت ✓' : 'اعتمدتها، ووصلته رسالتك ✓', true); back(); done(); loadVoice(); };
+const stkGrid = (l, cur) => `<div class="p8">${l.map(([k, n]) => `<button data-stk="${k}" class="${cur === k ? 'on' : ''}">${artImg(k)}${n}</button>`).join('')}</div>`;
+function okSheet(x, done) {
+  let k = x.kind || 'idea', sk = 'yes1', m = '';
+  return () => {
+    const s = $('#sheet'); s.innerHTML = head(`<span class="row" style="flex-wrap:nowrap;gap:7px">${vic('vA', 28)} فكرتك جامدة، اعتمد</span>`) + `<small class="mute">أي شارة يستاهل؟</small><div class="p3">${Object.entries(KINDW).map(([a, n]) => `<button data-kd="${a}" class="${k === a ? 'on' : ''}">${bImg(a, 2, 56)}${n}</button>`).join('')}</div><small class="mute">تعبيرك</small>${stkGrid(STK, sk)}<textarea id="okM" rows="3" maxlength="400" placeholder="كلامك له (اختياري)" dir="auto">${esc(m)}</textarea>
+      <button class="btn ok" id="okG" style="width:100%;min-height:50px;margin-top:11px">اعتمد وأرسل</button><button class="btn vo" id="okV" style="width:100%;min-height:46px;margin-top:9px">${icon(MEGA)} اعرض للتصويت</button>`;
+    s.querySelector('#okM').oninput = e => { m = e.target.value; }; s.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { k = b.dataset.kd; refresh(); }); s.querySelectorAll('[data-stk]').forEach(b => b.onclick = () => { sk = sk === b.dataset.stk ? '' : b.dataset.stk; refresh(); });
+    s.querySelector('#okG').onclick = e => { e.target.disabled = true; actIdea(x, 'ok', k, sk, m, done); }; s.querySelector('#okV').onclick = e => { e.currentTarget.disabled = true; actIdea(x, 'vote', k, sk, m, done); };
+  };
+}
+function noSheet(x, done) {
+  let sk = 'no1', m = ''; const Q = ['موجودة من قبل', 'صعبة الحين', 'ما تناسب التطبيق', 'وضّحها أكثر وأرسلها'];
+  return () => {
+    const s = $('#sheet'); s.innerHTML = head('ليه رفضتها؟') + `<small class="mute">يوصله هو بس، ومحد غيره يشوفه</small><div class="row" style="margin:11px 0">${Q.map(q => `<button class="chip ${m === q ? 'on' : ''}" data-qk="${q}">${q}</button>`).join('')}</div>${stkGrid(STN, sk)}<textarea id="noM" rows="3" maxlength="400" placeholder="ردك (اختياري)" dir="auto">${esc(m)}</textarea><div class="row" style="flex-wrap:nowrap;margin-top:11px"><button class="btn" id="noG" style="flex:1;min-height:50px">أرسل الرد</button><button class="btn sec" id="noX">إلغاء</button></div>`;
+    s.querySelector('#noM').oninput = e => { m = e.target.value; }; s.querySelectorAll('[data-qk]').forEach(b => b.onclick = () => { m = b.dataset.qk; refresh(); }); s.querySelectorAll('[data-stk]').forEach(b => b.onclick = () => { sk = sk === b.dataset.stk ? '' : b.dataset.stk; refresh(); });
+    s.querySelector('#noG').onclick = e => { e.target.disabled = true; actIdea(x, 'no', null, sk, m, done); }; s.querySelector('#noX').onclick = () => back();
+  };
+}
+function bdgLimits() {
+  const v = Object.fromEntries(Object.keys(BK).map(k => [k, [...bLim(k)]]));
+  return () => {
+    const s = $('#sheet'); s.innerHTML = head('حدود الشارات') + `<p class="mute" style="margin-top:0">كم فكرة تنزل له عشان يوصل كل مستوى؟</p>${Object.entries(BK).map(([k, [n]]) => `<div class="gbox" style="margin-top:10px"><b>${n}</b><div class="l4">${BL.map((t, i) => `<div style="color:${BC[i]}">${medal(k, i + 1, 48)}<span>${t}</span><span class="stp"><button data-lk="${k}" data-i="${i}" data-d="1" aria-label="زيد">+</button><b>${v[k][i]}</b><button data-lk="${k}" data-i="${i}" data-d="-1" aria-label="نقّص">−</button></span></div>`).join('')}</div></div>`).join('')}<p class="mute" style="font-size:13.500px">لو غيّرت الحد، تتحدث شارات الكل على طول.</p><div class="fixb"><button class="btn go1" id="blS">حفظ للكل</button></div>`;
+    s.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => { const l = v[b.dataset.lk], i = +b.dataset.i, n = l[i] + +b.dataset.d, lo = i ? l[i - 1] + 1 : 1, hi = i < 3 ? l[i + 1] - 1 : 200; if (n < lo || n > hi) return toast('كل مستوى لازم يكون أعلى من اللي قبله'); l[i] = n; refresh(); });
+    s.querySelector('#blS').onclick = async () => { if (await setApp('bdg', v)) { toast('انحفظ للكل ✓', true); back(); } };
+  };
+}
+/* gallery: every drawing made for the app, kept on the server and seen by the founder only */
+const GAL = { l: null }, GF = [['cat', 'مشاهد التصنيفات'], ['bdg', 'الشارات والتعبيرات'], ['st', 'رموز الحالات'], ['vote', 'رموز التصويت'], ['page', 'أشكال الصفحات'], ['cup', 'الشعارات والكاس'], ['col', 'الألوان']];
+const gSlots = g => g === 'cat' ? CATS.map(([n]) => ['cat:' + n, n, 'cat:' + n]) : g === 'bdg' ? Object.entries(BK).flatMap(([k, [n]]) => BL.map((t, i) => [`b:${k}${i + 1}`, `${n} · ${t}`, `b:${k}${i + 1}`])) : Object.entries(STAT).map(([k, [n]]) => ['st:' + k, n, 'st']);
+const gOpts = sub => (GAL.l || []).filter(x => x.sub === sub);
+const slotPic = (slot, id) => slot.startsWith('st:') ? `<span class="stb1" style="background:${STAT[slot.slice(3)][1]}">${id && id !== 'def' ? desImg(id, slot) : `<svg viewBox="0 0 24 24">${ST_ICON[slot.slice(3)]}</svg>`}</span>` : desImg(id || 'def', slot);
+function gallery() {
+  if (!GAL.l) sb.from('designs').select('id,grp,sub,name,no').neq('grp', 'poll').order('no').order('id').limit(2000).then(({ data }) => { GAL.l = data || []; if (stack.length) refresh(); });
+  return () => {
+    const s = $('#sheet'), n = g => (GAL.l || []).filter(x => x.grp === g).length, prev = { cat: ['cat:سولز لايك', 'cat:منصات', 'cat:رياضة', 'cat:أكشن'].map(x => artImg(x)).join(''), bdg: [['idea', 4], ['fix', 4], ['tidy', 4], ['idea', 3]].map(([k, l]) => medal(k, l, 52)).join(''), st: Object.keys(STAT).map(k => stIcon(k, 44)).join(''), vote: vic('vR', 60) + vic('vM', 60), page: icon('M4 4h16v16H4zM4 9h16M9 9v11'), cup: GOTY, col: THEMES.slice(0, 9).map(t => `<u style="background:#${t[3].split(' ')[7]}"></u>`).join('') }, extra = { cat: 11, bdg: 23 };
+    s.classList.add('full'); s.innerHTML = head('🎨 معرض التصاميم') + `<p class="mute" style="margin-top:0">لك أنت بس. اللي تختاره يتبدل عند الكل بدون تحديث.</p><div class="fos">${GF.map(([g, t]) => `<button data-gf="${g}" class="g-${g}"><span class="pr">${prev[g]}</span><b>${t}</b><small>${g === 'col' ? `${THEMES.length} لون` : GAL.l ? `${n(g) + (extra[g] || 0)} شكل` : '…'}</small></button>`).join('')}</div>`;
+    s.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => { const g = b.dataset.gf; openSheet(g === 'col' ? themeStats() : ['cat', 'bdg', 'st'].includes(g) ? slotsPage(g) : slotPage('', g, GF.find(x => x[0] === g)[1]), true); });
+  };
+}
+function slotsPage(g) {
+  return () => {
+    const s = $('#sheet'), l = gSlots(g); s.classList.add('full');
+    s.innerHTML = head(GF.find(x => x[0] === g)[1]) + `<p class="mute" style="margin-top:0">المستعمل الحين. اضغط أي ${g === 'cat' ? 'مشهد' : 'رمز'} تفتح أشكاله.</p><div class="us3 ${g}">${l.map(([slot, n, sub]) => `<button data-sl="${slot}">${slotPic(slot, useOf(slot))}<b>${n}</b>${gOpts(sub).length ? `<small>${gOpts(sub).length + 1} شكل</small>` : ''}<i class="sb1">${icon('M7 7h11l-3-3M17 17H6l3 3')}</i></button>`).join('')}</div>${g === 'bdg' ? `<div class="sect b"><span>التعبيرات</span></div><div class="p8">${[...STK, ...STN].map(([k, n]) => `<span>${artImg(k)}${n}</span>`).join('')}</div>` : ''}`;
+    s.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => { const x = l.find(y => y[0] === b.dataset.sl); openSheet(slotPage(x[0], x[2], x[1]), true); });
+  };
+}
+/* one place in the app: what is used now, all its shapes, and a vote on any of them */
+function slotPage(slot, sub, name) {
+  let pk = null, lim = 24, asked = 0;
+  return () => {
+    const s = $('#sheet'), all = [...(slot ? [{ id: 'def', name: 'الأصلي' }] : []), ...gOpts(sub)], cur = slot ? useOf(slot) || 'def' : '', l = all.slice(0, lim), big = !slot, no = l.map(x => x.id).filter(i => i !== 'def' && !ART.des[i]); s.classList.add('full');
+    if (no.length && asked !== lim) { asked = lim; loadDes(no).then(() => stack.length && refresh()); } const c = all.find(x => x.id === cur);
+    s.innerHTML = head(esc(name)) + (slot ? `<div class="nowu ${slot.startsWith('b:') ? 'k' : ''}">${slotPic(slot, cur)}<div><small>● المستخدم الآن</small><b>${esc(c?.name || 'الأصلي')}</b></div></div>` : '<p class="mute" style="margin-top:0">للفرجة والتصويت. تغييرها يحتاج تحديث.</p>') + `<div class="sm3"><b>${pk ? 'علّم على اللي تبيه' : 'كل الأشكال'}</b><small>${all.length} شكل</small>${pk ? '<button class="chip" data-vx>إلغاء</button>' : all.length > 1 ? `<button class="chip gold" data-vg>${icon(MEGA)} نزّل تصويت</button>` : ''}</div>
+      <div class="pgr ${slot.startsWith('b:') || slot.startsWith('st:') ? 'fit' : ''} ${big ? 'one' : ''}">${l.map(x => { const on = pk?.has(x.id); return `<div class="opt ${on ? 'sel' : ''}" data-ds="${esc(x.id)}"><button class="opc" data-zz>${slot ? slotPic(slot, x.id) : desImg(x.id, '')}${pk ? `<i class="bx9">${on ? icon('M5 12.500l4.500 4.500L19 7.500') : ''}</i>` : ''}</button>${pk ? `<button class="ub1 ${on ? 'y' : 'g'}" data-zz>${on ? 'في التصويت' : 'أضفه'}</button>` : slot ? (x.id === cur ? '<span class="ub1 u">✓ مستخدم</span>' : '<button class="ub1" data-us>استخدم</button>') : `<small class="mute">${esc(x.name)}</small>`}</div>`; }).join('')}</div>${all.length > lim ? '<button class="btn sec" data-mr style="width:100%;margin-top:12px">المزيد</button>' : ''}${pk ? `<div class="fixb"><span class="mute" style="flex:1;align-self:center">${pk.size ? `اخترت ${pk.size}` : 'ما اخترت شي'}</span><button class="btn gold" data-go2 ${pk.size < 2 ? 'disabled' : ''}>${icon(MEGA)} نزّل تصويت</button></div>` : ''}`;
+    const q = a => s.querySelector(`[data-${a}]`); q('vg')?.addEventListener('click', () => { pk = new Set(); refresh(); }); q('vx')?.addEventListener('click', () => { pk = null; refresh(); }); q('mr')?.addEventListener('click', () => { lim += 24; refresh(); });
+    s.querySelectorAll('[data-ds]').forEach(d => { const id = d.dataset.ds; d.querySelectorAll('[data-zz]').forEach(b => b.onclick = () => { if (pk) { pk.has(id) ? pk.delete(id) : pk.add(id); return refresh(); } openSheet(zoomSheet(slot ? slotPic(slot, id) : desImg(id, ''), all.find(x => x.id === id).name), true); });
+      d.querySelector('[data-us]')?.addEventListener('click', async e => { e.target.disabled = true; const u = { ...cfg('use') }; if (id === 'def') delete u[slot]; else u[slot] = id; if (await setApp('use', u)) { await loadDes([id]); loadUse(); toast('تبدّل عند الكل ✓', true); } refresh(); }); });
+    q('go2')?.addEventListener('click', () => openSheet(pollAsk(slot, name, [...pk]), true));
+  };
+}
+function pollAsk(slot, name, ids) {
+  let t = slot.startsWith('cat:') ? `أي مشهد يمثل ${name}؟` : slot ? `أي شكل أحسن لـ ${name}؟` : `أي شكل أحسن؟`, days = 3;
+  return () => { const s = $('#sheet'); s.innerHTML = head('نزّل تصويت') + `<small class="mute">السؤال اللي يطلع للناس</small><input id="paQ" maxlength="120" value="${esc(t)}" style="margin-top:6px"><p class="mute">${ids.length} أشكال، وكل واحد له رهيب وماش.</p>${daysRow(days)}<button class="btn" id="paS" style="width:100%;min-height:52px;margin-top:16px">نزّله للكل</button>`;
+    s.querySelector('#paQ').oninput = e => { t = e.target.value; }; s.querySelectorAll('[data-dy]').forEach(b => b.onclick = () => { days = +b.dataset.dy; refresh(); }); s.querySelector('#paS').onclick = async e => { if (t.trim().length < 2) return toast('اكتب السؤال'); e.target.disabled = true; if (!(await sendPoll(t, ids.map(i => ({ i })), slot, days))) e.target.disabled = false; }; };
+}
+
 /* ---------- settings ---------- */
-const VER = '4.1';
+const VER = '4.2';
 const VERSIONS = [
+  { v: '4.2', t: 'صوتك مسموع', add: ['<b>صوتك مسموع:</b> زر جديد في تصفّح. صوّت على الأشكال وشوفها تترتب قدامك، واكتب اقتراحك ويوصلك الرد عليه', '<b>الشارات:</b> اللي تنزل فكرته يكسب شارة تتطور من برونزي إلى بلاتينيوم وتطلع في ملفه', '<b>من أفكاركم:</b> كل فكرة نزلت ومعها اسم صاحبها', '<b>آخر التفاعلات:</b> بطاقة وحدة لكل لعبة وفيها كل اللي قيّموها، وتختار: كل شي أو التقييم أو التعليقات. وتقيّم من مكانك', '<b>التصنيفات:</b> لكل تصنيف رسمته، في نص تصفّح', '<b>كل الألعاب:</b> بطاقة كبيرة آخر تصفّح', '<b>المجموعة الخاصة:</b> أغلفتها مغبشة وعليها قفل'], fix: ['اسم المستخدم صار يطلع صح والـ@ في مكانها', 'التقييم ما عاد يغطي اسم اللعبة في توب 10', 'الأسماء الإنجليزية الطويلة تنقص من آخرها مو من أولها'] },
   { v: '4.1', t: 'لونك، وربعك', add: ['<b>صمّم لونك:</b> ثلاث دواير تختار منها ألوان التطبيق، وتشوف كل دايرة وش تغير', '<b>راهن على تصميمك:</b> اعرضه للكل في تصميم المجتمع، ويقيمونه رهيب أو ماش', '<b>الأعلى:</b> كل الألوان مرتبة بالأكثر رهيب والأكثر استعمال', '<b>صفحة الأصدقاء:</b> وش لعبوا وقيّموا وعلّقوا، ومعها المجتمع كله', '<b>دعوة على طول:</b> اللي يقبل رابطك يصير صديقك مباشرة', '<b>خصوصيتك:</b> لكل شي تسويه تختار مين يشوفه: أنت، أو أصدقاءك، أو الكل', '<b>دمج المكتبة:</b> ألعابك وألعاب صديقك في مكان واحد، وتقدر تفضّل حساب من حساباته', '<b>رمز اللاعبين:</b> صار شخص و1-4 عشان ما يختلط برمز الأصدقاء'], fix: ['الإعدادات صارت فوق جنب صورتك، وإضافة لعبة من RAWG داخلها', 'علامة أملكها صارت وحدة في كل مكان', 'تقييم ربعنا في توب 10 صار بنفسجي', 'زر الألوان ما عاد يتغطى'] },
   { v: '4.0', t: 'أكبر تحديث لين الحين', add: ['<b>تصفّح:</b> لعبة اليوم، واقتراحات على ذوقك، ولعبة السنة، والألعاب القادمة، وقوائم جاهزة، وتوب 10', '<b>الترتيب:</b> النجمة مركز اللعبة بين كل الألعاب، وجنبها ترتيبها في تصنيفها، وكاس دايموند للي فازت بلعبة السنة', '<b>36 لون للتطبيق:</b> تشوفها قبل ما تختار، وتصويتك يحدد الألوان الرسمية', '<b>وزّع ألعابك:</b> بالحالات أو المجموعات، أو لعبة لعبة بضغطة', '<b>ألعبها الحين:</b> حالة رابعة', '<b>الضغط المطوّل:</b> على أي لعبة يطلع لك خياراتها', '<b>فلتر اللاعبين:</b> كم واحد، ووين، وكيف. وعدد اللاعبين تحددونه أنتم', '<b>صفحة اللعبة:</b> صارت ثلاث أقسام مرتبة', '<b>سنتك في الألعاب:</b> أرقام سنتك وصورة تشاركها', '<b>قريبًا:</b> كم يوم باقي على كل لعبة ما نزلت'], fix: ['الشريط السفلي ثابت، وصار فيه كل الصفحات', 'الأسماء الإنجليزية الطويلة تطلع صح', 'الإعدادات والأجهزة أقسام مرتبة', 'التصنيفات تبدأ بالأشهر', 'أغلفة أنظف وكلام أوضح'] },
   { v: '3.3', add: ['صفحة الأصدقاء، والجرس، والسلسلة، ومشاركة بضغطة، والتحديث يطلع من أول فتحة'] },
@@ -2056,7 +2335,7 @@ const VERSIONS = [
 ];
 function newsPage() {
   const [a, ...old] = VERSIONS, ul = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  $('#sheet').innerHTML = head('وش الجديد') + `<div class="vnow"><div class="row"><span class="vn">${a.v}</span><b>${a.t}</b></div><h4 style="color:var(--ok)">إضافات</h4>${ul(a.add)}<h4 style="color:#e0a526">إصلاحات</h4>${ul(a.fix)}</div><div style="margin-top:14px">${old.map(o => `<div class="vold"><b>${o.v}</b><span>${o.t && o.add[0].includes('<b>') ? o.add.map(x => (x.match(/<b>(.*?):?<\/b>/) || [, x])[1]).join('، ') : o.add.join('، ')}</span></div>`).join('')}</div>`;
+  $('#sheet').innerHTML = head('وش الجديد') + `<div class="vnow"><div class="row"><span class="vn">${a.v}</span><b>${a.t}</b></div><h4 style="color:var(--ok)">إضافات</h4>${ul(a.add)}<h4 style="color:#e0a526">إصلاحات</h4>${ul(a.fix)}${(l => l.length ? `<h4 style="color:#b18bff">من أفكاركم</h4>${ul(l.map(x => `${esc(x.b)} <span class="mute">· ${x.u ? esc(unOf(x.u)) : 'لاعب مخفي'}</span>`))}` : '')((S.voice?.ideas || []).filter(x => x.st === 'live' && x.ver === a.v))}</div><div style="margin-top:14px">${old.map(o => `<div class="vold"><b>${o.v}</b><span>${o.t && o.add[0].includes('<b>') ? o.add.map(x => (x.match(/<b>(.*?):?<\/b>/) || [, x])[1]).join('، ') : o.add.join('، ')}</span></div>`).join('')}</div>`;
 }
 const srow = (id, ic, c, t, sub, end) => `<button class="row1" ${id}><span class="ii" style="background:${c}">${icon(ic)}</span><span class="tx"><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span>${end ?? icon('M15 6l-6 6 6 6')}</button>`;
 const swt = on => `<span class="swt ${on ? 'on' : ''}"></span>`;
@@ -2068,15 +2347,15 @@ function settingsSheet() {
       ${srow('data-s="adult"', XX, '#6b7087', 'ألعاب للكبار', hideAdult() ? 'مخفية عنك' : 'ظاهرة لك', swt(!hideAdult()))}${srow('data-s="obs"', FUNN, '#6b7087', 'الألعاب المغمورة', p.obscure ? 'مخفية عنك' : 'ظاهرة لك', swt(!p.obscure))}${srow('data-s="hid"', 'M3 3l18 18M10.600 6.100A9.800 9.800 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.600M6.600 6.600C4.100 8.300 3 12 3 12s4 6 9 6c1.600 0 3-.4 4.300-1.100', '#8a6d3b', 'أنواع وألعاب أخفيتها', [p.hideG.length + p.hideT.length ? `${p.hideG.length + p.hideT.length} أنواع` : '', Object.keys(p.hidden).length ? gm(Object.keys(p.hidden).length) : ''].filter(Boolean).join(' · ') || 'ما أخفيت شي')}</div>
     <div class="sect b"><span>الشكل</span></div><div class="box1" style="margin-top:0">${srow('data-s="theme"', STARI, '#f39c32', 'لون التطبيق', esc(th[1]))}</div>
     <div class="sect b"><span>بياناتي</span></div><div class="box1" style="margin-top:0">${srow('data-s="tags"', 'M9 4L7 20M17 4l-2 16M4 9h16M3.500 15h16', '#0f8f86', 'هاشتاقاتي', plu(live(db.tags).length, 'هاشتاق واحد', 'هاشتاقين', 'هاشتاقات', 'هاشتاق'))}${srow('data-s="bak"', SHAREP, '#3aa95c', 'نسخة احتياطية', 'تصدير واستيراد')}</div>
-    ${S.mod ? `<div class="sect b"><span>👑 المؤسس (تطلع لك أنت بس)</span></div><div class="box1" style="margin-top:0">${srow('data-s="fr"', STARI, '#c98a1b', 'متى يطلع الترتيب من برا', `النجمة لين ${cfg('star')} · التصنيف لين ${cfg('rank')}`)}${srow('data-s="us"', 'M4 4h16v6H4zM4 14h16v6H4zM8 7v.1M8 17v.1', '#2f7fe0', 'السيرفر والحدود', 'كم باقي من كل شي، ووش يصير لو خلص')}${srow('data-s="ft"', 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z', '#d6336c', 'تصويت الألوان', 'رهيب وماش، وحدود التصاميم')}${srow('data-s="ar"', 'M4 6h16M4 12h10M4 18h13', '#3d6bd6', 'عرّب أسماء الألعاب الناقصة', '<span id="arSt">للبحث بالعربي</span>')}</div>` : ''}
+    ${S.mod ? `<div class="sect b"><span>👑 المؤسس (تطلع لك أنت بس)</span></div><div class="box1" style="margin-top:0">${srow('data-s="bx"', 'M4 5h16v14H4zM4 13h5l1.500 2.500h3L15 13h5', '#e5484d', 'صندوق الاقتراحات', S.voice?.box ? plu(S.voice.box, 'اقتراح جديد', 'اقتراحين جديدة', 'اقتراحات جديدة', 'اقتراح جديد') : 'ما فيه جديد', S.voice?.box ? `<span class="cntr">${S.voice.box}</span>` : undefined)}${srow('data-s="gl"', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', '#8a3ab8', 'معرض التصاميم', 'كل الرسومات، وتبدّل أو تنزّل تصويت')}${srow('data-s="bl"', 'M12 3l7 4v6l-7 4-7-4V7zM9 17l-1 4 4-2 4 2-1-4', '#c47a12', 'حدود الشارات', 'كم فكرة لكل مستوى')}${srow('data-s="fr"', STARI, '#c98a1b', 'متى يطلع الترتيب من برا', `النجمة لين ${cfg('star')} · التصنيف لين ${cfg('rank')}`)}${srow('data-s="us"', 'M4 4h16v6H4zM4 14h16v6H4zM8 7v.1M8 17v.1', '#2f7fe0', 'السيرفر والحدود', 'كم باقي من كل شي، ووش يصير لو خلص')}${srow('data-s="ft"', 'M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z', '#d6336c', 'تصويت الألوان', 'رهيب وماش، وحدود التصاميم')}${srow('data-s="ar"', 'M4 6h16M4 12h10M4 18h13', '#3d6bd6', 'عرّب أسماء الألعاب الناقصة', '<span id="arSt">للبحث بالعربي</span>')}</div>` : ''}
     <div class="verb"><div class="tx"><b>النسخة ${VER}</b><br><span class="mute" style="font-size:13px">آخر تحديث</span></div><button class="inf" data-s="new" aria-label="وش الجديد">!</button><button class="shr" data-s="share">${SI.out} شارك التطبيق</button></div>
     <p class="mute" style="font-size:12.500px;text-align:center;margin:16px 0 0">بيانات الألعاب من RAWG، ومركز اللعبة محسوب من تقييم النقاد في ميتاكريتك. التطبيق مجاني وما له علاقة رسمية فيهم.</p>`;
-  const s = $('#sheet'), P2 = { acc: accSheet, plat: acctSheet, dev: devSheet, hid: filterSheet, theme: () => themePage(), tags: tagsSheet, bak: backupSheet, fr: limitsSheet, ft: () => themeStats(), us: () => usageSheet(), priv: privSheet, add: addSheet, new: newsPage };
+  const s = $('#sheet'), P2 = { acc: accSheet, plat: acctSheet, dev: devSheet, hid: filterSheet, theme: () => themePage(), tags: tagsSheet, bak: backupSheet, fr: limitsSheet, ft: () => themeStats(), us: () => usageSheet(), bx: () => boxPage(), gl: () => gallery(), bl: () => bdgLimits(), priv: privSheet, add: addSheet, new: newsPage };
   bindAuth(s);
   s.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => {
     const k = b.dataset.s; if (k === 'adult') { setPref('adult', hideAdult()); return refresh(); } if (k === 'obs') { const v = !P().obscure; setPref('obscure', v); setPref('catObs', v); return refresh(); }
     if (k === 'share') return shareUrl('مكتبة ألعابي', location.origin + location.pathname); if (k === 'ar') return arabizeAll();
-    if (k === 'theme') seenHint('theme'); const f = P2[k]; openSheet(k === 'theme' || k === 'ft' || k === 'us' ? f() : f, true);
+    if (k === 'theme') seenHint('theme'); const f = P2[k]; openSheet(k === 'theme' || ['ft', 'us', 'bx', 'gl', 'bl'].includes(k) ? f() : f, true);
   });
   hint('theme', s.querySelector('[data-s=theme]'), 'غيّر لون التطبيق', '36 لون، أو صمّم لونك بنفسك. وصوّت للي يعجبك.');
 }
@@ -2150,7 +2429,7 @@ function themeOf(id) {
   const p = pubOf(id); if (p) return asTheme(id, unOf(p.o), p.c);
   const c = P().themeC; return id === P().theme && c ? asTheme(id, id === 'mine' ? 'تصميمك' : P().themeN || 'تصميم المجتمع', c) : THEMES[0];
 }
-const unOf = id => { const p = S.profs.get(id); return p?.username ? '@' + p.username : pName(id); };
+const unOf = id => { const p = S.profs.get(id); return p?.username ? ISO('@' + p.username) : pName(id); };
 const themeId = () => P().theme || cfg('themes')[0] || 't1';
 const varsOf = c => Object.fromEntries(c.split(' ').map((x, i) => [TV[i], '#' + x])), themeVars = id => varsOf(themeOf(id)[3]);
 function applyTheme() {
@@ -2353,7 +2632,7 @@ async function yearPic() {
 /* ---------- once after the update: a word of thanks for everyone who was here before it ---------- */
 const BORN4 = Date.UTC(2026, 11, 24, 9);
 function thanks() {
-  if (!user || ['4.0', VER].includes(P().ver) || S.gate || $('#thx') || !$('#pubView').hidden) return;
+  if (!user || ['4.0', '4.1', VER].includes(P().ver) || S.gate || $('#thx') || !$('#pubView').hidden) return;
   if (!live(db.games).some(g => (g.added || 0) < BORN4)) return setPref('ver', VER); // came after the update: nothing to thank for yet
   const el = document.createElement('div'); el.id = 'thx'; el.setAttribute('role', 'dialog');
   el.innerHTML = `<div>${GOTY}<h2>شكرًا من القلب ❤️</h2><p>كنت معنا من البداية، يوم كان التطبيق فكرة صغيرة. كل لعبة أضفتها وكل ملاحظة قلتها خلته يوصل لهنا.<br>هالتحديث لك، وأتمنى يعجبك.</p><p style="color:#ffd97a;font-weight:600;margin-top:12px"><bdi>Azoox</bdi> · مؤسس التطبيق</p><p style="font-size:19px;font-weight:700;margin-top:4px">عب.دك &nbsp;❤️&nbsp; كلاود</p><button class="btn" style="width:100%;margin-top:15px;min-height:50px;font-size:16.500px">شوف وش الجديد</button><button style="color:#aab1c9;min-height:44px;margin-top:4px">بعدين</button></div>`;
@@ -2469,7 +2748,8 @@ const S = { gate: false, players: new Map(), cfg: {}, lshares: [], links: [], no
 const PCOLS = ['#4cc9f0', '#ff5d73', '#5fd38d', '#ffc857', '#b388ff', '#ff8a3d', '#00d1b2', '#f15bb5', '#3d7bff', '#e63946', '#2ec4b6', '#ffd60a', '#9d4edd', '#fb8500', '#80ed99', '#ff99c8'];
 
 const me = () => user && S.profs.get(user.id);
-const pName = id => { const p = S.profs.get(id); return p?.display_name || (p?.username ? '@' + p.username : 'مستخدم'); };
+const ISO = t => '\u2066' + t + '\u2069'; // keeps @ on the left of the name inside Arabic text
+const pName = id => { const p = S.profs.get(id); return p?.display_name || (p?.username ? ISO('@' + p.username) : 'مستخدم'); };
 const SIL = '<svg viewBox="0 0 24 24" style="width:78%;height:78%;margin-top:22%;fill:#d7dbe6"><circle cx="12" cy="8" r="4.6"/><path d="M2.8 24c.6-5.3 4.4-8.6 9.2-8.6s8.6 3.3 9.2 8.6z"/></svg>';
 function avatar(id, size = 32) {
   const p = S.profs.get(id) || {}, c = p.color || '#4cc9f0';
@@ -2492,7 +2772,7 @@ async function loadSocial(force) {
       sb.rpc('is_mod'),
       sb.from('lib_shares').select('requester,addressee,what,status'),
       sb.from('links').select('id,kind,src'),
-      sb.from('col_no').select('col,user_id,game')]);
+      sb.from('col_no').select('col,user_id,game')]); loadVoice().catch(() => { });
     if (p.error) throw p.error;
     S.profs = new Map((p.data || []).map(x => [x.id, x]));
     if (!S.profs.has(user.id)) { await sb.from('profiles').insert({ id: user.id }).then(() => {}, () => {}); S.profs.set(user.id, { id: user.id, color: '#4cc9f0', mark: '★', privacy: 'friends' }); }
@@ -2500,7 +2780,7 @@ async function loadSocial(force) {
     S.reviews = new Map(); for (const x of r.data || []) { if (!S.reviews.has(x.game)) S.reviews.set(x.game, []); S.reviews.get(x.game).push(x); }
     S.ctags = new Map(); for (const x of t.data || []) { if (!S.ctags.has(x.game)) S.ctags.set(x.game, new Map()); const g = S.ctags.get(x.game); if (!g.has(x.tag)) g.set(x.tag, new Set()); g.get(x.tag).add(x.user_id); }
   } catch { S.loaded = 0; }
-  meBtn(); newFriends(); invite();
+  meBtn(); voDot(); newFriends(); invite();
   if (me() && !me().username && !S.gate) { S.gate = true; openSheet(gateSheet); }
   if (!$('#ov').hidden && stack.length) { refreshAll(); if (view !== 'cat') render(); } else if (view === 'cat') drawCat(); else render();
 }
@@ -2518,7 +2798,7 @@ async function invite() {
     const { data: o, error } = await sb.rpc('peek_invite', { code }); if (error) return; const over = () => choose('<b style="font-size:18px">انتهت الدعوة</b><p class="mute" style="margin:5px 0 12px">اطلب رابط جديد من صديقك.</p><button class="btn" data-a="y" style="width:100%">تمام</button>');
     invEnd(); if (!o) return void over(); if (o === user.id) return toast('هذا رابطك أنت، أرسله لصديقك'); if (relation(o) === 'friend') return toast(`أنت و ${pName(o)} أصدقاء من قبل ✓`, true);
     const [a] = await choose(`<div style="text-align:center"><div style="display:grid;place-items:center;margin-bottom:10px">${avatar(o, 78)}</div><b style="font-size:19px">${esc(pName(o))} يبيك صديق له</b><p class="mute" style="margin:4px 0 14px">تشوفون ألعاب وتقييمات بعض</p></div><div class="row" style="flex-wrap:nowrap"><button class="btn" data-a="y" style="flex:1">قبول</button><button class="btn sec" data-a="n" style="min-width:84px">لا</button></div>`);
-    if (a !== 'y') return; const { data } = await sb.rpc('use_invite', { code }); if (!data) return void over(); toast(`صرت أنت و ${pName(data)} أصدقاء ✓`, true); FEED.friends = null; loadSocial(true);
+    if (a !== 'y') return; const { data } = await sb.rpc('use_invite', { code }); if (!data) return void over(); toast(`صرت أنت و ${pName(data)} أصدقاء ✓`, true); feedClear(); loadSocial(true);
   } finally { invBusy = false; }
 }
 /* tell the owner of the link who came through it */
@@ -2828,7 +3108,7 @@ async function publicPage(tok) {
   let q = '';
   el.innerHTML = `<div class="pubh" style="border-color:${esc(look.color || d.who?.color || '#4cc9f0')}">${look.cover ? `<div class="sqc" style="${coverCss(look)}"></div>` : ''}<div><h1>${esc(title)}</h1>${look.desc ? `<p style="margin:0 0 6px">${esc(look.desc)}</p>` : ''}<span class="mute">${esc(d.who?.name || '')} · ${gm(gs.length)}</span></div></div>
     <input type="search" id="pq" placeholder="ابحث…" autocomplete="off" style="margin-bottom:12px"><div class="grid" id="pgr"></div>${app}`;
-  const draw = () => { const l = gs.filter(g => !q || g.name.toLowerCase().includes(q) || normAr(g.name_ar).includes(normAr(q) || '\u0000')); $('#pgr').innerHTML = l.map(g => { const im = crop(g.img), c = `<div class="card"><div class="im" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : initials(g.name)}</div><div class="bd"><b>${esc(g.name)}</b>${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}${g.own?.length ? `<div class="tg">${g.own.map(ownBadge).join('')}</div>` : ''}</div></div>`; return g.own?.length ? `<div class="frame" style="${frameStyle(g)}">${c}</div>` : c; }).join('') || '<p class="mute">ما فيه ألعاب.</p>'; };
+  const draw = () => { const l = gs.filter(g => !q || g.name.toLowerCase().includes(q) || normAr(g.name_ar).includes(normAr(q) || '\u0000')); $('#pgr').innerHTML = l.map(g => { const im = crop(g.img), c = `<div class="card"><div class="im" ${im ? `style="background-image:url('${esc(im)}')"` : ''}>${im ? '' : initials(g.name)}</div><div class="bd"><b dir="auto">${esc(g.name)}</b>${g.year ? `<span class="mute">${esc(g.year)}</span>` : ''}${g.own?.length ? `<div class="tg">${g.own.map(ownBadge).join('')}</div>` : ''}</div></div>`; return g.own?.length ? `<div class="frame" style="${frameStyle(g)}">${c}</div>` : c; }).join('') || '<p class="mute">ما فيه ألعاب.</p>'; };
   $('#pq').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); }; draw();
 }
 const BAN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></svg>';
@@ -2893,6 +3173,7 @@ function profileSheet(uid) {
     const show = games ? games.filter(TABS.find(t => t[0] === tab)[2]) : [];
     $('#sheet').innerHTML = head(mine ? 'ملفي' : esc(pName(uid))) + `
       <div class="li" style="gap:14px">${mine ? `<div class="avbig" id="avb">${avatar(uid, 96)}${p.avatar ? `<span class="trash" id="avd" title="حذف الصورة"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>${'<span class="pen" id="avp" hidden title="تعديل"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>'}` : '<button class="plus" id="avf" title="أضف صورة">＋</button>'}</div>` : avatar(uid, 64)}<div style="flex:1"><b style="font-size:21px">${esc(pName(uid))}</b>${p.username && p.display_name && p.username.toLowerCase() !== p.display_name.toLowerCase() ? `<div class="mute" dir="ltr" style="text-align:end">@${esc(p.username)}</div>` : ''}</div></div>
+      ${bRow(uid)}
       ${!mine && lib?.hidden ? '<p class="mute">ملفه خاص، أو لازم تكونون أصدقاء عشان تشوفه.</p>' : `
       <div class="stats"><div><b>${cnt(g => g.st === 'done')}</b><span>${mine ? 'أنهيتها' : 'أنهاها'}</span></div><div><b>${cnt(g => g.st === 'now')}</b><span>${mine ? 'ألعبها' : 'يلعبها'} الحين</span></div><div><b>${cnt(g => g.st === 'play')}</b><span>${mine ? 'باقي ما خلصتها' : 'باقي ما خلصها'}</span></div><div><b>${cnt(() => true)}</b><span>${mine ? 'كل ألعابي' : 'كل ألعابه'}</span></div><div><b>${cnt(g => g.wish)}</b><span>المرغوبة</span></div><div><b>${cnt(g => g.own?.length)}</b><span>المملوكة</span></div></div>
       ${mine ? '' : `<div class="blk"><div class="pf">${TABS.map(([k, n]) => `<button class="chip ${tab === k ? 'on' : ''}" data-ptab="${k}">${n}</button>`).join('')}</div>
@@ -2912,6 +3193,7 @@ function profileSheet(uid) {
           <div class="li"><span class="mute" style="flex:none">مين يشوف ملفي</span><select name="pv">${Object.entries(PRIV).map(([k, n]) => `<option value="${k}" ${p.privacy === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
           <button class="btn" style="width:100%;margin-top:8px">حفظ</button></form></div>` : ''}`;
     const s = $('#sheet');
+    s.querySelectorAll('[data-bdg]').forEach(b => b.onclick = () => openSheet(badgeSheet(uid, b.dataset.bdg), true));
     const saveP = async patch => { const { error } = await sb.from('profiles').update(patch).eq('id', user.id); if (error) { toast(/duplicate|unique/i.test(error.message) ? 'اسم المستخدم مأخوذ، جرّب غيره' : /check/i.test(error.message) ? 'اسم المستخدم: حروف إنجليزية وأرقام و _ . من 3 إلى 20' : 'تعذّر الحفظ'); return false; } await loadSocial(true); return true; };
     s.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => { tab = b.dataset.ptab; refresh(); });
     s.querySelectorAll('.mini [data-crow]').forEach(b => b.onclick = () => openSheet(catSheet(+b.dataset.crow), true));
@@ -3082,7 +3364,7 @@ function catCard(r, why, quick, tag) {
   return `<button class="card${quick ? ' hasadd' : ''}" data-crow="${esc(r.id)}">
     <div class="im" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : initials(r.name)}${covBits(quick && g ? g : null, r, { tag })}</div>
     ${quick ? `<span class="ce"><span class="cadd ${g ? 'on' : ''}" data-cadd="${esc(r.id)}" role="button" aria-label="${g ? 'في المركز' : 'أضف للمركز'}">${g ? '✓' : '＋'}</span></span>` : ''}
-    <div class="bd"><b>${esc(r.name)}</b>${quick === 'shelf' ? '' : scores(r)}
+    <div class="bd"><b dir="auto">${esc(r.name)}</b>${quick === 'shelf' ? '' : scores(r)}
     ${why ? `<span class="why">${esc(why)}</span>` : ''}${quick === 'shelf' ? '' : g ? '<span class="inlib">✓ في مكتبتك</span>' : r.year ? `<span class="mute">${esc(r.year)}</span>` : ''}</div></button>`;
 }
 /* choose the collections of one game */
@@ -3100,7 +3382,7 @@ let addT;
 function addedToast(id, redo) {
   const el = $('#addT'), g = db.games[id]; if (!g) return; const hide = () => { el.hidden = true; clearTimeout(addT); }, wait = t => { clearTimeout(addT); addT = setTimeout(hide, t); };
   const draw = () => {
-    el.innerHTML = `<div class="a1"><b class="nm">✓ انضافت: ${esc(g.name)}</b><button class="un" data-un>تراجع</button></div><div class="a2">${[['done', 'أنهيتها'], ['play', 'باقي'], ['drop', 'تركتها']].map(([k, n]) => `<button data-as="${k}" class="${g.st === k ? 'on' : ''}">${stIcon(k, 24)}${n}</button>`).join('')}<button data-ac>${icon(FOLD)}مجموعة</button></div>`;
+    el.innerHTML = `<div class="a1"><b class="nm" dir="auto">✓ انضافت: ${esc(g.name)}</b><button class="un" data-un>تراجع</button></div><div class="a2">${[['done', 'أنهيتها'], ['play', 'باقي'], ['drop', 'تركتها']].map(([k, n]) => `<button data-as="${k}" class="${g.st === k ? 'on' : ''}">${stIcon(k, 24)}${n}</button>`).join('')}<button data-ac>${icon(FOLD)}مجموعة</button></div>`;
   };
   $('#toast').hidden = true; draw(); el.hidden = false; wait(7000);
   el.onclick = e => {
@@ -3123,7 +3405,7 @@ function addedToast(id, redo) {
 function gameMenu(id, rid) {
   const r = id ? db.games[id] : rowCache.get(rid); if (!r || (!id && typeof r.id !== 'number')) return; const el = $('#lp'), im = crop(r.thumb || r.img), g0 = id ? r : null;
   const row = (k, ic, t, on) => `<button data-lm="${k}">${ic}<span>${t}</span>${on ? '✓' : ''}</button>`;
-  el.innerHTML = `<div class="bx"><div class="pc"><i ${im ? `style="background-image:url('${esc(im)}')"` : ''}></i><b class="nm">${esc(r.name)}</b></div><div class="mn">${Object.entries(STAT).map(([k, [n]]) => row('s:' + k, stIcon(k, 28), n, g0?.st === k)).join('')}${row('col', icon(FOLD), 'حطها في مجموعة')}${row('wish', icon('M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z'), 'مرغوبة', g0?.wish)}${row('own', ownIc(g0?.own?.length), 'أملكها', g0?.own?.length)}${r.slug ? row('share', icon('M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1'), 'شاركها') : ''}</div></div>`;
+  el.innerHTML = `<div class="bx"><div class="pc"><i ${im ? `style="background-image:url('${esc(im)}')"` : ''}></i><b class="nm" dir="auto">${esc(r.name)}</b></div><div class="mn">${Object.entries(STAT).map(([k, [n]]) => row('s:' + k, stIcon(k, 28), n, g0?.st === k)).join('')}${row('col', icon(FOLD), 'حطها في مجموعة')}${row('wish', icon('M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z'), 'مرغوبة', g0?.wish)}${row('own', ownIc(g0?.own?.length), 'أملكها', g0?.own?.length)}${r.slug ? row('share', icon('M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1'), 'شاركها') : ''}</div></div>`;
   el.hidden = false; const born = now();
   el.onclick = async e => {
     const b = e.target.closest('[data-lm]'); if (!b) { if (now() - born > 350) el.hidden = true; return; }
@@ -3232,6 +3514,7 @@ function makeLists() {
   const mk = (t, f, n) => { const l = all.filter(f).sort((a, b) => sc(b) - sc(a)).slice(0, n); return l.length >= Math.min(5, n) ? { t, l } : null; }, goty = listRows('h:goty').reverse();
   return [['goty', goty.length ? { t: 'كل ألعاب السنة', l: goty } : null], ['souls', mk('أفضل 10 سولز لايك', r => has(r, 'souls-like'), 10)], ['week', mk('خلصها في نهاية أسبوع', r => (r.meta?.pt >= 2 && r.meta.pt <= 11 || has(r, 'short')) && !has(r, 'mmo', 'massively-multiplayer'), 15)], ['open', mk('عالم مفتوح تضيع فيه', r => has(r, 'open-world'), 20)], ['hard', mk('صعبة وتستاهل', r => has(r, 'difficult'), 10)], ['story', mk('قصص ما تنساها', r => has(r, 'story-rich'), 20)], ['horror', mk('رعب، لا تلعبها لحالك', r => has(r, 'horror', 'survival-horror', 'psychological-horror'), 15)], ['couch', mk('تلعبها مع اللي جنبك', r => plyKeys(r).has('loc'), 15)], ['rogue', mk('جولة ثانية وبس (روقلايك)', r => has(r, 'roguelike', 'rogue-lite', 'roguelite', 'action-roguelike'), 10)], ['indie', mk('مستقلة أحسن من الكبار', r => has(r, 'indie'), 20)]].filter(x => x[1]);
 }
+const allCard = () => { const n = vis().length, l = catSort([...vis()], 'pop').filter(r => r.img).slice(0, 5); return `<button class="allb" data-go="all"><span class="aw">${l.map(r => `<i style="background-image:url('${esc(thumbS(r, 1))}')"></i>`).join('')}</span><span class="as"></span><span class="tx"><b>كل الألعاب</b><small>${n >= 200 ? `أكثر من ${nfmt(Math.floor((n - 1) / 100) * 100)} لعبة` : gm(n)}</small></span>${icon('M15 6l-6 6 6 6')}</button>`; };
 function drawCat() {
   if (view !== 'cat') return; drawNav();
   const el = $('#catMain'), q = C.q.trim(), nf = C.tri.size + (C.f.notMine ? 1 : 0), pn = plyN(C.ply), list = C.tab === 'all' || q || nf || pn, home = !list && !C.pick && C.tab === 'sug';
@@ -3255,18 +3538,19 @@ function drawCat() {
     h = crumb('كل الألعاب', l.length) + (sum || nf || pn ? `<div class="li" style="margin:0 0 10px"><div class="reel" style="margin:0;flex:1">${sum}${C.f.notMine ? '<span class="chip tri must" style="min-height:28px;font-size:12px">مو عندي</span>' : ''}${pn ? '<span class="chip tri must" style="min-height:28px;font-size:12px">اللاعبين</span>' : ''}</div><button class="chip" id="catClear">مسح</button></div>` : '')
       + (up.length ? shelf('📅 قريبًا', 'up', cards(up)) + '<div style="height:10px"></div>' : '') + sortRow + gridOf(up.length ? l.filter(r => !relOf(r)) : l);
   } else if (C.tab === 'gen') {
-    const tc = tagCounts(); h = crumb('التصنيفات') + '<div class="gl">' + genreCounts().map(g => `<button data-pg="${esc(g.s)}" data-l="${esc(g.n)}"><span>${esc(g.n)}</span><span class="n">${g.c}</span></button>`).join('') + '</div>'
+    const tc = tagCounts(); h = crumb('التصنيفات') + `<div class="cg2">${CATS.map(catTile).join('')}</div>` + '<div class="sect b"><span>تصنيفات ثانية</span></div><div class="gl">' + genreCounts().filter(g => !CATS.some(c => c[1] === g.s)).map(g => `<button data-pg="${esc(g.s)}" data-l="${esc(g.n)}"><span>${esc(g.n)}</span><span class="n">${g.c}</span></button>`).join('') + '</div>'
       + (tc.length ? '<div class="sect b"><span>أشهر الهاشتاقات</span></div><div class="row">' + tc.map(t => `<button class="chip" data-pt="${esc(t.s)}" data-l="${esc(t.n)}">${esc(t.n)} <span class="n">${t.c}</span></button>`).join('') + '</div>' : '');
   } else {
     const { list: sug } = suggestions(), d = dayGame(sug), up = listRows('h:up').filter(r => relOf(r)), g = d && inLib(d) && db.games['r' + d.id], th = theirs().slice(0, 20), tops = topRows('ours').length >= 3 ? topRows('ours') : topRows('crit');
-    h = (d ? `<div class="day" data-crow="${d.id}" role="button" tabindex="0" style="background-image:url('${esc(crop(d.img || d.thumb))}')"><div><small>لعبة اليوم · على ذوقك</small><b class="nm">${esc(d.name)}</b><button class="chip w" data-dadd="${d.id}">${g ? '✓ في مكتبتك' : '＋ أضف'}</button> <button class="chip" data-dwish="${d.id}">${g?.wish ? '♥' : '♡'} مرغوبة</button></div></div>` : '')
+    h = (d ? `<div class="day" data-crow="${d.id}" role="button" tabindex="0" style="background-image:url('${esc(crop(d.img || d.thumb))}')"><div><small>لعبة اليوم · على ذوقك</small><b class="nm" dir="auto">${esc(d.name)}</b><button class="chip w" data-dadd="${d.id}">${g ? '✓ في مكتبتك' : '＋ أضف'}</button> <button class="chip" data-dwish="${d.id}">${g?.wish ? '♥' : '♡'} مرغوبة</button></div></div>` : '')
       + shelf('✨ اقتراحات', 'taste', cards(sug.slice(0, 15).map(x => x.r)) || '<p class="mute">أضف كم لعبة لمكتبتك وأقترح لك مثلها.</p>')
       + shelf('🏆 لعبة السنة', 'goty', cards(listRows('h:goty').reverse()))
       + shelf('📅 قريبًا', 'up', cards(up.filter(r => relOf(r).d).sort((a, b) => relOf(a).d - relOf(b).d).slice(0, 15)))
       + shelf('📋 قوائم جاهزة', 'lists', appLists().map(([k, x]) => lstCard(k, x)).join(''))
       + shelf('🥇 توب 10', 'top', tops.slice(0, 10).map((x, i) => topRow(x, i)).join(''))
+      + shelf('🎭 التصنيفات', 'gen', CATS.map(catTile).join(''))
       + shelf('👥 عند ربعك وما عندك', th.length > 6 ? 'theirs' : '', cards(th.map(x => x.r), r => { const w = th.find(x => x.r === r).who; return `<span style="line-height:0">${avatar(w[0], 24)}</span>${w.length > 1 ? `<span class="soon">+${w.length - 1}</span>` : ''}${soonB(r)}`; }))
-      + '<div class="big2b"><button data-go="gen">🎭 التصنيفات</button><button data-go="all">📚 كل الألعاب</button></div>';
+      + allCard();
   }
   const keep = {}; el.querySelectorAll('[data-sh]').forEach(x => { keep[x.dataset.sh] = x.scrollLeft; });
   el.innerHTML = h; el.querySelectorAll('[data-sh]').forEach(x => { if (keep[x.dataset.sh]) x.scrollLeft = keep[x.dataset.sh]; }); pageHints();
@@ -3283,7 +3567,7 @@ function topRows(k) { // { r, no: place shown, mv: how far it moved }
   return ids.map((id, i) => { const r = rowCache.get(id); return r && !(hideAdult() && isAdult(r)) ? { r, no: th ? placeIn(th, r.metacritic) || i + 1 : i + 1, sc: gen || k === 'crit' ? r.metacritic : pScore(r), mv: mv(id, i, prev) } : null; }).filter(Boolean);
 }
 const mvT = m => m == null ? '' : m === 'new' ? 'جديدة ✨' : m > 0 ? `▲ طلعت ${m}` : m < 0 ? `▼ نزلت ${-m}` : '— مكانها';
-const topRow = (x, i) => { const u = crop(x.r.img || x.r.thumb); return `<button class="tpr n${x.no}" data-crow="${x.r.id}"><em>${x.no}</em><span class="bn" ${u ? `style="background-image:url('${esc(u)}')"` : ''}><span><b class="nm">${esc(x.r.name)}</b><small>${mvT(x.mv) || esc(x.r.year || '')}</small></span>${x.sc ? `<u ${x.our ? 'class="our"' : ''}>${x.sc}</u>` : ''}</span></button>`; };
+const topRow = (x, i) => { const u = crop(x.r.img || x.r.thumb); return `<button class="tpr n${x.no}" data-crow="${x.r.id}"><em>${x.no}</em><span class="bn" ${u ? `style="background-image:url('${esc(u)}')"` : ''}><span><b class="nm" dir="auto">${esc(x.r.name)}</b><small>${mvT(x.mv) || esc(x.r.year || '')}</small></span>${x.sc ? `<u ${x.our ? 'class="our"' : ''}>${x.sc}</u>` : ''}</span></button>`; };
 const openRows = s => s.querySelectorAll('[data-crow]').forEach(b => b.onclick = e => { if (e.target.closest('[data-cadd],[data-qwish],[data-qown]')) return cardQuick(e); openSheet(catSheet(+b.dataset.crow), true); });
 function topPage(k0) {
   let k = k0, lim = 10, asked = false; const gen = k0.startsWith('g:') ? k0 : '';
@@ -3307,7 +3591,7 @@ function calPage() {
   const l = listRows('h:up').filter(r => relOf(r) && !P().hidden[r.id]), dated = l.filter(r => relOf(r).date).sort((a, b) => relOf(a).date.localeCompare(relOf(b).date)), und = l.filter(r => !relOf(r).date), by = new Map();
   for (const r of dated) { const k = relOf(r).date.slice(0, 7); if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
   const wished = r => !!(inLib(r) && db.games['r' + r.id].wish); $('#sheet').classList.add('full');
-  $('#sheet').innerHTML = head('📅 قريبًا') + '<p class="mute" style="margin-top:0">اضغط القلب وتروح لمرغوباتك.</p>' + [...by].map(([k, rs]) => `<div class="mh"><b>${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}</b><span class="mute">${gm(rs.length)}</span></div>${rs.map(r => { const x = relOf(r), u = thumbS(r, 1); return `<div class="cal" data-crow="${r.id}" role="button"><span class="dt"><b>${+x.date.slice(8)}</b><small>${MONTHS[+k.slice(5) - 1]}</small></span><span class="th" ${u ? `style="background-image:url('${esc(u)}')"` : ''}></span><span class="tx"><b class="nm">${esc(r.name)}</b><small>باقي ${dyn(x.d)}</small></span><button class="hrt ${wished(r) ? 'on' : ''}" data-hw="${r.id}" aria-label="مرغوبة">${wished(r) ? '♥' : '♡'}</button></div>`; }).join('')}`).join('')
+  $('#sheet').innerHTML = head('📅 قريبًا') + '<p class="mute" style="margin-top:0">اضغط القلب وتروح لمرغوباتك.</p>' + [...by].map(([k, rs]) => `<div class="mh"><b>${MONTHS[+k.slice(5) - 1]} ${k.slice(0, 4)}</b><span class="mute">${gm(rs.length)}</span></div>${rs.map(r => { const x = relOf(r), u = thumbS(r, 1); return `<div class="cal" data-crow="${r.id}" role="button"><span class="dt"><b>${+x.date.slice(8)}</b><small>${MONTHS[+k.slice(5) - 1]}</small></span><span class="th" ${u ? `style="background-image:url('${esc(u)}')"` : ''}></span><span class="tx"><b class="nm" dir="auto">${esc(r.name)}</b><small>باقي ${dyn(x.d)}</small></span><button class="hrt ${wished(r) ? 'on' : ''}" data-hw="${r.id}" aria-label="مرغوبة">${wished(r) ? '♥' : '♡'}</button></div>`; }).join('')}`).join('')
     + (und.length ? `<div class="mh"><b>بدون موعد أكيد</b><span class="mute">${gm(und.length)}</span></div><div class="grid g-c" style="margin-top:8px">${und.map(r => catCard(r, '', 'shelf')).join('')}</div>` : '') + (l.length ? '' : '<p class="calm">القائمة تتجهز، ارجع لها بعد دقيقة.</p>');
   const s = $('#sheet'); s.querySelectorAll('[data-crow]').forEach(b => b.onclick = async e => {
     const h = e.target.closest('[data-hw]'); if (h) { const r = rowCache.get(+h.dataset.hw); if (!inLib(r)) { FRESH.add(r.id); await addGame(r); } const g = db.games['r' + r.id]; setWish(g, !g.wish); toast(g.wish ? 'انضافت لمرغوبة ♥' : 'انشالت من مرغوبة', g.wish); if (!g.wish) dropIfEmpty(g); return refresh(); }
@@ -3388,6 +3672,7 @@ $('#bnav').onclick = e => {
 const catHome = () => { C.tab = 'sug'; C.pick = null; C.q = $('#cq').value = ''; C.find = false; $('#cBar').hidden = true; catCx.clear(); C.lim = 60; };
 let cqT; $('#cq').oninput = e => { clearTimeout(cqT); cqT = setTimeout(() => { C.q = e.target.value; C.pick = null; C.lim = 60; drawCat(); }, 150); };
 $('#cFind').onclick = () => { C.find = !C.find; $('#cBar').hidden = !C.find; if (C.find) $('#cq').focus(); else { C.q = $('#cq').value = ''; } drawCat(); };
+$('#voB').onclick = () => user ? openSheet(voicePage()) : (openSheet(settingsSheet), toast('سجّل دخولك أول'));
 $('#cFilt').onclick = () => openSheet(filterPage(catCx)); $('#cPly').onclick = () => openSheet(playersPage(C.ply, () => catFiltered().length, catCx.changed));
 $('#cqBtn').onclick = () => openSheet(rawgSheet({ q: $('#cq').value.trim() }));
 $('#cq').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
@@ -3396,6 +3681,7 @@ $('#catMain').onclick = async e => {
   if (t.closest('[data-cadd],[data-qwish],[data-qown]')) return cardQuick(e);
   if (d.dadd || d.dwish) { const r = rowCache.get(+(d.dadd || d.dwish)); if (d.dadd && inLib(r)) return openSheet(gameSheet('r' + r.id)); const was = inLib(r); if (!was) { FRESH.add(r.id); const id = await addGame(r); if (d.dadd) addedToast(id, drawCat); } if (d.dwish) { const g = db.games['r' + r.id]; setWish(g, !g.wish); toast(g.wish ? 'انضافت لمرغوبة ♥' : 'انشالت من مرغوبة', g.wish); if (!g.wish) dropIfEmpty(g); } return drawCat(); }
   if (d.crow) return openSheet(catSheet(+d.crow));
+  if (d.more === 'gen') { C.tab = 'gen'; return up(); }
   if (d.more) { const p = morePage(d.more); return p && openSheet(p); }
   if (d.lst) { const x = appLists().find(y => y[0] === d.lst); return x && openSheet(listPage(x[1].t, x[1].l)); }
   if (d.go) { C.tab = d.go; return up(); }
@@ -3414,12 +3700,12 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 sb.auth.onAuthStateChange((ev, session) => {
   const was = user?.id; user = session?.user || null;
   if (user && user.id !== was && $('#pubView').hidden) { sync(); loadSocial(true); loadLists(true); }
-  if (!user) { setSync(''); S.profs.clear(); S.cols = []; S.friends = []; S.lshares = []; S.links = []; S.mod = false; FEED.friends = FEED.all = null; TH.at = 0; if (invGet() && $('#pubView').hidden && $('#ov').hidden) { openSheet(settingsSheet); toast('عندك دعوة صداقة! سجّل دخولك أو سوّ حساب، وتطلع لك'); } }
+  if (!user) { setSync(''); S.profs.clear(); S.cols = []; S.friends = []; S.lshares = []; S.links = []; S.mod = false; S.voice = null; feedClear(); TH.at = 0; if (invGet() && $('#pubView').hidden && $('#ov').hidden) { openSheet(settingsSheet); toast('عندك دعوة صداقة! سجّل دخولك أو سوّ حساب، وتطلع لك'); } }
   meBtn(); if (!$('#pubView').hidden) return;
   if (!$('#ov').hidden && stack.length) refresh(); else render();
   if (view === 'cat') { C.err = ''; loadCatalog(true); }
 });
-{ const tok = new URL(location.href).searchParams.get('l'); applyTheme(); if (tok) publicPage(tok); else render(); }
+{ const tok = new URL(location.href).searchParams.get('l'); applyTheme(); loadArt(); if (tok) publicPage(tok); else render(); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
