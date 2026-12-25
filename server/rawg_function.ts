@@ -44,11 +44,22 @@ const toRow = (x: any) => {
   return r;
 };
 
+// how many requests we made, for the founder's usage page: added up here and written once when the work ends
+let nRawg = 0, nEdge = 0;
+async function flush() {
+  if (!nRawg && !nEdge) return;
+  const r = nRawg, e = nEdge; nRawg = nEdge = 0;
+  const { error } = await sb.rpc("bump_usage", { r, e }); if (error) console.log("usage", error.message);
+}
+// deno-lint-ignore no-explicit-any
+const later = (p: Promise<unknown>) => { const rt = (globalThis as any).EdgeRuntime; if (rt?.waitUntil) rt.waitUntil(p); else p.catch(() => {}); };
+
 async function rawg(path: string, params: Record<string, string | number> = {}) {
   if (!KEY) throw new Error("RAWG_KEY missing");
   const u = new URL("https://api.rawg.io/api/" + path);
   u.searchParams.set("key", KEY);
   for (const k in params) u.searchParams.set(k, String(params[k]));
+  nRawg++;
   const r = await fetch(u);
   if (!r.ok) { console.log("RAWG error", r.status, (await r.text()).slice(0, 200)); throw new Error("RAWG " + r.status); }
   return r.json();
@@ -168,13 +179,14 @@ async function refreshLists() {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  nEdge++;
   const token = (req.headers.get("Authorization") || "").replace("Bearer ", "");
   try {
     const b = await req.json();
     // the app asks this when a list of the browse page is missing or old; only old lists are rebuilt, so anyone may ask. the work goes on after the answer
     if (b.action === "home") {
       // deno-lint-ignore no-explicit-any
-      const work = refreshLists(), rt = (globalThis as any).EdgeRuntime;
+      const work = refreshLists().finally(flush), rt = (globalThis as any).EdgeRuntime;
       if (rt?.waitUntil && !b.wait) { rt.waitUntil(work); return json({ ok: true }); }
       return json({ ok: true, log: await work });
     }
@@ -272,5 +284,5 @@ Deno.serve(async (req) => {
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     return json({ error: String((e as Error).message || e) }, 500);
-  }
+  } finally { later(flush()); }
 });
