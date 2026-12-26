@@ -15,6 +15,7 @@
 <script>try{const t=JSON.parse(localStorage.getItem('gv-theme'));if(t){const s=document.documentElement;for(const k in t.v)s.style.setProperty(k,t.v[k]);s.classList.toggle('light',!!t.l);document.querySelector('meta[name=theme-color]').content=t.v['--bg']}}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="art.json" as="fetch" crossorigin>
 <style>
 :root{color-scheme:dark;--bg:#11131c;--panel:#1b1e2b;--panel2:#262a3b;--line:#33384d;--ink:#eef0f7;--mute:#a6acc3;--acc:#ff5d73;--g1:#ff5d73;--g2:#ff8a5c;--gt:#fff;--acc2:#4cc9f0;--ok:#5fd38d;--red:#ff7482}
 :root.light{color-scheme:light;--acc2:#0a6f9c;--ok:#1b7f47;--red:#c22536}
@@ -2109,13 +2110,13 @@ async function bulkAdd() {
 const ART = { m: {}, des: {}, u: new Map() }; try { ART.des = JSON.parse(localStorage.getItem('gv-des')) || {}; } catch {}
 const useOf = slot => { const id = cfg('use')[slot]; return id && id !== 'def' && ART.des[id] ? id : ''; };
 function picSrc(key, data) { // a picture, not markup: nothing inside a drawing can run or clash with the page
-  if (!data) return ''; if (data[0] !== '<') return data;
-  if (ART.u.get(key)?.d !== data) ART.u.set(key, { d: data, u: URL.createObjectURL(new Blob([data], { type: 'image/svg+xml' })) }); return ART.u.get(key).u;
+  if (!data) return ''; const svg = data[0] === '<'; if (!svg && !data.startsWith('data:image/webp;base64,')) return data;
+  if (ART.u.get(key)?.d !== data) ART.u.set(key, { d: data, u: URL.createObjectURL(svg ? new Blob([data], { type: 'image/svg+xml' }) : new Blob([Uint8Array.from(atob(data.slice(23)), c => c.charCodeAt(0))], { type: 'image/webp' })) }); return ART.u.get(key).u;
 }
 const artSrc = slot => { const id = useOf(slot); return id ? picSrc(id, ART.des[id]) : picSrc(slot, ART.m[slot]); };
 const artImg = (slot, cls = '') => { const u = artSrc(slot); return u ? `<img src="${esc(u)}" class="${cls}" alt="" draggable="false">` : `<i class="${cls}"></i>`; };
 const desImg = (id, slot, cls = '') => { const u = id === 'def' ? picSrc(slot, ART.m[slot]) : picSrc(id, ART.des[id]); return u ? `<img src="${esc(u)}" class="${cls}" alt="" draggable="false">` : `<i class="${cls} wt"></i>`; };
-const redrawAll = () => { if (!$('#ov').hidden && stack.length) refresh(); if (view === 'cat') drawCat(); };
+const redrawAll = () => { if (!$('#ov').hidden && stack.length) refreshAll(); if (view === 'cat') drawCat(); else if ($('#pubView').hidden) render(); };
 async function loadArt() { try { const r = await fetch('art.json'); if (r.ok) { ART.m = await r.json(); redrawAll(); } } catch {} }
 async function loadDes(ids) {
   const need = [...new Set(ids)].filter(i => i && i !== 'def' && !ART.des[i]); if (!need.length || !seen()) return 0;
