@@ -177,6 +177,16 @@ async function refreshLists() {
   return log;
 }
 
+// can this be answered from what we keep, without RAWG?
+async function stored(b: Any): Promise<boolean> {
+  if (b.action === "details" && b.id) { const { data: g } = await sb.from("games").select("descr,meta,scored").eq("id", +b.id).maybeSingle(); return !!(g?.descr && g?.meta?.developers && g?.scored); }
+  if (b.action === "related") {
+    const dev = String(b.dev || "").replace(/[^a-z0-9-]/g, "").slice(0, 100), { data: c } = await sb.from("game_lists").select("at").eq("key", dev ? "d:" + dev : "s:" + +b.id).maybeSingle();
+    return !!c && Date.now() - Date.parse(c.at) <= 60 * DAY;
+  }
+  return false;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   nEdge++;
@@ -191,7 +201,19 @@ Deno.serve(async (req) => {
       return json({ ok: true, log: await work });
     }
     const { data: { user } } = await sb.auth.getUser(token);
-    if (!user) return json({ error: "auth" }, 401);
+    // visitors without an account: the search and a game's page only, with a small daily share of the RAWG allowance.
+    // an address is kept as a scrambled code that changes every day, never as it is
+    if (!user) {
+      if (!["search", "list", "details", "related"].includes(b.action)) return json({ error: "auth" }, 401);
+      const free = await stored(b); // already in our catalog: nothing is asked from RAWG, nothing is counted
+      if (!free) {
+        const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "none";
+        const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + day() + admin));
+        const who = [...new Uint8Array(h)].slice(0, 16).map((x) => x.toString(16).padStart(2, "0")).join("");
+        const { data: ok, error } = await sb.rpc("guest_hit", { who, one: 30, everyone: 200 });
+        if (error || !ok) return json({ error: "guest-limit" }, 429);
+      }
+    }
 
     if (b.action === "diag") return json({ keyLen: KEY.length, hex: /^[0-9a-f]+$/.test(KEY) });
 
